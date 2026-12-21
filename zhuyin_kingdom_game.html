@@ -1,0 +1,3225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ㄅㄆㄇ精靈王國：遺失的八顆聲音水晶</title>
+<style>
+  :root {
+    --bg1: #fff7ed;
+    --bg2: #e0f2fe;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --primary: #f97316;
+    --primary-dark: #ea580c;
+    --accent: #6366f1;
+    --teal: #14b8a6;
+    --pink: #ec4899;
+    --gold: #f59e0b;
+    --ok: #10b981;
+    --bad: #ef4444;
+    --shadow: 0 10px 28px rgba(30, 41, 59, 0.10);
+    --radius: 22px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "PingFang TC", "BiauKai", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 12% 18%, rgba(251, 191, 36, 0.25) 0%, transparent 42%),
+      radial-gradient(circle at 88% 15%, rgba(56, 189, 248, 0.28) 0%, transparent 44%),
+      radial-gradient(circle at 80% 88%, rgba(244, 114, 182, 0.22) 0%, transparent 45%),
+      linear-gradient(160deg, #fffbeb 0%, #eff6ff 55%, #fdf2f8 100%);
+    overflow-x: hidden;
+  }
+
+  /* ==================== TOP HUD BAR ==================== */
+  .hud {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid rgba(99, 102, 241, 0.12);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hud-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .hud-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fb923c, #f43f5e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(244, 63, 94, 0.3);
+  }
+  .hud-title {
+    font-weight: 800;
+    font-size: 18px;
+    background: linear-gradient(90deg, #ea580c, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hud-stats {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #fff;
+    border: 2px solid #e2e8f0;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .pill.score { border-color: #fde68a; background: #fffbeb; color: #b45309; }
+  .pill.crystals { border-color: #c7d2fe; background: #eef2ff; color: #4338ca; }
+  .pill.mode-badge { border-color: #a7f3d0; background: #ecfdf5; color: #047857; }
+  .pill.mode-badge.exam { border-color: #fecdd3; background: #fff1f2; color: #be123c; }
+  .hud-btn {
+    border: 2px solid #e2e8f0;
+    background: #fff;
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--ink);
+    transition: transform 0.12s, background 0.15s;
+  }
+  .hud-btn:hover { background: #f8fafc; transform: translateY(-1px); }
+  .hud-btn:active { transform: translateY(1px); }
+
+  /* ==================== MAIN CONTAINER ==================== */
+  .app {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 18px 16px 40px 16px;
+  }
+
+  /* ==================== ZHUYIN ENGINE ==================== */
+  .zy {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    writing-mode: horizontal-tb;
+    font-family: "PingFang TC", "BiauKai", "Heiti TC", sans-serif;
+    font-weight: 700;
+    line-height: 1.03;
+    position: relative;
+    vertical-align: middle;
+  }
+  .zy-light {
+    font-size: 0.72em;
+    line-height: 0.55;
+    height: 0.58em;
+    display: block;
+    text-align: center;
+    margin-bottom: 0.05em;
+  }
+  .zy-body {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+  }
+  .zy-syms {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.04;
+  }
+  .zy-syms span { display: block; text-align: center; }
+  .zy-tone {
+    position: absolute;
+    left: 100%;
+    bottom: 0.06em;
+    margin-left: 0.08em;
+    font-size: 0.92em;
+    line-height: 1;
+    font-weight: 800;
+  }
+  .zy-syms.len-1 + .zy-tone { bottom: 0.14em; }
+  .zy-word {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  .zy-tone-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.05em;
+    height: 1.05em;
+    border: 2.5px dashed #f97316;
+    border-radius: 6px;
+    background: #fff7ed;
+    color: #ea580c;
+    font-weight: 800;
+    line-height: 1;
+    animation: pulseSlot 1.4s infinite;
+  }
+  .zy-tone-slot .tone-svg {
+    width: 0.82em;
+    height: 0.82em;
+    display: block;
+    flex-shrink: 0;
+  }
+  .zy-tone-slot.filled {
+    border-style: solid;
+    border-color: #10b981;
+    background: #ecfdf5;
+    color: #059669;
+    animation: none;
+  }
+  .zy-light.has-slot {
+    height: auto;
+    line-height: 1;
+    margin-bottom: 0.22em;
+  }
+  @keyframes pulseSlot {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.35); }
+    50% { box-shadow: 0 0 0 6px rgba(249, 115, 22, 0); }
+  }
+
+  /* ==================== HOME / WORLD MAP ==================== */
+  .hero-banner {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 48%, #ec4899 100%);
+    border-radius: 28px;
+    padding: 24px 28px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 16px 36px rgba(79, 70, 229, 0.25);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .hero-banner::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.10);
+  }
+  .hero-left { flex: 1; z-index: 1; }
+  .hero-left h1 {
+    margin: 0 0 8px 0;
+    font-size: 28px;
+    line-height: 1.25;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .hero-left p {
+    margin: 0 0 16px 0;
+    font-size: 15px;
+    opacity: 0.95;
+    line-height: 1.6;
+  }
+  .mode-switch {
+    display: inline-flex;
+    background: rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .mode-btn.active {
+    background: #fff;
+    color: #4f46e5;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  }
+
+  .bobo-wrap {
+    width: 124px;
+    height: 124px;
+    flex-shrink: 0;
+    z-index: 1;
+    animation: boboFloat 3s ease-in-out infinite;
+  }
+  @keyframes boboFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+  }
+
+  .map-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 820px) {
+    .map-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-banner { flex-direction: column; text-align: center; }
+  }
+
+  .stage-card {
+    background: #fff;
+    border-radius: 22px;
+    padding: 18px 16px;
+    border: 3px solid #e2e8f0;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .stage-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 32px rgba(99, 102, 241, 0.18);
+    border-color: var(--c, #6366f1);
+  }
+  .stage-card.done {
+    border-color: #10b981;
+    background: linear-gradient(180deg, #ffffff 65%, #ecfdf5 100%);
+  }
+  .stage-num {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #475569;
+  }
+  .stage-pts {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #d97706;
+    background: #fef3c7;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .stage-emoji {
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    margin: 16px 0 10px 0;
+    background: var(--bgc, #eef2ff);
+  }
+  .stage-card h3 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    color: var(--ink);
+  }
+  .stage-card .sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .stage-status {
+    margin-top: auto;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--bgc, #eef2ff);
+    color: var(--c, #4f46e5);
+  }
+  .stage-card.done .stage-status {
+    background: #10b981;
+    color: #fff;
+  }
+
+  .map-actions {
+    margin-top: 22px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* ==================== STAGE PLAY ARENA ==================== */
+  .arena {
+    background: #fff;
+    border-radius: 28px;
+    padding: 22px 24px 26px 24px;
+    box-shadow: var(--shadow);
+    border: 3px solid #e2e8f0;
+    position: relative;
+  }
+  .arena-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .arena-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .arena-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+  }
+  .arena-title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+  }
+  .arena-desc {
+    margin: 2px 0 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 12px;
+    background: #f1f5f9;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #f97316, #ec4899, #8b5cf6);
+    border-radius: 999px;
+    transition: width 0.35s cubic-bezier(.22,1,.36,1);
+  }
+
+  /* Dialogue Speech Bubble from Bobo */
+  .bobo-tip {
+    background: #fefce8;
+    border: 2px solid #fde047;
+    border-radius: 18px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #854d0e;
+  }
+  .bobo-tip.ok { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+  .bobo-tip.bad { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+  .speak-btn {
+    border: none;
+    background: #fff;
+    border: 2px solid #fbbf24;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #b45309;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .speak-btn:hover { background: #fef3c7; }
+
+  /* Buttons */
+  .btn {
+    border: none;
+    border-radius: 16px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.15s, opacity 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn:active { transform: translateY(2px); }
+  .btn-primary {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.30);
+  }
+  .btn-primary:hover { box-shadow: 0 8px 20px rgba(234, 88, 12, 0.40); }
+  .btn-purple {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.30);
+  }
+  .btn-ok {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.30);
+  }
+  .btn-ghost {
+    background: #f1f5f9;
+    color: #475569;
+  }
+  .btn-ghost:hover { background: #e2e8f0; }
+
+  /* ==================== STAGE 1: PETRIFIED SPELLING ==================== */
+  .s1-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .s1-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .petrified-circle {
+    width: 158px;
+    height: 158px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f8fafc 45%, #e2e8f0 100%);
+    border: 4px dashed #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: all 0.5s cubic-bezier(.22,1,.36,1);
+  }
+  .petrified-circle svg {
+    width: 100%;
+    height: 100%;
+    filter: grayscale(100%) contrast(0.95) opacity(0.62);
+    transition: all 0.55s cubic-bezier(.22,1,.36,1);
+  }
+  .petrified-circle.awakened {
+    background: radial-gradient(circle, #fffbeb 20%, #fde68a 100%);
+    border: 4px solid #f59e0b;
+    box-shadow: 0 0 32px rgba(245, 158, 11, 0.45);
+    transform: scale(1.07);
+  }
+  .petrified-circle.awakened svg {
+    filter: none;
+    animation: popBounce 0.55s ease;
+  }
+  @keyframes popBounce {
+    0% { transform: scale(0.7); }
+    55% { transform: scale(1.16); }
+    100% { transform: scale(1); }
+  }
+
+  .s1-slots {
+    display: flex;
+    gap: 16px;
+  }
+  .zy-slot-card {
+    width: 96px;
+    height: 132px;
+    border-radius: 20px;
+    border: 3px solid #cbd5e1;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    font-size: 24px;
+    transition: all 0.18s;
+  }
+  .zy-slot-card .slot-label {
+    position: absolute;
+    top: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #94a3b8;
+  }
+  .zy-slot-card.active {
+    border-color: #f97316;
+    background: #fff7ed;
+    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.18);
+  }
+  .zy-slot-card.correct {
+    border-color: #10b981;
+    background: #ecfdf5;
+    color: #047857;
+  }
+  .zy-slot-card.wrong {
+    border-color: #ef4444;
+    background: #fef2f2;
+    animation: shake 0.35s;
+  }
+
+  .keyboard-box {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 14px 16px;
+    width: 100%;
+    max-width: 680px;
+  }
+  .kb-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .kb-row:last-child { margin-bottom: 0; }
+  .kb-key {
+    min-width: 50px;
+    height: 48px;
+    border-radius: 14px;
+    border: 2px solid #cbd5e1;
+    border-bottom-width: 4px;
+    background: #fff;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.08s, background 0.12s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+  }
+  .kb-key:hover { background: #eff6ff; border-color: #93c5fd; }
+  .kb-key:active { transform: translateY(2px); border-bottom-width: 2px; }
+  .kb-key.tone {
+    background: #fffbeb;
+    border-color: #fcd34d;
+    color: #b45309;
+    font-size: 16px;
+    min-width: 78px;
+  }
+  .kb-key.tone:hover { background: #fef3c7; }
+  .kb-key.del {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #dc2626;
+    font-size: 15px;
+  }
+
+  /* ==================== STAGE 2: IMPOSTER BUBBLES ==================== */
+  .bubble-arena {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 10px;
+    flex-wrap: wrap;
+  }
+  .word-bubble {
+    width: 150px;
+    height: 196px;
+    border-radius: 44% 56% 50% 50% / 46% 48% 52% 54%;
+    background: radial-gradient(circle at 30% 24%, #ffffff 0%, #e0f2fe 58%, #bae6fd 100%);
+    border: 3px solid #38bdf8;
+    box-shadow: inset -8px -10px 20px rgba(14, 165, 233, 0.18), 0 12px 24px rgba(14, 165, 233, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    transition: transform 0.18s, box-shadow 0.18s;
+    animation: bubbleBob 2.8s ease-in-out infinite;
+  }
+  .word-bubble:nth-child(2) {
+    animation-delay: 0.5s;
+    background: radial-gradient(circle at 30% 24%, #ffffff 0%, #fce7f3 58%, #fbcfe8 100%);
+    border-color: #f472b6;
+    box-shadow: inset -8px -10px 20px rgba(236, 72, 153, 0.16), 0 12px 24px rgba(236, 72, 153, 0.16);
+  }
+  .word-bubble:nth-child(3) {
+    animation-delay: 1.0s;
+    background: radial-gradient(circle at 30% 24%, #ffffff 0%, #fef3c7 58%, #fde68a 100%);
+    border-color: #fbbf24;
+    box-shadow: inset -8px -10px 20px rgba(245, 158, 11, 0.16), 0 12px 24px rgba(245, 158, 11, 0.16);
+  }
+  .word-bubble:hover { transform: scale(1.08) !important; }
+  .word-bubble.pop-ok {
+    animation: none;
+    background: #ecfdf5 !important;
+    border-color: #10b981 !important;
+    transform: scale(1.1);
+  }
+  .word-bubble.pop-bad {
+    animation: shake 0.35s !important;
+    border-color: #ef4444 !important;
+  }
+  @keyframes bubbleBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* ==================== STAGE 3: ALCHEMY ==================== */
+  .alchemy-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .alchemy-stage-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .alchemy-pic {
+    width: 136px;
+    height: 136px;
+    border-radius: 26px;
+    background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+    border: 3px solid #c4b5fd;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .alchemy-pic svg { width: 100%; height: 100%; }
+  .cauldron-formula {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #faf5ff;
+    border: 3px solid #d8b4fe;
+    border-radius: 24px;
+    padding: 16px 24px;
+    font-size: 26px;
+  }
+  .orb-slot {
+    width: 74px;
+    height: 92px;
+    border-radius: 18px;
+    border: 3px dashed #a855f7;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9333ea;
+    font-weight: 800;
+  }
+  .orb-slot.filled {
+    border-style: solid;
+    border-color: #10b981;
+    background: #ecfdf5;
+    color: #047857;
+  }
+  .orb-choices {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .orb-btn {
+    min-width: 96px;
+    min-height: 96px;
+    padding: 10px 16px;
+    border-radius: 22px;
+    border: 3px solid #c4b5fd;
+    border-bottom-width: 5px;
+    background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+    font-size: 23px;
+    cursor: pointer;
+    transition: transform 0.14s, border-color 0.14s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .orb-btn:hover { transform: translateY(-4px); border-color: #8b5cf6; }
+  .orb-btn.ok { border-color: #10b981; background: #ecfdf5; }
+  .orb-btn.bad { border-color: #ef4444; background: #fef2f2; animation: shake 0.35s; }
+
+  /* ==================== STAGE 4: TONE SLIDE ==================== */
+  .tone-arena {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+  }
+  .tone-card {
+    background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+    border: 3px solid #fcd34d;
+    border-radius: 26px;
+    padding: 24px 48px;
+    font-size: 38px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    min-width: 190px;
+    box-shadow: 0 10px 24px rgba(245, 158, 11, 0.15);
+  }
+  .tone-badges {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 640px;
+  }
+  @media (max-width: 560px) {
+    .tone-badges { grid-template-columns: repeat(2, 1fr); }
+  }
+  .tone-badge-btn {
+    border: 3px solid #e2e8f0;
+    border-bottom-width: 5px;
+    border-radius: 20px;
+    background: #fff;
+    padding: 14px 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.14s, border-color 0.14s;
+  }
+  .tone-badge-btn:hover { transform: translateY(-4px); border-color: #f97316; background: #fff7ed; }
+  .tone-badge-btn .t-sym {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    font-size: 34px;
+    font-weight: 900;
+    color: #ea580c;
+    line-height: 1;
+  }
+  .tone-badge-btn .t-sym .tone-svg {
+    width: 34px;
+    height: 34px;
+    display: block;
+  }
+  .tone-badge-btn .t-name { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .tone-badge-btn .t-sub { font-size: 12px; color: var(--muted); }
+  .tone-badge-btn.ok { border-color: #10b981; background: #ecfdf5; }
+  .tone-badge-btn.bad { border-color: #ef4444; background: #fef2f2; animation: shake 0.35s; }
+
+  /* ==================== STAGE 5: SEESAW SYNONYM/ANTONYM ==================== */
+  .seesaw-arena {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .seesaw-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding: 16px 24px;
+    background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+    border: 3px solid #bae6fd;
+    border-radius: 26px;
+    min-width: 320px;
+    transition: transform 0.4s;
+  }
+  .seesaw-wrap.tilt-bad { transform: rotate(-6deg); border-color: #fca5a5; }
+  .seesaw-wrap.tilt-ok { border-color: #34d399; background: #ecfdf5; }
+  .spirit-card {
+    background: #fff;
+    border: 3px solid #7dd3fc;
+    border-radius: 22px;
+    padding: 16px 26px;
+    font-size: 26px;
+    box-shadow: 0 8px 18px rgba(14, 165, 233, 0.14);
+  }
+  .vs-badge {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    color: #fff;
+    font-size: 26px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 14px rgba(249, 115, 22, 0.3);
+  }
+  .ox-btns {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .ox-btn {
+    min-width: 190px;
+    padding: 16px 24px;
+    border-radius: 22px;
+    border: 3px solid;
+    border-bottom-width: 6px;
+    font-size: 19px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.12s;
+  }
+  .ox-btn:hover { transform: translateY(-3px); }
+  .ox-btn.btn-o { background: #ecfdf5; border-color: #10b981; color: #047857; }
+  .ox-btn.btn-x { background: #fff1f2; border-color: #f43f5e; color: #be123c; }
+
+  /* ==================== STAGE 6: BACKPACK MEASURE WORDS ==================== */
+  .backpack-arena {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .bp-showcase {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .bp-pic-box {
+    width: 180px;
+    height: 145px;
+    border-radius: 24px;
+    background: #f0fdf4;
+    border: 3px solid #86efac;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.5s, opacity 0.5s;
+  }
+  .bp-pic-box.fly-in {
+    transform: scale(0.85) translateY(10px);
+    background: #dcfce7;
+    border-color: #10b981;
+  }
+  .bp-pic-box svg { width: 100%; height: 100%; }
+  .bp-phrase {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fff;
+    border: 3px solid #e2e8f0;
+    border-radius: 22px;
+    padding: 16px 24px;
+    font-size: 26px;
+  }
+  .bp-num-han {
+    font-family: "BiauKai", "Kaiti TC", serif;
+    font-size: 38px;
+    font-weight: 800;
+    color: #0f766e;
+  }
+
+  /* ==================== STAGE 7: DETECTIVE SCROLL ==================== */
+  .detective-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 780px) {
+    .detective-layout { grid-template-columns: 1fr; }
+  }
+  .scroll-box {
+    background: linear-gradient(180deg, #fefce8 0%, #fef9c3 100%);
+    border: 3px solid #eab308;
+    border-radius: 24px;
+    padding: 18px 16px;
+    box-shadow: inset 0 0 24px rgba(234, 179, 8, 0.16);
+  }
+  .scroll-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-weight: 800;
+    color: #854d0e;
+    font-size: 16px;
+  }
+  .scroll-vertical {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px 6px;
+    background: rgba(255,255,255,0.68);
+    border-radius: 16px;
+    overflow-x: auto;
+  }
+  .sv-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 15.5px;
+    min-width: 30px;
+  }
+  .sv-col .zy { min-height: 2.1em; }
+  .sv-punct { font-family: "BiauKai", serif; font-size: 18px; line-height: 0.9; }
+  .sv-proper {
+    border-left: 2.5px solid #d97706;
+    padding-left: 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .detective-q-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .dq-card {
+    background: #f8fafc;
+    border: 2.5px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 14px 16px;
+  }
+  .dq-qtext {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 14px;
+    margin-bottom: 12px;
+    font-size: 17px;
+    background: #fff;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 2px solid #e2e8f0;
+  }
+  .dq-qtext .zy, .dq-opt-word .zy {
+    padding-right: 0.55em;
+  }
+  .dq-opts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .dq-opt-btn {
+    border: 2.5px solid #cbd5e1;
+    border-bottom-width: 4px;
+    border-radius: 16px;
+    background: #fff;
+    padding: 12px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 16px;
+    transition: all 0.14s;
+  }
+  .dq-opt-btn:hover { border-color: #6366f1; background: #eef2ff; transform: translateY(-2px); }
+  .dq-opt-btn.ok { border-color: #10b981; background: #ecfdf5; }
+  .dq-opt-btn.bad { border-color: #ef4444; background: #fef2f2; animation: shake 0.35s; }
+  .dq-opt-word {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* ==================== STAGE 8: RAINBOW WIRES ==================== */
+  .wire-board {
+    position: relative;
+    padding: 10px 6px;
+    user-select: none;
+    touch-action: none;
+  }
+  .wire-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .wire-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    position: relative;
+    z-index: 3;
+  }
+  .wire-spacer { height: 115px; }
+  .wire-node-card {
+    background: #fff;
+    border: 3px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+  }
+  .wire-node-card:hover { transform: translateY(-3px); border-color: #6366f1; }
+  .wire-node-card.selected {
+    border-color: #f97316;
+    background: #fff7ed;
+    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.22);
+  }
+  .wire-node-card.matched {
+    border-color: #10b981;
+    background: #ecfdf5;
+    cursor: default;
+  }
+  .wire-node-card.wrong {
+    border-color: #ef4444;
+    animation: shake 0.35s;
+  }
+  .wire-pic { width: 74px; height: 74px; }
+  .wire-pic svg { width: 100%; height: 100%; }
+  .wire-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px #64748b;
+  }
+  .wire-node-card.selected .wire-dot { background: #f97316; box-shadow: 0 0 0 2px #ea580c; }
+  .wire-node-card.matched .wire-dot { background: #10b981; box-shadow: 0 0 0 2px #059669; }
+  .wire-zy { font-size: 20px; padding: 6px 0; }
+
+  /* ==================== REPORT / VICTORY SCREEN ==================== */
+  .report-box {
+    background: #fff;
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border: 3px solid #fde68a;
+    text-align: center;
+  }
+  .stars-big { font-size: 52px; margin: 4px 0 8px 0; letter-spacing: 6px; }
+  .score-big {
+    font-size: 58px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #f97316, #ec4899, #6366f1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+  }
+  .report-bars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 22px;
+    margin: 22px 0;
+    text-align: left;
+  }
+  @media (max-width: 680px) { .report-bars { grid-template-columns: 1fr; } }
+  .r-row {
+    background: #f8fafc;
+    border-radius: 14px;
+    padding: 10px 14px;
+    border: 1.5px solid #e2e8f0;
+  }
+  .r-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .r-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .r-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #10b981, #34d399); }
+  .r-fill.mid { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+  .r-fill.low { background: linear-gradient(90deg, #ef4444, #f87171); }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    75% { transform: translateX(7px); }
+  }
+
+  /* Confetti Canvas */
+  #fx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="fx-canvas"></canvas>
+
+<header class="hud">
+  <div class="hud-brand" onclick="goHome()">
+    <div class="hud-logo">🔮</div>
+    <div class="hud-title">ㄅㄆㄇ精靈王國</div>
+  </div>
+  <div class="hud-stats">
+    <span class="pill mode-badge" id="hud-mode">🌈 冒險模式</span>
+    <span class="pill crystals" id="hud-crystals">💎 水晶 0 / 8</span>
+    <span class="pill score" id="hud-score">⭐ 0 / 100 分</span>
+    <button class="hud-btn" id="sound-btn" onclick="toggleSound()">🔊 音效開</button>
+    <button class="hud-btn" onclick="goHome()">🗺️ 王國地圖</button>
+  </div>
+</header>
+
+<main class="app" id="app"></main>
+
+<script>
+// ==================== SOUND & SPEECH ENGINE ====================
+let soundOn = true;
+let audioCtx = null;
+
+function getCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function playTone(freq, dur = 0.14, type = 'sine', vol = 0.14, delay = 0) {
+  if (!soundOn) return;
+  try {
+    const ctx = getCtx();
+    const t = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  } catch (e) {}
+}
+
+function sfxClick() { playTone(520, 0.06, 'triangle', 0.09); }
+function sfxOk() {
+  playTone(523.25, 0.12, 'triangle', 0.14, 0);
+  playTone(659.25, 0.12, 'triangle', 0.14, 0.09);
+  playTone(783.99, 0.22, 'triangle', 0.16, 0.18);
+}
+function sfxBad() {
+  playTone(230, 0.16, 'sawtooth', 0.08, 0);
+  playTone(185, 0.20, 'sawtooth', 0.08, 0.12);
+}
+function sfxClear() {
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.16, i * 0.1));
+}
+function sfxTonePreview(t) {
+  if (t === 'ˊ') { playTone(380, 0.1, 'sine', 0.12, 0); playTone(560, 0.14, 'sine', 0.12, 0.08); }
+  else if (t === 'ˇ') { playTone(380, 0.09, 'sine', 0.12, 0); playTone(280, 0.1, 'sine', 0.12, 0.08); playTone(460, 0.12, 'sine', 0.12, 0.16); }
+  else if (t === 'ˋ') { playTone(580, 0.09, 'sine', 0.12, 0); playTone(310, 0.15, 'sine', 0.12, 0.08); }
+  else if (t === '˙') { playTone(440, 0.06, 'sine', 0.08, 0); }
+}
+
+function speakText(text) {
+  if (!soundOn || !('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-TW';
+    u.rate = 0.88;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById('sound-btn').textContent = soundOn ? '🔊 音效開' : '🔇 靜音';
+}
+
+// ==================== CONFETTI ENGINE ====================
+const fxCanvas = document.getElementById('fx-canvas');
+const fxCtx = fxCanvas.getContext('2d');
+let particles = [];
+function resizeFx() {
+  fxCanvas.width = window.innerWidth;
+  fxCanvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeFx);
+resizeFx();
+
+function burstConfetti(count = 45, originX = window.innerWidth / 2, originY = window.innerHeight / 2) {
+  const colors = ['#f97316', '#ec4899', '#6366f1', '#10b981', '#fbbf24', '#38bdf8'];
+  for (let i = 0; i < count; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 3 + Math.random() * 8;
+    particles.push({
+      x: originX, y: originY,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 3,
+      size: 6 + Math.random() * 6,
+      color: colors[i % colors.length],
+      life: 1,
+      rot: Math.random() * 6,
+      vrot: (Math.random() - 0.5) * 0.25
+    });
+  }
+}
+
+(function animateFx() {
+  fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+  particles = particles.filter(p => p.life > 0.02);
+  for (const p of particles) {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.22;
+    p.life -= 0.018;
+    p.rot += p.vrot;
+    fxCtx.save();
+    fxCtx.globalAlpha = p.life;
+    fxCtx.translate(p.x, p.y);
+    fxCtx.rotate(p.rot);
+    fxCtx.fillStyle = p.color;
+    fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+    fxCtx.restore();
+  }
+  requestAnimationFrame(animateFx);
+})();
+
+// ==================== ZHUYIN RENDERER ====================
+function renderToneMark(t) {
+  if (t === 'ˊ') {
+    return `<svg class="tone-svg" viewBox="0 0 32 32" aria-label="二聲"><path d="M8.5 21.5 L23.5 10.5" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg>`;
+  }
+  if (t === 'ˇ') {
+    return `<svg class="tone-svg" viewBox="0 0 32 32" aria-label="三聲"><path d="M7.5 11.5 L16 21.5 L24.5 11.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  }
+  if (t === 'ˋ') {
+    return `<svg class="tone-svg" viewBox="0 0 32 32" aria-label="四聲"><path d="M8.5 10.5 L23.5 21.5" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg>`;
+  }
+  if (t === '˙') {
+    return `<svg class="tone-svg" viewBox="0 0 32 32" aria-label="輕聲"><circle cx="16" cy="16" r="4.5" fill="currentColor"/></svg>`;
+  }
+  return t || '?';
+}
+
+function renderSyllable(syl, opts = {}) {
+  if (!syl) return '';
+  let light = '';
+  let lightHasSlot = false;
+  let tone = '';
+  let core = syl;
+
+  if (core.startsWith('˙')) {
+    light = '˙';
+    core = core.slice(1);
+  } else if (core.startsWith('□')) {
+    light = `<span class="zy-tone-slot${opts.filledTone ? ' filled' : ''}">${opts.filledTone ? renderToneMark(opts.filledTone) : '?'}</span>`;
+    lightHasSlot = true;
+    core = core.slice(1);
+  }
+
+  if (core.endsWith('ˊ') || core.endsWith('ˇ') || core.endsWith('ˋ')) {
+    tone = core.slice(-1);
+    core = core.slice(0, -1);
+  } else if (core.endsWith('□')) {
+    tone = `<span class="zy-tone-slot${opts.filledTone ? ' filled' : ''}">${opts.filledTone ? renderToneMark(opts.filledTone) : '?'}</span>`;
+    core = core.slice(0, -1);
+  }
+
+  const chars = [...core];
+  const symsHtml = chars.map(c => `<span>${c}</span>`).join('');
+  const lightHtml = light ? `<span class="zy-light${lightHasSlot ? ' has-slot' : ''}">${light}</span>` : '';
+  const toneHtml = tone ? `<span class="zy-tone">${tone}</span>` : '';
+
+  return `<span class="zy">${lightHtml}<span class="zy-body"><span class="zy-syms len-${chars.length}">${symsHtml}</span>${toneHtml}</span></span>`;
+}
+
+function renderZyWord(str) {
+  return `<span class="zy-word">${str.trim().split(/\s+/).map(s => renderSyllable(s)).join('')}</span>`;
+}
+
+// ==================== COLORFUL STORYBOOK SVG ART ====================
+const ART = {
+  bobo: `<svg viewBox="0 0 120 120" fill="none">
+    <defs>
+      <radialGradient id="boboG" cx="40%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="55%" stop-color="#fbbf24"/>
+        <stop offset="100%" stop-color="#f97316"/>
+      </radialGradient>
+    </defs>
+    <circle cx="60" cy="64" r="40" fill="url(#boboG)" stroke="#fff" stroke-width="4"/>
+    <path d="M55 24 Q60 6 70 16 Q63 22 65 25" fill="#fef08a" stroke="#fff" stroke-width="2.5"/>
+    <ellipse cx="22" cy="62" rx="12" ry="7" transform="rotate(-20 22 62)" fill="#fde047" stroke="#fff" stroke-width="2.5"/>
+    <ellipse cx="98" cy="62" rx="12" ry="7" transform="rotate(20 98 62)" fill="#fde047" stroke="#fff" stroke-width="2.5"/>
+    <circle cx="46" cy="59" r="6" fill="#1e293b"/>
+    <circle cx="74" cy="59" r="6" fill="#1e293b"/>
+    <circle cx="48" cy="57" r="2.2" fill="#fff"/>
+    <circle cx="76" cy="57" r="2.2" fill="#fff"/>
+    <ellipse cx="37" cy="69" rx="6" ry="3.5" fill="#fb7185" opacity="0.7"/>
+    <ellipse cx="83" cy="69" rx="6" ry="3.5" fill="#fb7185" opacity="0.7"/>
+    <path d="M51 72 Q60 81 69 72" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="60" y="16" text-anchor="middle" font-size="14">✨</text>
+  </svg>`,
+
+  apple: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 32 C34 22 16 32 18 55 C20 77 35 90 47 86 C49 85 51 85 53 86 C65 90 80 77 82 55 C84 32 66 22 50 32 Z" fill="#ef4444"/>
+    <path d="M29 45 C26 53 27 61 31 66" stroke="#fecaca" stroke-width="3.5"/>
+    <path d="M50 33 Q51 19 57 12" stroke="#78350f" stroke-width="3.5"/>
+    <path d="M52 24 C63 14 78 16 76 26 C69 32 58 29 52 24 Z" fill="#22c55e"/>
+  </svg>`,
+
+  butterfly: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M47 42 C34 18 10 18 12 40 C13 52 28 56 46 53" fill="#f472b6"/>
+    <path d="M53 42 C66 18 90 18 88 40 C87 52 72 56 54 53" fill="#f472b6"/>
+    <path d="M46 55 C26 56 15 70 23 81 C31 90 45 78 48 64" fill="#c084fc"/>
+    <path d="M54 55 C74 56 85 70 77 81 C69 90 55 78 52 64" fill="#c084fc"/>
+    <circle cx="29" cy="39" r="6" fill="#fef08a"/>
+    <circle cx="71" cy="39" r="6" fill="#fef08a"/>
+    <circle cx="33" cy="70" r="4" fill="#fde047"/>
+    <circle cx="67" cy="70" r="4" fill="#fde047"/>
+    <ellipse cx="50" cy="54" rx="4.8" ry="20" fill="#475569"/>
+    <circle cx="50" cy="31" r="5" fill="#475569"/>
+    <path d="M48 26 Q42 14 35 16"/>
+    <path d="M52 26 Q58 14 65 16"/>
+  </svg>`,
+
+  strawberry: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 36 C19 52 32 88 50 90 C68 88 81 52 76 36 C71 25 29 25 24 36 Z" fill="#f43f5e"/>
+    <path d="M50 12 L50 26" stroke="#15803d" stroke-width="3.2"/>
+    <path d="M50 26 L36 18 L40 31 L22 30 L34 38 L50 32 L66 38 L78 30 L60 31 L64 18 Z" fill="#22c55e"/>
+    <circle cx="38" cy="48" r="2.2" fill="#fef08a" stroke="none"/>
+    <circle cx="50" cy="46" r="2.2" fill="#fef08a" stroke="none"/>
+    <circle cx="62" cy="48" r="2.2" fill="#fef08a" stroke="none"/>
+    <circle cx="34" cy="60" r="2.2" fill="#fef08a" stroke="none"/>
+    <circle cx="46" cy="59" r="2.2" fill="#fef08a" stroke="none"/>
+    <circle cx="58" cy="59" r="2.2" fill="#fef08a" stroke="none"/>
+    <circle cx="42" cy="72" r="2.2" fill="#fef08a" stroke="none"/>
+    <circle cx="54" cy="72" r="2.2" fill="#fef08a" stroke="none"/>
+  </svg>`,
+
+  umbrella: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 12 L50 20" stroke-width="3"/>
+    <path d="M12 52 C14 27 32 18 50 18 C68 18 86 27 88 52 Q78 46 69 52 Q59 46 50 52 Q41 46 31 52 Q22 46 12 52 Z" fill="#38bdf8"/>
+    <path d="M50 18 C40 27 33 38 31 52 Q41 46 50 52 Z" fill="#fde047"/>
+    <path d="M50 18 C60 27 67 38 69 52 Q59 46 50 52 Z" fill="#fb7185"/>
+    <path d="M50 52 L50 79 C50 88 38 89 37 80" stroke="#78350f" stroke-width="3.5"/>
+  </svg>`,
+
+  airplane: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 55 L26 42 L34 42 L29 52 L50 47 L42 22 L53 22 L68 44 L81 42 C89 41 92 47 86 52 L70 57 L61 81 L50 81 L54 60 L29 63 L23 71 L16 71 L19 61 L14 55 Z" fill="#60a5fa"/>
+    <circle cx="74" cy="49" r="2.8" fill="#fef08a"/>
+    <circle cx="64" cy="51" r="2.8" fill="#fef08a"/>
+    <circle cx="54" cy="53" r="2.8" fill="#fef08a"/>
+    <circle cx="44" cy="55" r="2.8" fill="#fef08a"/>
+  </svg>`,
+
+  snowman: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="50" cy="70" r="21" fill="#ffffff"/>
+    <circle cx="50" cy="40" r="14" fill="#ffffff"/>
+    <rect x="38" y="13" width="24" height="14" rx="2" fill="#334155"/>
+    <line x1="31" y1="27" x2="69" y2="27" stroke="#334155" stroke-width="3.5"/>
+    <circle cx="45" cy="38" r="2" fill="#1e293b"/>
+    <circle cx="55" cy="38" r="2" fill="#1e293b"/>
+    <path d="M50 42 L62 44 L50 46 Z" fill="#f97316"/>
+    <path d="M38 52 Q50 57 62 52 L64 57 Q50 61 36 57 Z" fill="#ef4444"/>
+    <path d="M56 56 L61 68 L55 68 L52 57" fill="#ef4444"/>
+    <circle cx="50" cy="67" r="2" fill="#1e293b"/>
+    <circle cx="50" cy="76" r="2" fill="#1e293b"/>
+    <path d="M31 64 L16 53 M69 64 L84 53" stroke="#92400e" stroke-width="2.8"/>
+  </svg>`,
+
+  fishbowl: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M31 24 C14 35 12 66 28 84 L72 84 C88 66 86 35 69 24" fill="#e0f2fe"/>
+    <path d="M19 44 Q35 40 50 44 Q65 48 81 44 C85 60 80 74 72 84 L28 84 C20 74 15 60 19 44 Z" fill="#7dd3fc" stroke="none"/>
+    <path d="M31 24 C14 35 12 66 28 84 L72 84 C88 66 86 35 69 24"/>
+    <ellipse cx="50" cy="24" rx="20" ry="5.5" fill="#f0f9ff"/>
+    <path d="M40 62 C47 52 60 54 64 62 C60 70 47 72 40 62 Z" fill="#fb923c"/>
+    <path d="M40 62 L30 55 L32 62 L30 69 Z" fill="#f97316"/>
+    <circle cx="57" cy="60" r="1.8" fill="#1e293b"/>
+    <circle cx="69" cy="51" r="2.2" fill="#fff"/>
+  </svg>`,
+
+  teacup: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 40 L70 40 L66 67 C64 77 56 81 46 81 C36 81 28 77 26 67 Z" fill="#86efac"/>
+    <path d="M70 46 C83 46 84 65 68 65" stroke-width="3.2"/>
+    <path d="M16 82 Q46 90 76 82" stroke="#16a34a" stroke-width="3.5"/>
+    <path d="M36 31 Q33 25 37 19 M47 30 Q44 23 48 16 M58 31 Q55 25 59 19" stroke="#94a3b8" stroke-width="2.4"/>
+  </svg>`,
+
+  cave: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 84 L38 22 Q45 14 52 22 L64 42 L72 34 L90 84 Z" fill="#84cc16"/>
+    <path d="M34 84 L34 62 C34 48 60 48 60 62 L60 84 Z" fill="#334155"/>
+    <path d="M40 84 L40 65 C40 56 54 56 54 65 L54 84" fill="#0f172a" stroke="none"/>
+    <path d="M6 84 L94 84" stroke="#65a30d" stroke-width="3.2"/>
+  </svg>`,
+
+  cloud1: `<svg viewBox="0 0 100 80" fill="none" stroke="#0284c7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 60 C16 60 12 48 20 42 C21 29 34 22 45 27 C52 17 70 19 73 33 C84 35 87 49 78 57 C75 60 71 60 67 60 Z" fill="#e0f2fe"/>
+  </svg>`,
+
+  scissors2: `<svg viewBox="0 0 120 90" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(4,4)">
+      <circle cx="18" cy="64" r="9" fill="#fda4af"/>
+      <circle cx="40" cy="64" r="9" fill="#fda4af"/>
+      <path d="M23 56 L45 14 C41 12 36 16 33 23 L19 55" fill="#e2e8f0"/>
+      <path d="M35 56 L13 14 C17 12 22 16 25 23 L39 55" fill="#cbd5e1"/>
+      <circle cx="29" cy="40" r="2.4" fill="#1e293b"/>
+    </g>
+    <g transform="translate(60,4)">
+      <circle cx="18" cy="64" r="9" fill="#93c5fd"/>
+      <circle cx="40" cy="64" r="9" fill="#93c5fd"/>
+      <path d="M23 56 L45 14 C41 12 36 16 33 23 L19 55" fill="#e2e8f0"/>
+      <path d="M35 56 L13 14 C17 12 22 16 25 23 L39 55" fill="#cbd5e1"/>
+      <circle cx="29" cy="40" r="2.4" fill="#1e293b"/>
+    </g>
+  </svg>`,
+
+  towels3: `<svg viewBox="0 0 120 90" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    ${[[36,4,'#fda4af'],[8,46,'#93c5fd'],[64,46,'#fde047']].map(([x,y,c]) => `
+    <g transform="translate(${x},${y})">
+      <line x1="2" y1="8" x2="46" y2="8" stroke-width="2.6"/>
+      <rect x="8" y="8" width="32" height="31" rx="2" fill="${c}"/>
+      <line x1="8" y1="31" x2="40" y2="31" stroke="#fff"/>
+      <line x1="8" y1="35" x2="40" y2="35" stroke="#fff"/>
+    </g>`).join('')}
+  </svg>`,
+
+  chicks4: `<svg viewBox="0 0 120 96" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    ${[[10,6],[64,6],[10,50],[64,50]].map(([x,y]) => `
+    <g transform="translate(${x},${y})">
+      <ellipse cx="22" cy="26" rx="13" ry="10" fill="#fde047"/>
+      <circle cx="32" cy="14" r="8.5" fill="#fde047"/>
+      <path d="M40 13 L46 15 L40 17 Z" fill="#f97316"/>
+      <circle cx="34" cy="12" r="1.5" fill="#1e293b"/>
+      <path d="M18 24 C22 21 26 24 23 29 C19 30 16 28 18 24 Z" fill="#facc15"/>
+      <path d="M19 36 L19 41 M25 36 L25 41" stroke="#ea580c"/>
+    </g>`).join('')}
+  </svg>`,
+
+  dinosaur: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 78 C24 72 28 54 44 52 C56 50 61 36 62 24 C63 14 76 12 81 18 C85 23 80 30 72 30 L70 50 C76 55 77 66 74 74 L74 84 L64 84 L64 73 L46 73 L46 84 L36 84 L36 74 C26 78 18 82 14 78 Z" fill="#4ade80"/>
+    <circle cx="73" cy="20" r="2" fill="#1e293b"/>
+    <circle cx="48" cy="60" r="3.5" fill="#16a34a" stroke="none"/>
+    <circle cx="58" cy="58" r="2.6" fill="#16a34a" stroke="none"/>
+  </svg>`,
+
+  alarmclock: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 34 C14 23 25 14 36 22 Z" fill="#fbbf24"/>
+    <path d="M80 34 C86 23 75 14 64 22 Z" fill="#fbbf24"/>
+    <line x1="28" y1="80" x2="21" y2="90" stroke-width="3.4"/>
+    <line x1="72" y1="80" x2="79" y2="90" stroke-width="3.4"/>
+    <circle cx="50" cy="55" r="30" fill="#ef4444"/>
+    <circle cx="50" cy="55" r="23" fill="#fff"/>
+    <line x1="50" y1="55" x2="50" y2="39" stroke-width="3"/>
+    <line x1="50" y1="55" x2="63" y2="55" stroke-width="3"/>
+    <circle cx="50" cy="55" r="2.8" fill="#ef4444"/>
+  </svg>`,
+
+  kite: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="50,10 78,38 50,38" fill="#fb7185"/>
+    <polygon points="50,10 22,38 50,38" fill="#38bdf8"/>
+    <polygon points="22,38 50,68 50,38" fill="#fde047"/>
+    <polygon points="78,38 50,68 50,38" fill="#a78bfa"/>
+    <path d="M50 68 C46 78 60 80 54 92"/>
+    <polygon points="44,77 52,79 45,83" fill="#fb7185"/>
+    <polygon points="58,82 52,85 59,88" fill="#38bdf8"/>
+  </svg>`,
+
+  burger: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 46 C18 24 82 24 82 46 Z" fill="#f59e0b"/>
+    <path d="M16 53 Q24 47 32 53 Q41 47 50 53 Q59 47 68 53 Q76 47 84 53" stroke="#22c55e" stroke-width="5"/>
+    <rect x="17" y="57" width="66" height="12" rx="6" fill="#92400e"/>
+    <path d="M19 69 L81 69 L81 74 C81 81 74 84 66 84 L34 84 C26 84 19 81 19 74 Z" fill="#fbbf24"/>
+    <circle cx="38" cy="35" r="1.8" fill="#fef3c7" stroke="none"/>
+    <circle cx="50" cy="32" r="1.8" fill="#fef3c7" stroke="none"/>
+    <circle cx="62" cy="35" r="1.8" fill="#fef3c7" stroke="none"/>
+  </svg>`,
+
+  watermelon: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 40 A40 40 0 0 0 88 40 Z" fill="#22c55e"/>
+    <path d="M18 40 A34 34 0 0 0 82 40 Z" fill="#fef9c3" stroke="none"/>
+    <path d="M22 40 A30 30 0 0 0 78 40 Z" fill="#f43f5e"/>
+    <ellipse cx="38" cy="52" rx="2" ry="3.5" fill="#1e293b" stroke="none"/>
+    <ellipse cx="50" cy="57" rx="2" ry="3.5" fill="#1e293b" stroke="none"/>
+    <ellipse cx="62" cy="52" rx="2" ry="3.5" fill="#1e293b" stroke="none"/>
+    <ellipse cx="44" cy="46" rx="1.8" ry="3" fill="#1e293b" stroke="none"/>
+    <ellipse cx="56" cy="46" rx="1.8" ry="3" fill="#1e293b" stroke="none"/>
+  </svg>`,
+
+  banana: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M68 18 C74 44 58 72 22 76 C17 77 16 83 24 85 C62 88 86 58 78 20 Z" fill="#fde047"/>
+    <path d="M68 18 L73 12 L79 14 L78 20 Z" fill="#92400e"/>
+    <path d="M36 73 C56 67 68 50 71 32" stroke="#eab308" stroke-width="2.2"/>
+  </svg>`,
+
+  sun: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="50" cy="50" r="22" fill="#facc15"/>
+    <line x1="50" y1="12" x2="50" y2="22" stroke="#f97316" stroke-width="4"/>
+    <line x1="50" y1="78" x2="50" y2="88" stroke="#f97316" stroke-width="4"/>
+    <line x1="12" y1="50" x2="22" y2="50" stroke="#f97316" stroke-width="4"/>
+    <line x1="78" y1="50" x2="88" y2="50" stroke="#f97316" stroke-width="4"/>
+    <line x1="23" y1="23" x2="30" y2="30" stroke="#f97316" stroke-width="4"/>
+    <line x1="70" y1="70" x2="77" y2="77" stroke="#f97316" stroke-width="4"/>
+    <line x1="77" y1="23" x2="70" y2="30" stroke="#f97316" stroke-width="4"/>
+    <line x1="30" y1="70" x2="23" y2="77" stroke="#f97316" stroke-width="4"/>
+    <circle cx="43" cy="47" r="2.2" fill="#1e293b"/>
+    <circle cx="57" cy="47" r="2.2" fill="#1e293b"/>
+    <path d="M44 55 Q50 61 56 55" stroke-width="2.4"/>
+  </svg>`,
+
+  turtle: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 62 C22 36 74 36 74 62 Z" fill="#16a34a"/>
+    <path d="M36 42 L48 52 L60 42 M48 52 L48 62 M30 53 L66 53" stroke="#dcfce7" stroke-width="2"/>
+    <circle cx="82" cy="52" r="10" fill="#86efac"/>
+    <circle cx="85" cy="50" r="2" fill="#1e293b"/>
+    <path d="M20 62 L76 62 L72 68 L24 68 Z" fill="#fef08a"/>
+    <rect x="28" y="68" width="10" height="12" rx="4" fill="#86efac"/>
+    <rect x="58" y="68" width="10" height="12" rx="4" fill="#86efac"/>
+    <path d="M22 60 L12 58 L20 65" fill="#86efac"/>
+  </svg>`,
+
+  whale: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 58 C18 36 52 30 70 46 C78 53 84 48 88 38 C90 48 87 56 80 60 C87 64 90 70 86 76 C78 72 74 67 66 68 C52 74 18 76 18 58 Z" fill="#38bdf8"/>
+    <path d="M22 62 Q36 68 54 64 L54 71 Q36 74 22 66 Z" fill="#e0f2fe" stroke="none"/>
+    <circle cx="34" cy="53" r="2.4" fill="#1e293b"/>
+    <path d="M44 36 Q42 22 33 20 M44 36 Q46 22 55 20" stroke="#0284c7" stroke-width="3"/>
+  </svg>`,
+
+  rocket: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 12 C64 26 68 48 64 68 L36 68 C32 48 36 26 50 12 Z" fill="#f8fafc"/>
+    <path d="M50 12 C58 20 62 28 63 34 L37 34 C38 28 42 20 50 12 Z" fill="#ef4444"/>
+    <path d="M36 54 L20 70 L36 68 Z" fill="#3b82f6"/>
+    <path d="M64 54 L80 70 L64 68 Z" fill="#3b82f6"/>
+    <circle cx="50" cy="48" r="8" fill="#7dd3fc"/>
+    <path d="M41 68 L50 88 L59 68 Z" fill="#f97316"/>
+    <path d="M45 68 L50 80 L55 68 Z" fill="#fde047" stroke="none"/>
+  </svg>`,
+
+  cake: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="20" y="46" width="60" height="36" rx="8" fill="#fde68a"/>
+    <path d="M20 52 C26 60 34 60 40 52 C46 60 54 60 60 52 C66 60 74 60 80 52 L80 46 L20 46 Z" fill="#f472b6"/>
+    <rect x="46" y="24" width="8" height="22" rx="2" fill="#38bdf8"/>
+    <path d="M50 10 C55 16 55 22 50 24 C45 22 45 16 50 10 Z" fill="#fb923c"/>
+    <line x1="14" y1="82" x2="86" y2="82" stroke-width="3.2"/>
+  </svg>`,
+
+  mushroom: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M38 54 L35 82 C35 86 65 86 65 82 L62 54 Z" fill="#fef3c7"/>
+    <path d="M16 56 C16 24 84 24 84 56 Z" fill="#ef4444"/>
+    <circle cx="36" cy="40" r="6" fill="#fff" stroke="none"/>
+    <circle cx="56" cy="34" r="5" fill="#fff" stroke="none"/>
+    <circle cx="67" cy="46" r="5.5" fill="#fff" stroke="none"/>
+  </svg>`,
+
+  pencil: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-38 50 50)">
+      <rect x="22" y="40" width="48" height="20" fill="#facc15"/>
+      <rect x="12" y="40" width="12" height="20" rx="4" fill="#fb7185"/>
+      <rect x="22" y="40" width="6" height="20" fill="#cbd5e1"/>
+      <polygon points="70,40 90,50 70,60" fill="#fde68a"/>
+      <polygon points="82,46 90,50 82,54" fill="#1e293b"/>
+    </g>
+  </svg>`,
+
+  glasses: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="31" cy="54" r="16" fill="#bae6fd"/>
+    <circle cx="69" cy="54" r="16" fill="#bae6fd"/>
+    <path d="M47 52 Q50 47 53 52" stroke-width="3.2"/>
+    <path d="M15 52 L8 42 M85 52 L92 42" stroke-width="3.2"/>
+    <line x1="25" y1="48" x2="31" y2="42" stroke="#fff" stroke-width="2.4"/>
+    <line x1="63" y1="48" x2="69" y2="42" stroke="#fff" stroke-width="2.4"/>
+  </svg>`,
+
+  flowerpot: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 58 L70 58 L64 86 L36 86 Z" fill="#f97316"/>
+    <rect x="26" y="52" width="48" height="8" rx="3" fill="#fb923c"/>
+    <line x1="50" y1="52" x2="50" y2="32" stroke="#16a34a" stroke-width="3.5"/>
+    <path d="M50 44 C40 40 36 46 44 50" fill="#4ade80"/>
+    <path d="M50 42 C60 38 64 44 56 48" fill="#4ade80"/>
+    <circle cx="50" cy="20" r="7" fill="#f472b6"/>
+    <circle cx="40" cy="26" r="7" fill="#f472b6"/>
+    <circle cx="60" cy="26" r="7" fill="#f472b6"/>
+    <circle cx="44" cy="35" r="7" fill="#f472b6"/>
+    <circle cx="56" cy="35" r="7" fill="#f472b6"/>
+    <circle cx="50" cy="28" r="6" fill="#facc15"/>
+  </svg>`,
+
+  train: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="16" y="42" width="64" height="32" rx="6" fill="#ef4444"/>
+    <rect x="16" y="28" width="28" height="18" rx="4" fill="#3b82f6"/>
+    <rect x="22" y="33" width="16" height="10" rx="2" fill="#bae6fd"/>
+    <rect x="58" y="24" width="12" height="18" rx="2" fill="#334155"/>
+    <circle cx="66" cy="17" r="5" fill="#e2e8f0"/>
+    <circle cx="75" cy="13" r="4" fill="#e2e8f0"/>
+    <polygon points="80,58 92,74 80,74" fill="#facc15"/>
+    <circle cx="30" cy="76" r="8" fill="#475569"/>
+    <circle cx="54" cy="76" r="8" fill="#475569"/>
+    <circle cx="72" cy="76" r="6" fill="#475569"/>
+  </svg>`,
+
+  schoolbag: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M38 24 C38 14 62 14 62 24" stroke-width="4"/>
+    <rect x="22" y="24" width="56" height="62" rx="14" fill="#3b82f6"/>
+    <path d="M22 36 C22 26 78 26 78 36 L78 50 L22 50 Z" fill="#60a5fa"/>
+    <rect x="30" y="56" width="40" height="22" rx="6" fill="#fde047"/>
+    <circle cx="50" cy="48" r="4" fill="#f97316"/>
+  </svg>`,
+
+  fruitbasket: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="34" cy="46" r="12" fill="#ef4444"/>
+    <circle cx="54" cy="42" r="12" fill="#f97316"/>
+    <circle cx="68" cy="48" r="10" fill="#a855f7"/>
+    <path d="M18 54 L82 54 L72 82 L28 82 Z" fill="#d97706"/>
+    <line x1="24" y1="64" x2="76" y2="64" stroke="#92400e"/>
+    <line x1="27" y1="73" x2="73" y2="73" stroke="#92400e"/>
+    <path d="M28 54 C28 20 72 20 72 54" stroke="#92400e" stroke-width="3.2"/>
+  </svg>`,
+
+  leaf: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 80 C22 36 52 16 84 18 C82 54 62 80 20 80 Z" fill="#22c55e"/>
+    <path d="M16 84 L74 26" stroke="#14532d" stroke-width="3"/>
+    <path d="M40 60 L38 42 M54 46 L52 32 M46 54 L64 56" stroke="#14532d" stroke-width="2.2"/>
+  </svg>`,
+
+  raincoat: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 28 C36 14 64 14 64 28 Z" fill="#facc15"/>
+    <path d="M34 30 L14 54 L26 60 L34 48 L26 84 L74 84 L66 48 L74 60 L86 54 L66 30 Z" fill="#fde047"/>
+    <line x1="50" y1="30" x2="50" y2="84" stroke-width="2.2"/>
+    <circle cx="44" cy="46" r="2.2" fill="#f97316"/>
+    <circle cx="44" cy="58" r="2.2" fill="#f97316"/>
+    <circle cx="44" cy="70" r="2.2" fill="#f97316"/>
+  </svg>`,
+
+  birdnest: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="42" cy="48" rx="9" ry="11" fill="#7dd3fc"/>
+    <ellipse cx="58" cy="48" rx="9" ry="11" fill="#fde047"/>
+    <path d="M16 54 C18 82 82 82 84 54 Z" fill="#b45309"/>
+    <path d="M22 62 Q50 72 78 62 M26 70 Q50 78 74 70" stroke="#78350f" stroke-width="2.4"/>
+  </svg>`,
+
+  planet: `<svg viewBox="0 0 100 100" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="50" cy="50" r="22" fill="#a78bfa"/>
+    <ellipse cx="50" cy="52" rx="40" ry="11" transform="rotate(-22 50 52)" stroke="#f59e0b" stroke-width="5"/>
+    <circle cx="43" cy="42" r="4" fill="#ddd6fe" stroke="none"/>
+    <circle cx="58" cy="56" r="3" fill="#7c3aed" stroke="none"/>
+  </svg>`,
+
+  books2: `<svg viewBox="0 0 120 90" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(12,12)">
+      <rect x="0" y="0" width="40" height="58" rx="4" fill="#60a5fa"/>
+      <rect x="6" y="0" width="6" height="58" fill="#2563eb"/>
+      <rect x="16" y="14" width="18" height="12" rx="2" fill="#fff"/>
+    </g>
+    <g transform="translate(64,16)">
+      <rect x="0" y="0" width="40" height="58" rx="4" fill="#f472b6"/>
+      <rect x="6" y="0" width="6" height="58" fill="#db2777"/>
+      <rect x="16" y="14" width="18" height="12" rx="2" fill="#fff"/>
+    </g>
+  </svg>`,
+
+  trees3: `<svg viewBox="0 0 120 90" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    ${[[22,12],[60,8],[98,14]].map(([x,y]) => `
+    <g transform="translate(${x-18},${y})">
+      <rect x="14" y="44" width="8" height="24" fill="#92400e"/>
+      <circle cx="18" cy="28" r="16" fill="#22c55e"/>
+      <circle cx="10" cy="34" r="10" fill="#4ade80"/>
+      <circle cx="26" cy="34" r="10" fill="#16a34a"/>
+    </g>`).join('')}
+  </svg>`,
+
+  pencils4: `<svg viewBox="0 0 120 90" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    ${[[18,'#facc15'],[44,'#60a5fa'],[70,'#fb7185'],[96,'#4ade80']].map(([x,c]) => `
+    <g transform="translate(${x-7},10)">
+      <rect x="0" y="12" width="14" height="44" fill="${c}"/>
+      <rect x="0" y="6" width="14" height="8" rx="2" fill="#fda4af"/>
+      <polygon points="0,56 7,72 14,56" fill="#fde68a"/>
+      <polygon points="4,66 7,72 10,66" fill="#1e293b"/>
+    </g>`).join('')}
+  </svg>`,
+
+  cars1: `<svg viewBox="0 0 120 90" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 58 L26 36 C30 28 38 26 48 26 L74 26 C84 26 90 30 94 38 L104 52 L104 66 L16 66 Z" fill="#ef4444"/>
+    <path d="M32 46 L38 33 L58 33 L58 46 Z" fill="#bae6fd"/>
+    <path d="M64 46 L64 33 L82 33 L88 46 Z" fill="#bae6fd"/>
+    <circle cx="36" cy="68" r="11" fill="#334155"/>
+    <circle cx="36" cy="68" r="5" fill="#cbd5e1"/>
+    <circle cx="84" cy="68" r="11" fill="#334155"/>
+    <circle cx="84" cy="68" r="5" fill="#cbd5e1"/>
+  </svg>`,
+
+  leaves3: `<svg viewBox="0 0 120 90" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    ${[[20,20,'#22c55e'],[58,14,'#4ade80'],[92,24,'#84cc16']].map(([x,y,c]) => `
+    <g transform="translate(${x-14},${y})">
+      <path d="M4 46 C4 18 22 4 32 4 C34 26 24 44 4 46 Z" fill="${c}"/>
+      <line x1="2" y1="48" x2="26" y2="12" stroke="#14532d" stroke-width="2"/>
+    </g>`).join('')}
+  </svg>`,
+
+  fish2: `<svg viewBox="0 0 120 90" fill="none" stroke="#1e293b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    ${[[14,16,'#fb923c'],[48,48,'#38bdf8']].map(([x,y,c]) => `
+    <g transform="translate(${x},${y})">
+      <path d="M16 16 C28 4 48 6 56 16 C48 26 28 28 16 16 Z" fill="${c}"/>
+      <polygon points="16,16 4,6 7,16 4,26" fill="${c}"/>
+      <circle cx="46" cy="14" r="2.2" fill="#1e293b"/>
+    </g>`).join('')}
+  </svg>`,
+
+  cards2: `<svg viewBox="0 0 120 90" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(14,18) rotate(-6 24 28)">
+      <rect x="0" y="0" width="44" height="54" rx="6" fill="#fef08a"/>
+      <circle cx="22" cy="24" r="9" fill="#fb7185"/>
+      <line x1="10" y1="42" x2="34" y2="42"/>
+    </g>
+    <g transform="translate(62,18) rotate(6 24 28)">
+      <rect x="0" y="0" width="44" height="54" rx="6" fill="#bae6fd"/>
+      <polygon points="22,12 29,28 15,28" fill="#6366f1"/>
+      <line x1="10" y1="42" x2="34" y2="42"/>
+    </g>
+  </svg>`,
+
+  stars5: `<svg viewBox="0 0 120 90" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    ${[[24,24],[60,18],[96,24],[40,62],[80,62]].map(([cx,cy]) => `
+    <polygon points="${cx},${cy-13} ${cx+4},${cy-4} ${cx+14},${cy-4} ${cx+6},${cy+3} ${cx+9},${cy+13} ${cx},${cy+7} ${cx-9},${cy+13} ${cx-6},${cy+3} ${cx-14},${cy-4} ${cx-4},${cy-4}" fill="#facc15"/>`).join('')}
+  </svg>`
+};
+
+// ==================== GAME DATA (100 POINTS TOTAL, ZERO SCHOOL NAME) ====================
+const STAGES = [
+  { id: 1, title: '精靈圖鑑喚醒站', sub: '看圖拼注音', emoji: '🔮', maxPts: 20, color: '#ea580c', bg: '#fff7ed' },
+  { id: 2, title: '搗蛋臥底抓抓樂', sub: '圈出不同類的詞', emoji: '🕵️', maxPts: 12, color: '#0284c7', bg: '#f0f9ff' },
+  { id: 3, title: '語詞煉金工坊', sub: '看圖補詞＋造新詞', emoji: '🧪', maxPts: 16, color: '#7c3aed', bg: '#f5f3ff' },
+  { id: 4, title: '聲調音律滑梯', sub: '填入第二字聲調', emoji: '🎵', maxPts: 12, color: '#d97706', bg: '#fffbeb' },
+  { id: 5, title: '好朋友還是相反國', sub: '近義○／反義×', emoji: '⚖️', maxPts: 12, color: '#db2777', bg: '#fdf2f8' },
+  { id: 6, title: '魔法背包整理師', sub: '看圖填單位量詞', emoji: '🎒', maxPts: 8, color: '#059669', bg: '#ecfdf5' },
+  { id: 7, title: '偵探捲軸破案室', sub: '閱讀短文找答案', emoji: '📜', maxPts: 12, color: '#4f46e5', bg: '#eef2ff' },
+  { id: 8, title: '彩虹電路大接通', sub: '看圖連連看', emoji: '⚡', maxPts: 8, color: '#0891b2', bg: '#ecfeff' }
+];
+
+const QUESTION_BANK = {
+  s1: [
+    { id: 'apple', art: 'apple', word: '蘋果', ans: ['ㄆㄧㄥˊ', 'ㄍㄨㄛˇ'], keys: ['ㄆ','ㄅ','ㄍ','ㄎ','ㄧ','ㄨ','ㄥ','ㄣ','ㄛ','ㄡ'] },
+    { id: 'butterfly', art: 'butterfly', word: '蝴蝶', ans: ['ㄏㄨˊ', 'ㄉㄧㄝˊ'], keys: ['ㄏ','ㄈ','ㄉ','ㄊ','ㄧ','ㄨ','ㄝ','ㄟ','ㄚ','ㄥ'] },
+    { id: 'strawberry', art: 'strawberry', word: '草莓', ans: ['ㄘㄠˇ', 'ㄇㄟˊ'], keys: ['ㄘ','ㄗ','ㄇ','ㄋ','ㄠ','ㄡ','ㄟ','ㄞ','ㄧ','ㄨ'] },
+    { id: 'umbrella', art: 'umbrella', word: '雨傘', ans: ['ㄩˇ', 'ㄙㄢˇ'], keys: ['ㄙ','ㄕ','ㄩ','ㄨ','ㄧ','ㄢ','ㄤ','ㄣ','ㄥ','ㄚ'] },
+    { id: 'airplane', art: 'airplane', word: '飛機', ans: ['ㄈㄟ', 'ㄐㄧ'], keys: ['ㄈ','ㄏ','ㄐ','ㄑ','ㄟ','ㄞ','ㄧ','ㄨ','ㄩ','ㄥ'] },
+    { id: 'watermelon', art: 'watermelon', word: '西瓜', ans: ['ㄒㄧ', 'ㄍㄨㄚ'], keys: ['ㄒ','ㄑ','ㄍ','ㄎ','ㄧ','ㄨ','ㄚ','ㄛ','ㄜ','ㄥ'] },
+    { id: 'banana', art: 'banana', word: '香蕉', ans: ['ㄒㄧㄤ', 'ㄐㄧㄠ'], keys: ['ㄒ','ㄐ','ㄑ','ㄧ','ㄤ','ㄠ','ㄢ','ㄡ','ㄨ','ㄥ'] },
+    { id: 'sun', art: 'sun', word: '太陽', ans: ['ㄊㄞˋ', 'ㄧㄤˊ'], keys: ['ㄊ','ㄉ','ㄞ','ㄟ','ㄧ','ㄤ','ㄢ','ㄥ','ㄨ','ㄠ'] },
+    { id: 'turtle', art: 'turtle', word: '烏龜', ans: ['ㄨ', 'ㄍㄨㄟ'], keys: ['ㄍ','ㄎ','ㄨ','ㄩ','ㄟ','ㄞ','ㄧ','ㄡ','ㄢ','ㄥ'] },
+    { id: 'whale', art: 'whale', word: '鯨魚', ans: ['ㄐㄧㄥ', 'ㄩˊ'], keys: ['ㄐ','ㄑ','ㄒ','ㄧ','ㄥ','ㄣ','ㄩ','ㄨ','ㄢ','ㄠ'] },
+    { id: 'rocket', art: 'rocket', word: '火箭', ans: ['ㄏㄨㄛˇ', 'ㄐㄧㄢˋ'], keys: ['ㄏ','ㄈ','ㄐ','ㄑ','ㄨ','ㄛ','ㄧ','ㄢ','ㄤ','ㄣ'] },
+    { id: 'cake', art: 'cake', word: '蛋糕', ans: ['ㄉㄢˋ', 'ㄍㄠ'], keys: ['ㄉ','ㄊ','ㄍ','ㄎ','ㄢ','ㄤ','ㄠ','ㄡ','ㄧ','ㄨ'] },
+    { id: 'mushroom', art: 'mushroom', word: '香菇', ans: ['ㄒㄧㄤ', 'ㄍㄨ'], keys: ['ㄒ','ㄐ','ㄍ','ㄎ','ㄧ','ㄤ','ㄢ','ㄨ','ㄩ','ㄥ'] },
+    { id: 'pencil', art: 'pencil', word: '鉛筆', ans: ['ㄑㄧㄢ', 'ㄅㄧˇ'], keys: ['ㄑ','ㄐ','ㄅ','ㄆ','ㄧ','ㄢ','ㄤ','ㄣ','ㄨ','ㄠ'] },
+    { id: 'glasses', art: 'glasses', word: '眼鏡', ans: ['ㄧㄢˇ', 'ㄐㄧㄥˋ'], keys: ['ㄐ','ㄑ','ㄒ','ㄧ','ㄢ','ㄤ','ㄥ','ㄣ','ㄨ','ㄝ'] }
+  ],
+  s2: [
+    { id: 's2_1', words: ['ㄅㄚ ㄌㄜˋ', 'ㄆㄨˊ ㄊㄠˊ', 'ㄑㄧㄢ ㄅㄧˇ'], labels: ['芭樂', '葡萄', '鉛筆'], odd: 2, reason: '「鉛筆」是文具，芭樂和葡萄都是水果！' },
+    { id: 's2_2', words: ['ㄊㄨˋ ˙ㄗ', 'ㄇㄠ ㄇㄧ', 'ㄅㄞˊ ㄘㄞˋ'], labels: ['兔子', '貓咪', '白菜'], odd: 2, reason: '「白菜」是蔬菜，兔子和貓咪都是動物！' },
+    { id: 's2_3', words: ['ㄏㄨㄛˇ ㄔㄜ', 'ㄌㄨㄣˊ ㄔㄨㄢˊ', 'ㄉㄧㄢˋ ㄕˋ'], labels: ['火車', '輪船', '電視'], odd: 2, reason: '「電視」是電器，火車和輪船都是交通工具！' },
+    { id: 's2_4', words: ['ㄓㄣˇ ㄊㄡˊ', 'ㄇㄧㄢˋ ㄅㄠ', 'ㄅㄠ ˙ㄗ'], labels: ['枕頭', '麵包', '包子'], odd: 0, reason: '「枕頭」是寢具，麵包和包子都是食物！' },
+    { id: 's2_5', words: ['ㄍㄤ ㄑㄧㄣˊ', 'ㄐㄧˊ ㄊㄚ', 'ㄨㄢˇ ㄎㄨㄞˋ'], labels: ['鋼琴', '吉他', '碗筷'], odd: 2, reason: '「碗筷」是餐具，鋼琴和吉他都是樂器！' },
+    { id: 's2_6', words: ['ㄍㄨㄥ ㄩㄢˊ', 'ㄧ ㄩㄢˋ', 'ㄇㄧˋ ㄈㄥ'], labels: ['公園', '醫院', '蜜蜂'], odd: 2, reason: '「蜜蜂」是昆蟲，公園和醫院都是地點！' },
+    { id: 's2_7', words: ['ㄒㄧ ㄍㄨㄚ', 'ㄒㄧㄤ ㄐㄧㄠ', 'ㄕㄨ ㄅㄠ'], labels: ['西瓜', '香蕉', '書包'], odd: 2, reason: '「書包」是上學用品，西瓜和香蕉都是水果！' },
+    { id: 's2_8', words: ['ㄌㄠˇ ㄏㄨˇ', 'ㄉㄚˋ ㄒㄧㄤˋ', 'ㄌㄧㄢˊ ㄏㄨㄚ'], labels: ['老虎', '大象', '蓮花'], odd: 2, reason: '「蓮花」是花朵，老虎和大象都是動物！' },
+    { id: 's2_9', words: ['ㄍㄨㄥ ㄔㄜ', 'ㄈㄟ ㄐㄧ', 'ㄅㄧㄥ ㄒㄧㄤ'], labels: ['公車', '飛機', '冰箱'], odd: 2, reason: '「冰箱」是家電，公車和飛機都是交通工具！' },
+    { id: 's2_10', words: ['ㄕㄤˋ ㄧ', 'ㄎㄨˋ ˙ㄗ', 'ㄋㄧㄡˊ ㄋㄞˇ'], labels: ['上衣', '褲子', '牛奶'], odd: 2, reason: '「牛奶」是飲料，上衣和褲子都是衣服！' },
+    { id: 's2_11', words: ['ㄏㄨㄥˊ ㄙㄜˋ', 'ㄌㄢˊ ㄙㄜˋ', 'ㄒㄧㄠˇ ㄋㄧㄠˇ'], labels: ['紅色', '藍色', '小鳥'], odd: 2, reason: '「小鳥」是動物，紅色和藍色都是顏色！' },
+    { id: 's2_12', words: ['ㄧ ㄕㄥ', 'ㄌㄠˇ ㄕ', 'ㄊㄞˋ ㄧㄤˊ'], labels: ['醫生', '老師', '太陽'], odd: 2, reason: '「太陽」是天空中的星體，醫生和老師都是職業！' },
+    { id: 's2_13', words: ['ㄉㄢˋ ㄍㄠ', 'ㄅㄧㄥˇ ㄍㄢ', 'ㄧˇ ˙ㄗ'], labels: ['蛋糕', '餅乾', '椅子'], odd: 2, reason: '「椅子」是家具，蛋糕和餅乾都是點心！' },
+    { id: 's2_14', words: ['ㄌㄢˊ ㄑㄧㄡˊ', 'ㄗㄨˊ ㄑㄧㄡˊ', 'ㄕㄨ ㄅㄣˇ'], labels: ['籃球', '足球', '書本'], odd: 2, reason: '「書本」是書籍，籃球和足球都是球類運動！' },
+    { id: 's2_15', words: ['ㄒㄩㄝˊ ㄒㄧㄠˋ', 'ㄔㄠ ㄕˋ', 'ㄑㄧㄥ ㄊㄧㄥˊ'], labels: ['學校', '超市', '蜻蜓'], odd: 2, reason: '「蜻蜓」是昆蟲，學校和超市都是地點！' },
+    { id: 's2_16', words: ['ㄔㄨㄣ ㄊㄧㄢ', 'ㄉㄨㄥ ㄊㄧㄢ', 'ㄑㄧㄥ ㄨㄚ'], labels: ['春天', '冬天', '青蛙'], odd: 2, reason: '「青蛙」是動物，春天和冬天都是季節！' },
+    { id: 's2_17', words: ['ㄇㄠˋ ˙ㄗ', 'ㄨㄟˊ ㄐㄧㄣ', 'ㄏㄨˊ ㄉㄧㄝˊ'], labels: ['帽子', '圍巾', '蝴蝶'], odd: 2, reason: '「蝴蝶」是昆蟲，帽子和圍巾都是穿戴用品！' },
+    { id: 's2_18', words: ['ㄊㄞˋ ㄧㄤˊ', 'ㄅㄞˊ ㄩㄣˊ', 'ㄐㄧㄢˇ ㄉㄠ'], labels: ['太陽', '白雲', '剪刀'], odd: 2, reason: '「剪刀」是工具，太陽和白雲都在天空中！' }
+  ],
+  s3: [
+    {
+      id: 'snowman', art: 'snowman', word: '雪人', second: 'ㄖㄣˊ', ans1: 'ㄒㄩㄝˇ',
+      choices1: ['ㄒㄩㄝˇ', 'ㄕㄨㄟˇ', 'ㄒㄧㄝˇ', 'ㄒㄩㄝˊ'],
+      pos2: 'after', ans2: 'ㄏㄨㄚ', newWord: '雪花',
+      choices2: ['ㄏㄨㄚ', 'ㄅㄟ', 'ㄉㄠ', 'ㄓㄨㄛ']
+    },
+    {
+      id: 'fishbowl', art: 'fishbowl', word: '魚缸', second: 'ㄍㄤ', ans1: 'ㄩˊ',
+      choices1: ['ㄩˊ', 'ㄨˊ', 'ㄧˊ', 'ㄩˇ'],
+      pos2: 'before', ans2: 'ㄐㄧㄣ', newWord: '金魚',
+      choices2: ['ㄐㄧㄣ', 'ㄈㄥ', 'ㄅㄧˇ', 'ㄇㄣˊ']
+    },
+    {
+      id: 'teacup', art: 'teacup', word: '茶杯', second: 'ㄅㄟ', ans1: 'ㄔㄚˊ',
+      choices1: ['ㄔㄚˊ', 'ㄘㄚˊ', 'ㄔㄚˇ', 'ㄓㄚˊ'],
+      pos2: 'after', ans2: 'ㄏㄨˊ', newWord: '茶壺',
+      choices2: ['ㄏㄨˊ', 'ㄔㄜ', 'ㄉㄧㄢˋ', 'ㄕㄨ']
+    },
+    {
+      id: 'cave', art: 'cave', word: '山洞', second: 'ㄉㄨㄥˋ', ans1: 'ㄕㄢ',
+      choices1: ['ㄕㄢ', 'ㄙㄢ', 'ㄕㄤ', 'ㄕㄢˇ'],
+      pos2: 'before', ans2: 'ㄆㄚˊ', newWord: '爬山',
+      choices2: ['ㄆㄚˊ', 'ㄏㄜ', 'ㄔㄨㄢ', 'ㄒㄧㄝˇ']
+    },
+    {
+      id: 'flowerpot', art: 'flowerpot', word: '花盆', second: 'ㄆㄣˊ', ans1: 'ㄏㄨㄚ',
+      choices1: ['ㄏㄨㄚ', 'ㄏㄨㄚˊ', 'ㄈㄚ', 'ㄏㄨㄛ'],
+      pos2: 'after', ans2: 'ㄩㄢˊ', newWord: '花園',
+      choices2: ['ㄩㄢˊ', 'ㄅㄟ', 'ㄉㄠ', 'ㄓㄨㄛ']
+    },
+    {
+      id: 'train', art: 'train', word: '火車', second: 'ㄔㄜ', ans1: 'ㄏㄨㄛˇ',
+      choices1: ['ㄏㄨㄛˇ', 'ㄏㄨㄛˊ', 'ㄈㄛˇ', 'ㄏㄨㄚˇ'],
+      pos2: 'after', ans2: 'ㄕㄢ', newWord: '火山',
+      choices2: ['ㄕㄢ', 'ㄅㄧˇ', 'ㄇㄠ', 'ㄓㄨㄛ']
+    },
+    {
+      id: 'schoolbag', art: 'schoolbag', word: '書包', second: 'ㄅㄠ', ans1: 'ㄕㄨ',
+      choices1: ['ㄕㄨ', 'ㄙㄨ', 'ㄕㄨˇ', 'ㄔㄨ'],
+      pos2: 'after', ans2: 'ㄅㄣˇ', newWord: '書本',
+      choices2: ['ㄅㄣˇ', 'ㄩˊ', 'ㄏㄨㄚ', 'ㄇㄣˊ']
+    },
+    {
+      id: 'fruitbasket', art: 'fruitbasket', word: '水果', second: 'ㄍㄨㄛˇ', ans1: 'ㄕㄨㄟˇ',
+      choices1: ['ㄕㄨㄟˇ', 'ㄙㄨㄟˇ', 'ㄕㄨㄟˊ', 'ㄒㄩㄝˇ'],
+      pos2: 'before', ans2: 'ㄏㄜ', newWord: '喝水',
+      choices2: ['ㄏㄜ', 'ㄆㄠˇ', 'ㄒㄧㄝˇ', 'ㄔㄨㄢ']
+    },
+    {
+      id: 'leaf', art: 'leaf', word: '樹葉', second: 'ㄧㄝˋ', ans1: 'ㄕㄨˋ',
+      choices1: ['ㄕㄨˋ', 'ㄙㄨˋ', 'ㄕㄨˇ', 'ㄔㄨˋ'],
+      pos2: 'before', ans2: 'ㄉㄚˋ', newWord: '大樹',
+      choices2: ['ㄉㄚˋ', 'ㄇㄢˋ', 'ㄊㄧㄢˊ', 'ㄋㄨㄢˇ']
+    },
+    {
+      id: 'raincoat', art: 'raincoat', word: '雨衣', second: 'ㄧ', ans1: 'ㄩˇ',
+      choices1: ['ㄩˇ', 'ㄨˇ', 'ㄧˇ', 'ㄩˊ'],
+      pos2: 'before', ans2: 'ㄒㄧㄚˋ', newWord: '下雨',
+      choices2: ['ㄒㄧㄚˋ', 'ㄔ', 'ㄏㄜ', 'ㄉㄨˊ']
+    },
+    {
+      id: 'birdnest', art: 'birdnest', word: '鳥窩', second: 'ㄨㄛ', ans1: 'ㄋㄧㄠˇ',
+      choices1: ['ㄋㄧㄠˇ', 'ㄌㄧㄠˇ', 'ㄋㄧㄠˊ', 'ㄇㄧㄠˇ'],
+      pos2: 'before', ans2: 'ㄒㄧㄠˇ', newWord: '小鳥',
+      choices2: ['ㄒㄧㄠˇ', 'ㄔㄤˊ', 'ㄎㄨㄞˋ', 'ㄌㄥˇ']
+    },
+    {
+      id: 'planet', art: 'planet', word: '星球', second: 'ㄑㄧㄡˊ', ans1: 'ㄒㄧㄥ',
+      choices1: ['ㄒㄧㄥ', 'ㄒㄧㄣ', 'ㄑㄧㄥ', 'ㄒㄧㄥˊ'],
+      pos2: 'after', ans2: 'ㄎㄨㄥ', newWord: '星空',
+      choices2: ['ㄎㄨㄥ', 'ㄅㄟ', 'ㄉㄠ', 'ㄇㄠˋ']
+    }
+  ],
+  s4: [
+    { id: 't_朋友', word: '朋友', c1: 'ㄆㄥˊ', c2: 'ㄧㄡ□', ans: 'ˇ' },
+    { id: 't_快樂', word: '快樂', c1: 'ㄎㄨㄞˋ', c2: 'ㄌㄜ□', ans: 'ˋ' },
+    { id: 't_同學', word: '同學', c1: 'ㄊㄨㄥˊ', c2: 'ㄒㄩㄝ□', ans: 'ˊ' },
+    { id: 't_彩虹', word: '彩虹', c1: 'ㄘㄞˇ', c2: 'ㄏㄨㄥ□', ans: 'ˊ' },
+    { id: 't_鞋子', word: '鞋子', c1: 'ㄒㄧㄝˊ', c2: '□ㄗ', ans: '˙' },
+    { id: 't_準備', word: '準備', c1: 'ㄓㄨㄣˇ', c2: 'ㄅㄟ□', ans: 'ˋ' },
+    { id: 't_海洋', word: '海洋', c1: 'ㄏㄞˇ', c2: 'ㄧㄤ□', ans: 'ˊ' },
+    { id: 't_葡萄', word: '葡萄', c1: 'ㄆㄨˊ', c2: 'ㄊㄠ□', ans: 'ˊ' },
+    { id: 't_籃球', word: '籃球', c1: 'ㄌㄢˊ', c2: 'ㄑㄧㄡ□', ans: 'ˊ' },
+    { id: 't_太陽', word: '太陽', c1: 'ㄊㄞˋ', c2: 'ㄧㄤ□', ans: 'ˊ' },
+    { id: 't_水果', word: '水果', c1: 'ㄕㄨㄟˇ', c2: 'ㄍㄨㄛ□', ans: 'ˇ' },
+    { id: 't_鉛筆', word: '鉛筆', c1: 'ㄑㄧㄢ', c2: 'ㄅㄧ□', ans: 'ˇ' },
+    { id: 't_小鳥', word: '小鳥', c1: 'ㄒㄧㄠˇ', c2: 'ㄋㄧㄠ□', ans: 'ˇ' },
+    { id: 't_雨傘', word: '雨傘', c1: 'ㄩˇ', c2: 'ㄙㄢ□', ans: 'ˇ' },
+    { id: 't_表演', word: '表演', c1: 'ㄅㄧㄠˇ', c2: 'ㄧㄢ□', ans: 'ˇ' },
+    { id: 't_學校', word: '學校', c1: 'ㄒㄩㄝˊ', c2: 'ㄒㄧㄠ□', ans: 'ˋ' },
+    { id: 't_故事', word: '故事', c1: 'ㄍㄨˋ', c2: 'ㄕ□', ans: 'ˋ' },
+    { id: 't_運動', word: '運動', c1: 'ㄩㄣˋ', c2: 'ㄉㄨㄥ□', ans: 'ˋ' },
+    { id: 't_樹葉', word: '樹葉', c1: 'ㄕㄨˋ', c2: 'ㄧㄝ□', ans: 'ˋ' },
+    { id: 't_桌子', word: '桌子', c1: 'ㄓㄨㄛ', c2: '□ㄗ', ans: '˙' },
+    { id: 't_兔子', word: '兔子', c1: 'ㄊㄨˋ', c2: '□ㄗ', ans: '˙' },
+    { id: 't_媽媽', word: '媽媽', c1: 'ㄇㄚ', c2: '□ㄇㄚ', ans: '˙' },
+    { id: 't_杯子', word: '杯子', c1: 'ㄅㄟ', c2: '□ㄗ', ans: '˙' },
+    { id: 't_帽子', word: '帽子', c1: 'ㄇㄠˋ', c2: '□ㄗ', ans: '˙' }
+  ],
+  s5: [
+    { id: 's5_1', a: 'ㄎㄞ ㄒㄧㄣ', b: 'ㄍㄠ ㄒㄧㄥˋ', ha: '開心', hb: '高興', same: true },
+    { id: 's5_2', a: 'ㄉㄚˇ ㄎㄞ', b: 'ㄍㄨㄢ ㄅㄧˋ', ha: '打開', hb: '關閉', same: false },
+    { id: 's5_3', a: 'ㄢ ㄐㄧㄥˋ', b: 'ㄔㄠˇ ㄋㄠˋ', ha: '安靜', hb: '吵鬧', same: false },
+    { id: 's5_4', a: 'ㄐㄧㄥ ㄔㄤˊ', b: 'ㄔㄤˊ ㄔㄤˊ', ha: '經常', hb: '常常', same: true },
+    { id: 's5_5', a: 'ㄅㄤ ㄇㄤˊ', b: 'ㄒㄧㄝˊ ㄓㄨˋ', ha: '幫忙', hb: '協助', same: true },
+    { id: 's5_6', a: 'ㄖㄨㄥˊ ㄧˋ', b: 'ㄎㄨㄣˋ ㄋㄢˊ', ha: '容易', hb: '困難', same: false },
+    { id: 's5_7', a: 'ㄇㄟˇ ㄌㄧˋ', b: 'ㄏㄠˇ ㄎㄢˋ', ha: '美麗', hb: '好看', same: true },
+    { id: 's5_8', a: 'ㄘㄨㄥ ㄇㄧㄥˊ', b: 'ㄐㄧ ㄌㄧㄥˊ', ha: '聰明', hb: '機靈', same: true },
+    { id: 's5_9', a: 'ㄩㄥˇ ㄍㄢˇ', b: 'ㄧㄥ ㄩㄥˇ', ha: '勇敢', hb: '英勇', same: true },
+    { id: 's5_10', a: 'ㄒㄧˇ ㄏㄨㄢ', b: 'ㄒㄧˇ ㄞˋ', ha: '喜歡', hb: '喜愛', same: true },
+    { id: 's5_11', a: 'ㄌㄧˋ ㄎㄜˋ', b: 'ㄇㄚˇ ㄕㄤˋ', ha: '立刻', hb: '馬上', same: true },
+    { id: 's5_12', a: 'ㄒㄩㄣˊ ㄓㄠˇ', b: 'ㄓㄠˇ ㄒㄩㄣˊ', ha: '尋找', hb: '找尋', same: true },
+    { id: 's5_13', a: 'ㄓㄨㄢ ㄒㄧㄣ', b: 'ㄖㄣˋ ㄓㄣ', ha: '專心', hb: '認真', same: true },
+    { id: 's5_14', a: 'ㄎㄞ ㄕˇ', b: 'ㄐㄧㄝˊ ㄕㄨˋ', ha: '開始', hb: '結束', same: false },
+    { id: 's5_15', a: 'ㄍㄢ ㄐㄧㄥˋ', b: 'ㄤ ㄗㄤ', ha: '乾淨', hb: '骯髒', same: false },
+    { id: 's5_16', a: 'ㄑㄧㄢˊ ㄐㄧㄣˋ', b: 'ㄏㄡˋ ㄊㄨㄟˋ', ha: '前進', hb: '後退', same: false },
+    { id: 's5_17', a: 'ㄨㄣ ㄋㄨㄢˇ', b: 'ㄏㄢˊ ㄌㄥˇ', ha: '溫暖', hb: '寒冷', same: false },
+    { id: 's5_18', a: 'ㄒㄧˇ ㄏㄨㄢ', b: 'ㄊㄠˇ ㄧㄢˋ', ha: '喜歡', hb: '討厭', same: false },
+    { id: 's5_19', a: 'ㄎㄨㄞˋ ㄌㄜˋ', b: 'ㄋㄢˊ ㄍㄨㄛˋ', ha: '快樂', hb: '難過', same: false },
+    { id: 's5_20', a: 'ㄢ ㄑㄩㄢˊ', b: 'ㄨㄟˊ ㄒㄧㄢˇ', ha: '安全', hb: '危險', same: false }
+  ],
+  s6: [
+    { id: 'cloud1', art: 'cloud1', numHan: '一', noun: 'ㄅㄞˊ ㄩㄣˊ', word: '一朵白雲', ans: 'ㄉㄨㄛˇ', choices: ['ㄉㄨㄛˇ', 'ㄅㄚˇ', 'ㄊㄧㄠˊ', 'ㄓ'] },
+    { id: 'scissors2', art: 'scissors2', numHan: '二', noun: 'ㄐㄧㄢˇ ㄉㄠ', word: '二把剪刀', ans: 'ㄅㄚˇ', choices: ['ㄉㄨㄛˇ', 'ㄅㄚˇ', 'ㄐㄧㄢˋ', 'ㄓㄤ'] },
+    { id: 'towels3', art: 'towels3', numHan: '三', noun: 'ㄇㄠˊ ㄐㄧㄣ', word: '三條毛巾', ans: 'ㄊㄧㄠˊ', choices: ['ㄎㄜ', 'ㄆㄧㄢˋ', 'ㄊㄧㄠˊ', 'ㄓ'] },
+    { id: 'chicks4', art: 'chicks4', numHan: '四', noun: 'ㄒㄧㄠˇ ㄐㄧ', word: '四隻小雞', ans: 'ㄓ', choices: ['ㄅㄚˇ', 'ㄓ', 'ㄉㄨㄛˇ', 'ㄊㄧㄠˊ'] },
+    { id: 'books2', art: 'books2', numHan: '二', noun: 'ㄎㄜˋ ㄅㄣˇ', word: '二本課本', ans: 'ㄅㄣˇ', choices: ['ㄅㄣˇ', 'ㄓㄤ', 'ㄅㄚˇ', 'ㄉㄨㄛˇ'] },
+    { id: 'trees3', art: 'trees3', numHan: '三', noun: 'ㄉㄚˋ ㄕㄨˋ', word: '三棵大樹', ans: 'ㄎㄜ', choices: ['ㄎㄜ', 'ㄊㄧㄠˊ', 'ㄓ', 'ㄅㄣˇ'] },
+    { id: 'pencils4', art: 'pencils4', numHan: '四', noun: 'ㄑㄧㄢ ㄅㄧˇ', word: '四枝鉛筆', ans: 'ㄓ', choices: ['ㄓ', 'ㄉㄨㄛˇ', 'ㄎㄜ', 'ㄅㄣˇ'] },
+    { id: 'cars1', art: 'cars1', numHan: '一', noun: 'ㄑㄧˋ ㄔㄜ', word: '一輛汽車', ans: 'ㄌㄧㄤˋ', choices: ['ㄌㄧㄤˋ', 'ㄓ', 'ㄅㄚˇ', 'ㄆㄧㄢˋ'] },
+    { id: 'leaves3', art: 'leaves3', numHan: '三', noun: 'ㄕㄨˋ ㄧㄝˋ', word: '三片樹葉', ans: 'ㄆㄧㄢˋ', choices: ['ㄆㄧㄢˋ', 'ㄌㄧㄤˋ', 'ㄅㄣˇ', 'ㄅㄚˇ'] },
+    { id: 'fish2', art: 'fish2', numHan: '二', noun: 'ㄒㄧㄠˇ ㄩˊ', word: '二條小魚', ans: 'ㄊㄧㄠˊ', choices: ['ㄊㄧㄠˊ', 'ㄅㄣˇ', 'ㄎㄜ', 'ㄅㄚˇ'] },
+    { id: 'cards2', art: 'cards2', numHan: '二', noun: 'ㄎㄚˇ ㄆㄧㄢˋ', word: '二張卡片', ans: 'ㄓㄤ', choices: ['ㄓㄤ', 'ㄅㄚˇ', 'ㄊㄧㄠˊ', 'ㄎㄜ'] },
+    { id: 'stars5', art: 'stars5', numHan: '五', noun: 'ㄒㄧㄥ ㄒㄧㄥ', word: '五顆星星', ans: 'ㄎㄜ', choices: ['ㄎㄜ', 'ㄓㄤ', 'ㄌㄧㄤˋ', 'ㄅㄣˇ'] }
+  ],
+  s7: [
+    {
+      id: 'p1',
+      speech: '週末早上，小美和哥哥去市場買菜。小美挑選了番茄，哥哥買了豆腐，打算回家請媽媽煮湯。',
+      cols: [
+        ['ㄓㄡ', 'ㄇㄛˋ', 'ㄗㄠˇ', 'ㄕㄤˋ', '，', ['ㄒㄧㄠˇ', 'ㄇㄟˇ'], 'ㄏㄢˋ', 'ㄍㄜ', '˙ㄍㄜ'],
+        ['ㄑㄩˋ', 'ㄕˋ', 'ㄔㄤˇ', 'ㄇㄞˇ', 'ㄘㄞˋ', '。'],
+        [['ㄒㄧㄠˇ', 'ㄇㄟˇ'], 'ㄊㄧㄠ', 'ㄒㄩㄢˇ', '˙ㄌㄜ', 'ㄈㄢ', 'ㄑㄧㄝˊ', '，'],
+        ['ㄍㄜ', '˙ㄍㄜ', 'ㄇㄞˇ', '˙ㄌㄜ', 'ㄉㄡˋ', 'ㄈㄨˇ', '，'],
+        ['ㄉㄚˇ', 'ㄙㄨㄢˋ', 'ㄏㄨㄟˊ', 'ㄐㄧㄚ', 'ㄑㄧㄥˇ', 'ㄇㄚ', '˙ㄇㄚ', 'ㄓㄨˇ', 'ㄊㄤ', '。']
+      ],
+      questions: [
+        { q: 'ㄒㄧㄠˇ ㄇㄟˇ ㄏㄢˋ ㄍㄜ ˙ㄍㄜ ㄑㄩˋ ㄋㄚˇ ㄌㄧˇ ㄇㄞˇ ㄘㄞˋ ？', opts: ['ㄒㄩㄝˊ ㄒㄧㄠˋ', 'ㄕˋ ㄔㄤˇ', 'ㄕㄨ ㄉㄧㄢˋ', 'ㄔㄜ ㄓㄢˋ'], ans: 1 },
+        { q: 'ㄒㄧㄠˇ ㄇㄟˇ ㄊㄧㄠ ㄒㄩㄢˇ ˙ㄌㄜ ㄕㄣˊ ˙ㄇㄜ ？', opts: ['ㄉㄡˋ ㄈㄨˇ', 'ㄌㄨㄛˊ ㄅㄛ', 'ㄈㄢ ㄑㄧㄝˊ', 'ㄏㄨㄤˊ ㄍㄨㄚ'], ans: 2 },
+        { q: 'ㄊㄚ ˙ㄇㄣ ㄉㄚˇ ㄙㄨㄢˋ ㄑㄧㄥˇ ㄕㄟˊ ㄓㄨˇ ㄊㄤ ？', opts: ['ㄅㄚˋ ˙ㄅㄚ', 'ㄍㄜ ˙ㄍㄜ', 'ㄐㄧㄝˇ ˙ㄐㄧㄝ', 'ㄇㄚ ˙ㄇㄚ'], ans: 3 }
+      ]
+    },
+    {
+      id: 'p2',
+      speech: '星期天下午，樂樂到圖書館借故事書。他坐在沙發上認真閱讀，還把精彩的心得寫在筆記本上。',
+      cols: [
+        ['ㄒㄧㄥ', 'ㄑㄧˊ', 'ㄊㄧㄢ', 'ㄒㄧㄚˋ', 'ㄨˇ', '，', ['ㄌㄜˋ', 'ㄌㄜˋ'], 'ㄉㄠˋ'],
+        ['ㄊㄨˊ', 'ㄕㄨ', 'ㄍㄨㄢˇ', 'ㄐㄧㄝˋ', 'ㄍㄨˋ', 'ㄕˋ', 'ㄕㄨ', '。'],
+        ['ㄊㄚ', 'ㄗㄨㄛˋ', 'ㄗㄞˋ', 'ㄕㄚ', 'ㄈㄚ', 'ㄕㄤˋ', 'ㄖㄣˋ', 'ㄓㄣ', 'ㄩㄝˋ', 'ㄉㄨˊ', '，'],
+        ['ㄏㄞˊ', 'ㄅㄚˇ', 'ㄐㄧㄥ', 'ㄘㄞˇ', '˙ㄉㄜ', 'ㄒㄧㄣ', 'ㄉㄜˊ'],
+        ['ㄒㄧㄝˇ', 'ㄗㄞˋ', 'ㄅㄧˇ', 'ㄐㄧˋ', 'ㄅㄣˇ', 'ㄕㄤˋ', '。']
+      ],
+      questions: [
+        { q: 'ㄌㄜˋ ㄌㄜˋ ㄉㄠˋ ㄊㄨˊ ㄕㄨ ㄍㄨㄢˇ ㄐㄧㄝˋ ㄕㄣˊ ˙ㄇㄜ ？', opts: ['ㄇㄢˋ ㄏㄨㄚˋ ㄕㄨ', 'ㄍㄨˋ ㄕˋ ㄕㄨ', 'ㄗㄚˊ ㄓˋ', 'ㄗˋ ㄉㄧㄢˇ'], ans: 1 },
+        { q: 'ㄌㄜˋ ㄌㄜˋ ㄗㄨㄛˋ ㄗㄞˋ ㄋㄚˇ ㄌㄧˇ ㄩㄝˋ ㄉㄨˊ ？', opts: ['ㄕㄚ ㄈㄚ', 'ㄉㄧˋ ㄅㄢˇ', 'ㄔㄨㄤˊ ㄆㄨˋ', 'ㄊㄞˊ ㄐㄧㄝ'], ans: 0 },
+        { q: 'ㄌㄜˋ ㄌㄜˋ ㄅㄚˇ ㄒㄧㄣ ㄉㄜˊ ㄒㄧㄝˇ ㄗㄞˋ ㄋㄚˇ ㄌㄧˇ ？', opts: ['ㄏㄟ ㄅㄢˇ', 'ㄒㄧㄣˋ ㄓˇ', 'ㄅㄧˇ ㄐㄧˋ ㄅㄣˇ', 'ㄏㄨㄚˋ ㄘㄜˋ'], ans: 2 }
+      ]
+    },
+    {
+      id: 'p3',
+      speech: '星期六早上，小明和爸爸去公園放風箏。天空藍藍的，風箏飛得高高的，小明高興得拍手叫好。',
+      cols: [
+        ['ㄒㄧㄥ', 'ㄑㄧˊ', 'ㄌㄧㄡˋ', 'ㄗㄠˇ', 'ㄕㄤˋ', '，', ['ㄒㄧㄠˇ', 'ㄇㄧㄥˊ'], 'ㄏㄢˋ'],
+        ['ㄅㄚˋ', '˙ㄅㄚ', 'ㄑㄩˋ', 'ㄍㄨㄥ', 'ㄩㄢˊ', 'ㄈㄤˋ', 'ㄈㄥ', 'ㄓㄥ', '。'],
+        ['ㄊㄧㄢ', 'ㄎㄨㄥ', 'ㄌㄢˊ', 'ㄌㄢˊ', '˙ㄉㄜ', '，', 'ㄈㄥ', 'ㄓㄥ', 'ㄈㄟ', '˙ㄉㄜ'],
+        ['ㄍㄠ', 'ㄍㄠ', '˙ㄉㄜ', '，', ['ㄒㄧㄠˇ', 'ㄇㄧㄥˊ'], 'ㄍㄠ', 'ㄒㄧㄥˋ', '˙ㄉㄜ'],
+        ['ㄆㄞ', 'ㄕㄡˇ', 'ㄐㄧㄠˋ', 'ㄏㄠˇ', '。']
+      ],
+      questions: [
+        { q: 'ㄒㄧㄠˇ ㄇㄧㄥˊ ㄏㄢˋ ㄅㄚˋ ˙ㄅㄚ ㄑㄩˋ ㄋㄚˇ ㄌㄧˇ ？', opts: ['ㄒㄩㄝˊ ㄒㄧㄠˋ', 'ㄍㄨㄥ ㄩㄢˊ', 'ㄉㄨㄥˋ ㄨˋ ㄩㄢˊ', 'ㄏㄞˇ ㄅㄧㄢ'], ans: 1 },
+        { q: 'ㄊㄚ ˙ㄇㄣ ㄗㄞˋ ㄍㄨㄥ ㄩㄢˊ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ？', opts: ['ㄈㄤˋ ㄈㄥ ㄓㄥ', 'ㄉㄚˇ ㄌㄢˊ ㄑㄧㄡˊ', 'ㄏㄨㄚˋ ㄊㄨˊ ㄏㄨㄚˋ', 'ㄑㄧˊ ㄐㄧㄠˇ ㄊㄚˋ ㄔㄜ'], ans: 0 },
+        { q: 'ㄒㄧㄠˇ ㄇㄧㄥˊ ˙ㄉㄜ ㄒㄧㄣ ㄑㄧㄥˊ ㄗㄣˇ ˙ㄇㄜ ㄧㄤˋ ？', opts: ['ㄋㄢˊ ㄍㄨㄛˋ', 'ㄕㄥ ㄑㄧˋ', 'ㄍㄠ ㄒㄧㄥˋ', 'ㄏㄞˋ ㄆㄚˋ'], ans: 2 }
+      ]
+    },
+    {
+      id: 'p4',
+      speech: '假日下午，小華和姊姊去動物園玩。他們看到長頸鹿在吃樹葉，還看到小猴子在樹上盪鞦韆。',
+      cols: [
+        ['ㄐㄧㄚˋ', 'ㄖˋ', 'ㄒㄧㄚˋ', 'ㄨˇ', '，', ['ㄒㄧㄠˇ', 'ㄏㄨㄚˊ'], 'ㄏㄢˋ', 'ㄐㄧㄝˇ', '˙ㄐㄧㄝ'],
+        ['ㄑㄩˋ', 'ㄉㄨㄥˋ', 'ㄨˋ', 'ㄩㄢˊ', 'ㄨㄢˊ', '。'],
+        ['ㄊㄚ', '˙ㄇㄣ', 'ㄎㄢˋ', 'ㄉㄠˋ', 'ㄔㄤˊ', 'ㄐㄧㄥˇ', 'ㄌㄨˋ', 'ㄗㄞˋ', 'ㄔ', 'ㄕㄨˋ', 'ㄧㄝˋ', '，'],
+        ['ㄏㄞˊ', 'ㄎㄢˋ', 'ㄉㄠˋ', 'ㄒㄧㄠˇ', 'ㄏㄡˊ', '˙ㄗ', 'ㄗㄞˋ', 'ㄕㄨˋ', 'ㄕㄤˋ'],
+        ['ㄉㄤˋ', 'ㄑㄧㄡ', 'ㄑㄧㄢ', '。']
+      ],
+      questions: [
+        { q: 'ㄒㄧㄠˇ ㄏㄨㄚˊ ㄏㄢˋ ㄐㄧㄝˇ ˙ㄐㄧㄝ ㄑㄩˋ ㄋㄚˇ ㄌㄧˇ ㄨㄢˊ ？', opts: ['ㄕㄨ ㄉㄧㄢˋ', 'ㄉㄨㄥˋ ㄨˋ ㄩㄢˊ', 'ㄧ ㄩㄢˋ', 'ㄔㄠ ㄕˋ'], ans: 1 },
+        { q: 'ㄔㄤˊ ㄐㄧㄥˇ ㄌㄨˋ ㄗㄞˋ ㄔ ㄕㄣˊ ˙ㄇㄜ ？', opts: ['ㄆㄧㄥˊ ㄍㄨㄛˇ', 'ㄒㄧㄤ ㄐㄧㄠ', 'ㄕㄨˋ ㄧㄝˋ', 'ㄇㄧㄢˋ ㄅㄠ'], ans: 2 },
+        { q: 'ㄒㄧㄠˇ ㄏㄡˊ ˙ㄗ ㄗㄞˋ ㄕㄨˋ ㄕㄤˋ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ？', opts: ['ㄉㄤˋ ㄑㄧㄡ ㄑㄧㄢ', 'ㄕㄨㄟˋ ㄐㄧㄠˋ', 'ㄔㄤˋ ㄍㄜ', 'ㄎㄢˋ ㄕㄨ'], ans: 0 }
+      ]
+    },
+    {
+      id: 'p5',
+      speech: '春天來了，小花在院子裡種向日葵。她每天早起幫花澆水，沒多久就開出黃色的美麗花朵。',
+      cols: [
+        ['ㄔㄨㄣ', 'ㄊㄧㄢ', 'ㄌㄞˊ', '˙ㄌㄜ', '，', ['ㄒㄧㄠˇ', 'ㄏㄨㄚ'], 'ㄗㄞˋ', 'ㄩㄢˋ', '˙ㄗ', 'ㄌㄧˇ'],
+        ['ㄓㄨㄥˋ', 'ㄒㄧㄤˋ', 'ㄖˋ', 'ㄎㄨㄟˊ', '。'],
+        ['ㄊㄚ', 'ㄇㄟˇ', 'ㄊㄧㄢ', 'ㄗㄠˇ', 'ㄑㄧˇ', 'ㄅㄤ', 'ㄏㄨㄚ', 'ㄐㄧㄠ', 'ㄕㄨㄟˇ', '，'],
+        ['ㄇㄟˊ', 'ㄉㄨㄛ', 'ㄐㄧㄡˇ', 'ㄐㄧㄡˋ', 'ㄎㄞ', 'ㄔㄨ', 'ㄏㄨㄤˊ', 'ㄙㄜˋ', '˙ㄉㄜ'],
+        ['ㄇㄟˇ', 'ㄌㄧˋ', 'ㄏㄨㄚ', 'ㄉㄨㄛˇ', '。']
+      ],
+      questions: [
+        { q: 'ㄒㄧㄠˇ ㄏㄨㄚ ㄗㄞˋ ㄩㄢˋ ˙ㄗ ㄌㄧˇ ㄓㄨㄥˋ ㄕㄣˊ ˙ㄇㄜ ？', opts: ['ㄒㄧㄤˋ ㄖˋ ㄎㄨㄟˊ', 'ㄒㄧ ㄍㄨㄚ', 'ㄘㄠˇ ㄇㄟˊ', 'ㄅㄞˊ ㄘㄞˋ'], ans: 0 },
+        { q: 'ㄒㄧㄠˇ ㄏㄨㄚ ㄇㄟˇ ㄊㄧㄢ ㄗㄠˇ ㄑㄧˇ ㄅㄤ ㄏㄨㄚ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ？', opts: ['ㄐㄧㄢˇ ㄓ', 'ㄐㄧㄠ ㄕㄨㄟˇ', 'ㄏㄨㄚˋ ㄏㄨㄚˋ', 'ㄔㄤˋ ㄍㄜ'], ans: 1 },
+        { q: 'ㄎㄞ ㄔㄨ ˙ㄉㄜ ㄏㄨㄚ ㄉㄨㄛˇ ㄕˋ ㄕㄣˊ ˙ㄇㄜ ㄧㄢˊ ㄙㄜˋ ？', opts: ['ㄏㄨㄥˊ ㄙㄜˋ', 'ㄌㄢˊ ㄙㄜˋ', 'ㄗˇ ㄙㄜˋ', 'ㄏㄨㄤˊ ㄙㄜˋ'], ans: 3 }
+      ]
+    },
+    {
+      id: 'p6',
+      speech: '雨天下午，小安在廚房跟奶奶學包水餃。他們把高麗菜和豬肉放進水餃皮裡，煮好後吃起來好香甜。',
+      cols: [
+        ['ㄩˇ', 'ㄊㄧㄢ', 'ㄒㄧㄚˋ', 'ㄨˇ', '，', ['ㄒㄧㄠˇ', 'ㄢ'], 'ㄗㄞˋ', 'ㄔㄨˊ', 'ㄈㄤˊ'],
+        ['ㄍㄣ', 'ㄋㄞˇ', '˙ㄋㄞ', 'ㄒㄩㄝˊ', 'ㄅㄠ', 'ㄕㄨㄟˇ', 'ㄐㄧㄠˇ', '。'],
+        ['ㄊㄚ', '˙ㄇㄣ', 'ㄅㄚˇ', 'ㄍㄠ', 'ㄌㄧˋ', 'ㄘㄞˋ', 'ㄏㄢˋ', 'ㄓㄨ', 'ㄖㄡˋ'],
+        ['ㄈㄤˋ', 'ㄐㄧㄣˋ', 'ㄕㄨㄟˇ', 'ㄐㄧㄠˇ', 'ㄆㄧˊ', 'ㄌㄧˇ', '，'],
+        ['ㄓㄨˇ', 'ㄏㄠˇ', 'ㄏㄡˋ', 'ㄔ', 'ㄑㄧˇ', 'ㄌㄞˊ', 'ㄏㄠˇ', 'ㄒㄧㄤ', 'ㄊㄧㄢˊ', '。']
+      ],
+      questions: [
+        { q: 'ㄒㄧㄠˇ ㄢ ㄍㄣ ㄕㄟˊ ㄒㄩㄝˊ ㄅㄠ ㄕㄨㄟˇ ㄐㄧㄠˇ ？', opts: ['ㄇㄚ ˙ㄇㄚ', 'ㄋㄞˇ ˙ㄋㄞ', 'ㄅㄚˋ ˙ㄅㄚ', 'ㄍㄜ ˙ㄍㄜ'], ans: 1 },
+        { q: 'ㄊㄚ ˙ㄇㄣ ㄗㄞˋ ㄋㄚˇ ㄌㄧˇ ㄅㄠ ㄕㄨㄟˇ ㄐㄧㄠˇ ？', opts: ['ㄎㄜˋ ㄊㄧㄥ', 'ㄕㄨ ㄈㄤˊ', 'ㄔㄨˊ ㄈㄤˊ', 'ㄩㄢˋ ˙ㄗ'], ans: 2 },
+        { q: 'ㄕㄨㄟˇ ㄐㄧㄠˇ ㄌㄧˇ ㄅㄠ ˙ㄌㄜ ㄍㄠ ㄌㄧˋ ㄘㄞˋ ㄏㄢˋ ㄕㄣˊ ˙ㄇㄜ ？', opts: ['ㄓㄨ ㄖㄡˋ', 'ㄉㄡˋ ㄈㄨˇ', 'ㄈㄢ ㄑㄧㄝˊ', 'ㄐㄧ ㄉㄢˋ'], ans: 0 }
+      ]
+    }
+  ],
+  s8: [
+    { id: 'dino', art: 'dinosaur', word: '恐龍', zy: 'ㄎㄨㄥˇ ㄌㄨㄥˊ' },
+    { id: 'clock', art: 'alarmclock', word: '鬧鐘', zy: 'ㄋㄠˋ ㄓㄨㄥ' },
+    { id: 'kite', art: 'kite', word: '風箏', zy: 'ㄈㄥ ㄓㄥ' },
+    { id: 'burger', art: 'burger', word: '漢堡', zy: 'ㄏㄢˋ ㄅㄠˇ' },
+    { id: 'watermelon', art: 'watermelon', word: '西瓜', zy: 'ㄒㄧ ㄍㄨㄚ' },
+    { id: 'banana', art: 'banana', word: '香蕉', zy: 'ㄒㄧㄤ ㄐㄧㄠ' },
+    { id: 'turtle', art: 'turtle', word: '烏龜', zy: 'ㄨ ㄍㄨㄟ' },
+    { id: 'whale', art: 'whale', word: '鯨魚', zy: 'ㄐㄧㄥ ㄩˊ' },
+    { id: 'rocket', art: 'rocket', word: '火箭', zy: 'ㄏㄨㄛˇ ㄐㄧㄢˋ' },
+    { id: 'cake', art: 'cake', word: '蛋糕', zy: 'ㄉㄢˋ ㄍㄠ' },
+    { id: 'mushroom', art: 'mushroom', word: '香菇', zy: 'ㄒㄧㄤ ㄍㄨ' },
+    { id: 'glasses', art: 'glasses', word: '眼鏡', zy: 'ㄧㄢˇ ㄐㄧㄥˋ' },
+    { id: 'train', art: 'train', word: '火車', zy: 'ㄏㄨㄛˇ ㄔㄜ' },
+    { id: 'schoolbag', art: 'schoolbag', word: '書包', zy: 'ㄕㄨ ㄅㄠ' }
+  ]
+};
+
+// ==================== RANDOM QUESTION GENERATOR ====================
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const prevRoundIds = { s1: new Set(), s2: new Set(), s3: new Set(), s4: new Set(), s5: new Set(), s6: new Set(), s7: new Set(), s8: new Set() };
+
+function pickFresh(bank, count, prevSet, extraAvoidSet) {
+  const avoid = new Set([...(prevSet || []), ...(extraAvoidSet || [])]);
+  const fresh = shuffleArr(bank.filter(item => !avoid.has(item.id)));
+  const fallback = shuffleArr(bank.filter(item => avoid.has(item.id)));
+  return [...fresh, ...fallback].slice(0, count);
+}
+
+let DATA = {};
+
+function buildStageData(stageKey) {
+  if (stageKey === 's1') {
+    const picked = pickFresh(QUESTION_BANK.s1, 5, prevRoundIds.s1);
+    prevRoundIds.s1 = new Set(picked.map(x => x.id));
+    DATA.s1 = picked.map(item => ({ ...item, keys: shuffleArr(item.keys) }));
+  } else if (stageKey === 's2') {
+    const picked = pickFresh(QUESTION_BANK.s2, 6, prevRoundIds.s2);
+    prevRoundIds.s2 = new Set(picked.map(x => x.id));
+    DATA.s2 = picked.map(item => {
+      const order = shuffleArr([0, 1, 2]);
+      return {
+        ...item,
+        words: order.map(i => item.words[i]),
+        labels: order.map(i => item.labels[i]),
+        odd: order.indexOf(item.odd)
+      };
+    });
+  } else if (stageKey === 's3') {
+    const picked = pickFresh(QUESTION_BANK.s3, 4, prevRoundIds.s3);
+    prevRoundIds.s3 = new Set(picked.map(x => x.id));
+    DATA.s3 = picked.map(item => ({
+      ...item,
+      choices1: shuffleArr(item.choices1),
+      choices2: shuffleArr(item.choices2)
+    }));
+  } else if (stageKey === 's4') {
+    const tones = ['ˊ', 'ˇ', 'ˋ', '˙'];
+    const must = [];
+    const chosenIds = new Set();
+    tones.forEach(t => {
+      const pool = QUESTION_BANK.s4.filter(x => x.ans === t);
+      const one = pickFresh(pool, 1, prevRoundIds.s4)[0];
+      must.push(one);
+      chosenIds.add(one.id);
+    });
+    const restPool = QUESTION_BANK.s4.filter(x => !chosenIds.has(x.id));
+    const extras = pickFresh(restPool, 2, prevRoundIds.s4);
+    const picked = shuffleArr([...must, ...extras]);
+    prevRoundIds.s4 = new Set(picked.map(x => x.id));
+    DATA.s4 = picked;
+  } else if (stageKey === 's5') {
+    const samePool = QUESTION_BANK.s5.filter(x => x.same);
+    const diffPool = QUESTION_BANK.s5.filter(x => !x.same);
+    const pickedSame = pickFresh(samePool, 3, prevRoundIds.s5);
+    const usedWords = new Set(pickedSame.flatMap(x => [x.ha, x.hb]));
+    const diffFiltered = diffPool.filter(x => !usedWords.has(x.ha) && !usedWords.has(x.hb));
+    const pickedDiff = pickFresh(diffFiltered.length >= 3 ? diffFiltered : diffPool, 3, prevRoundIds.s5);
+    const picked = shuffleArr([...pickedSame, ...pickedDiff]).map(item => {
+      if (Math.random() < 0.5) return { ...item };
+      return { ...item, a: item.b, b: item.a, ha: item.hb, hb: item.ha };
+    });
+    prevRoundIds.s5 = new Set(picked.map(x => x.id));
+    DATA.s5 = picked;
+  } else if (stageKey === 's6') {
+    const picked = pickFresh(QUESTION_BANK.s6, 4, prevRoundIds.s6);
+    prevRoundIds.s6 = new Set(picked.map(x => x.id));
+    DATA.s6 = picked.map(item => ({ ...item, choices: shuffleArr(item.choices) }));
+  } else if (stageKey === 's7') {
+    const picked = pickFresh(QUESTION_BANK.s7, 2, prevRoundIds.s7);
+    prevRoundIds.s7 = new Set(picked.map(x => x.id));
+    const titles = ['秘密捲軸一', '秘密捲軸二'];
+    DATA.s7 = picked.map((p, idx) => ({
+      ...p,
+      title: titles[idx],
+      questions: p.questions.map(q => {
+        const order = shuffleArr([0, 1, 2, 3]);
+        return {
+          q: q.q,
+          opts: order.map(i => q.opts[i]),
+          ans: order.indexOf(q.ans)
+        };
+      })
+    }));
+  } else if (stageKey === 's8') {
+    const s1Ids = new Set((DATA.s1 || []).map(x => x.id));
+    const picked = pickFresh(QUESTION_BANK.s8, 4, prevRoundIds.s8, s1Ids);
+    prevRoundIds.s8 = new Set(picked.map(x => x.id));
+    const top = shuffleArr(picked).map(({ id, art, word }) => ({ id, art, word }));
+    let bottom = shuffleArr(picked).map(({ id, zy }) => ({ id, zy }));
+    let tries = 0;
+    while (tries < 10 && bottom.every((b, i) => b.id === top[i].id)) {
+      bottom = shuffleArr(bottom);
+      tries++;
+    }
+    DATA.s8 = { top, bottom };
+  }
+}
+
+function generateRound() {
+  ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'].forEach(buildStageData);
+}
+
+generateRound();
+
+// ==================== GLOBAL STATE ====================
+const state = {
+  mode: 'adventure', // 'adventure' | 'exam'
+  view: 'home',      // 'home' | 'stage' | 'report'
+  stageId: 1,
+  round: 1,
+  notice: '',
+  scores: {},        // { 1: 20, ... }
+  done: {}           // { 1: true, ... }
+};
+
+function totalScore() {
+  return Object.values(state.scores).reduce((a, b) => a + b, 0);
+}
+function doneCount() {
+  return Object.keys(state.done).length;
+}
+function updateHud() {
+  const m = document.getElementById('hud-mode');
+  m.textContent = state.mode === 'adventure' ? '🌈 冒險模式' : '🏆 勇者試煉';
+  m.className = 'pill mode-badge' + (state.mode === 'exam' ? ' exam' : '');
+  document.getElementById('hud-crystals').textContent = `💎 水晶 ${doneCount()} / 8`;
+  document.getElementById('hud-score').textContent = `⭐ ${totalScore()} / 100 分`;
+}
+
+function setMode(m) {
+  sfxClick();
+  state.mode = m;
+  updateHud();
+  renderHome();
+}
+
+function resetAll() {
+  sfxClick();
+  state.scores = {};
+  state.done = {};
+  state.round++;
+  generateRound();
+  state.notice = `🎲 已重置進度並隨機換上第 ${state.round} 回合全新題目！`;
+  state.view = 'home';
+  updateHud();
+  renderHome();
+}
+
+function goHome() {
+  sfxClick();
+  state.view = 'home';
+  state.notice = '';
+  renderHome();
+}
+
+function startStage(id, reroll = false) {
+  sfxClick();
+  if (reroll) buildStageData(`s${id}`);
+  state.view = 'stage';
+  state.stageId = id;
+  state.notice = '';
+  if (id === 1) initS1();
+  else if (id === 2) initS2();
+  else if (id === 3) initS3();
+  else if (id === 4) initS4();
+  else if (id === 5) initS5();
+  else if (id === 6) initS6();
+  else if (id === 7) initS7();
+  else if (id === 8) initS8();
+}
+
+function finishStage(id, pts) {
+  state.scores[id] = pts;
+  state.done[id] = true;
+  updateHud();
+  sfxClear();
+  burstConfetti(70);
+
+  const st = STAGES[id - 1];
+  const nextId = id < 8 ? id + 1 : null;
+  document.getElementById('app').innerHTML = `
+    <div class="report-box">
+      <div style="font-size:56px;margin-bottom:6px;">${st.emoji}💎</div>
+      <h2 style="margin:0 0 8px 0;font-size:26px;">太棒了！找回「${st.title}」水晶！</h2>
+      <div class="score-big">${pts} / ${st.maxPts} 分</div>
+      <p style="color:#64748b;font-size:16px;margin:10px 0 22px 0;">
+        ${pts === st.maxPts ? '🌟 完美滿分通關！波波精靈為你歡呼！' : '💪 表現得很棒！繼續收集下一顆聲音水晶吧！'}
+      </p>
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+        <button class="btn btn-ghost" onclick="goHome()">🗺️ 回王國地圖</button>
+        <button class="btn btn-ghost" onclick="startStage(${id}, true)">🔄 換新題再玩一次</button>
+        ${nextId
+          ? `<button class="btn btn-primary" onclick="startStage(${nextId})">➡️ 前往第 ${nextId} 關：${STAGES[nextId-1].title}</button>`
+          : `<button class="btn btn-ok" onclick="renderReport()">🏆 查看 100 分星等戰報！</button>`}
+      </div>
+    </div>
+  `;
+}
+
+// ==================== RENDER HOME MAP ====================
+function renderHome() {
+  updateHud();
+  const allDone = doneCount() === 8;
+  document.getElementById('app').innerHTML = `
+    <section class="hero-banner">
+      <div class="hero-left">
+        <h1>✨ ㄅㄆㄇ精靈王國：遺失的八顆聲音水晶 ✨</h1>
+        <p>調皮的靜音小怪獸偷走了王國的 8 顆聲音水晶！快跟著波波精靈闖過 8 個注音魔法關卡，集滿 100 顆星光能量，喚醒整個王國的聲音吧！</p>
+        <div class="mode-switch">
+          <button class="mode-btn ${state.mode === 'adventure' ? 'active' : ''}" onclick="setMode('adventure')">🌈 冒險模式（可提示重試）</button>
+          <button class="mode-btn ${state.mode === 'exam' ? 'active' : ''}" onclick="setMode('exam')">🏆 勇者試煉（模擬一次作答）</button>
+        </div>
+      </div>
+      <div class="bobo-wrap">${ART.bobo}</div>
+    </section>
+
+      ${state.notice ? `<div class="bobo-tip ok" style="margin-top:14px;justify-content:center;">${state.notice}</div>` : ''}
+
+    <div class="map-grid">
+      ${STAGES.map(st => {
+        const isDone = !!state.done[st.id];
+        const sc = state.scores[st.id] ?? 0;
+        return `
+          <div class="stage-card ${isDone ? 'done' : ''}" style="--c:${st.color};--bgc:${st.bg}" onclick="startStage(${st.id})">
+            <span class="stage-num">第 ${st.id} 關</span>
+            <span class="stage-pts">${st.maxPts} 分</span>
+            <div class="stage-emoji">${st.emoji}</div>
+            <h3>${st.title}</h3>
+            <div class="sub">${st.sub}</div>
+            <div class="stage-status">${isDone ? `💎 已獲得 ${sc}/${st.maxPts} 分` : '▶ 開始冒險'}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <div class="map-actions">
+      ${!allDone ? `<button class="btn btn-primary" onclick="startStage(${STAGES.find(s => !state.done[s.id])?.id || 1})">🚀 ${doneCount() === 0 ? '從第 1 關開始大冒險！' : '繼續下一關冒險！'}</button>` : ''}
+      ${doneCount() > 0 ? `<button class="btn btn-purple" onclick="renderReport()">🏆 查看目前戰報（${totalScore()} 分）</button>` : ''}
+      <button class="btn btn-ghost" onclick="resetAll()">${doneCount() > 0 ? '🔄 重置進度並換新題' : '🎲 隨機換一組新題目'}</button>
+    </div>
+  `;
+}
+
+// ==================== SHARED STAGE SHELL ====================
+function stageShell(st, stepText, pct, tipText, tipClass, speakStr, bodyHtml) {
+  return `
+    <div class="arena">
+      <div class="arena-head">
+        <div class="arena-title-group">
+          <div class="arena-badge" style="background:${st.bg};">${st.emoji}</div>
+          <div>
+            <h2 class="arena-title">第 ${st.id} 關：${st.title}</h2>
+            <p class="arena-desc">${st.sub}（${stepText}）</p>
+          </div>
+        </div>
+        <button class="btn btn-ghost" style="padding:8px 14px;font-size:14px;" onclick="goHome()">← 地圖</button>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+      <div class="bobo-tip ${tipClass}">
+        <span>🌟 波波精靈：${tipText}</span>
+        ${speakStr && state.mode === 'adventure' ? `<button class="speak-btn" onclick="speakText('${speakStr.replace(/'/g, '')}')">🔊 聽讀音</button>` : ''}
+      </div>
+      ${bodyHtml}
+    </div>
+  `;
+}
+
+// ==================== STAGE 1: 看圖寫注音 ====================
+let s1 = {};
+function initS1() {
+  s1 = { idx: 0, pts: 0, slot: 0, vals: ['', ''], locked: false, awakened: false, tip: '點擊下方注音積木，拼出這個石化寶物的注音吧！', tipCls: '' };
+  renderS1();
+}
+function renderS1() {
+  const st = STAGES[0];
+  const item = DATA.s1[s1.idx];
+  const tones = [{ t: '', label: '一聲(無)' }, { t: 'ˊ', label: 'ˊ 二聲' }, { t: 'ˇ', label: 'ˇ 三聲' }, { t: 'ˋ', label: 'ˋ 四聲' }];
+
+  const body = `
+    <div class="s1-stage">
+      <div class="s1-top">
+        <div class="petrified-circle ${s1.awakened ? 'awakened' : ''}">${ART[item.art]}</div>
+        <div class="s1-slots">
+          ${[0, 1].map(i => `
+            <div class="zy-slot-card ${s1.slot === i && !s1.locked ? 'active' : ''} ${s1.awakened ? 'correct' : ''}" onclick="s1SelectSlot(${i})">
+              <span class="slot-label">第 ${i + 1} 字</span>
+              ${s1.vals[i] ? renderSyllable(s1.vals[i]) : '<span style="color:#cbd5e1;font-size:32px;">？</span>'}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      ${s1.locked ? `
+        <div style="text-align:center;">
+          <div style="font-size:20px;font-weight:800;color:#059669;margin-bottom:12px;">✨ ${item.word}（${item.ans[0]} ${item.ans[1]}）✨</div>
+          <button class="btn btn-primary" onclick="s1Next()">${s1.idx < DATA.s1.length - 1 ? '下一題 ➡️' : '領取水晶 💎'}</button>
+        </div>
+      ` : `
+        <div class="keyboard-box">
+          <div class="kb-row">
+            ${item.keys.map(k => `<button class="kb-key" onclick="s1AddSym('${k}')">${k}</button>`).join('')}
+          </div>
+          <div class="kb-row">
+            ${tones.map(o => `<button class="kb-key tone" onclick="s1SetTone('${o.t}')">${o.label}</button>`).join('')}
+            <button class="kb-key del" onclick="s1ClearSlot()">⌫ 清除本字</button>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="s1Submit()">✨ 施放喚醒魔法！</button>
+      `}
+    </div>
+  `;
+  document.getElementById('app').innerHTML = stageShell(
+    st, `第 ${s1.idx + 1} / ${DATA.s1.length} 題`, ((s1.idx) / DATA.s1.length) * 100,
+    s1.tip, s1.tipCls, item.word, body
+  );
+}
+function s1SelectSlot(i) { if (s1.locked) return; sfxClick(); s1.slot = i; renderS1(); }
+function s1AddSym(k) {
+  if (s1.locked) return;
+  sfxClick();
+  let cur = s1.vals[s1.slot];
+  let tone = '';
+  if (/[ˊˇˋ]$/.test(cur)) { tone = cur.slice(-1); cur = cur.slice(0, -1); }
+  if ([...cur].length >= 3) return;
+  s1.vals[s1.slot] = cur + k + tone;
+  renderS1();
+}
+function s1SetTone(t) {
+  if (s1.locked) return;
+  sfxTonePreview(t);
+  let cur = s1.vals[s1.slot].replace(/[ˊˇˋ]$/, '');
+  if (!cur) return;
+  s1.vals[s1.slot] = cur + t;
+  if (s1.slot === 0 && !s1.vals[1]) s1.slot = 1;
+  renderS1();
+}
+function s1ClearSlot() {
+  if (s1.locked) return;
+  sfxClick();
+  s1.vals[s1.slot] = '';
+  renderS1();
+}
+function s1Submit() {
+  if (!s1.vals[0] || !s1.vals[1]) {
+    sfxBad();
+    s1.tip = '兩個字都要拼進注音才能施放魔法喔！';
+    s1.tipCls = 'bad';
+    renderS1();
+    return;
+  }
+  const item = DATA.s1[s1.idx];
+  let earned = 0;
+  if (s1.vals[0] === item.ans[0]) earned += 2;
+  if (s1.vals[1] === item.ans[1]) earned += 2;
+
+  if (earned === 4) {
+    s1.pts += 4;
+    s1.locked = true;
+    s1.awakened = true;
+    s1.tip = `太神啦！「${item.word}」恢復色彩復活囉！（+4 分）`;
+    s1.tipCls = 'ok';
+    sfxOk();
+    burstConfetti(35);
+    renderS1();
+  } else if (state.mode === 'adventure') {
+    sfxBad();
+    const w0 = s1.vals[0] !== item.ans[0];
+    const w1 = s1.vals[1] !== item.ans[1];
+    s1.tip = `差一點點！提示：${w0 ? '第 1 字' : ''}${w0 && w1 ? '和' : ''}${w1 ? '第 2 字' : ''}再檢查一下聲母、韻母或聲調喔！`;
+    s1.tipCls = 'bad';
+    s1.slot = w0 ? 0 : 1;
+    renderS1();
+  } else {
+    s1.pts += earned;
+    s1.locked = true;
+    s1.awakened = earned > 0;
+    s1.tip = `這題得到 ${earned} 分，正確注音是「${item.ans[0]} ${item.ans[1]}」。`;
+    s1.tipCls = earned > 0 ? 'ok' : 'bad';
+    earned > 0 ? sfxOk() : sfxBad();
+    renderS1();
+  }
+}
+function s1Next() {
+  sfxClick();
+  if (s1.idx < DATA.s1.length - 1) {
+    s1.idx++;
+    s1.slot = 0;
+    s1.vals = ['', ''];
+    s1.locked = false;
+    s1.awakened = false;
+    s1.tip = '點擊下方注音積木，喚醒下一個石化寶物！';
+    s1.tipCls = '';
+    renderS1();
+  } else {
+    finishStage(1, s1.pts);
+  }
+}
+
+// ==================== STAGE 2: 圈出不同類的詞 ====================
+let s2 = {};
+function initS2() {
+  s2 = { idx: 0, pts: 0, combo: 0, locked: false, chosen: -1, tip: '這 3 顆泡泡裡藏著 1 個不同類的「臥底」，快點破它！', tipCls: '' };
+  renderS2();
+}
+function renderS2() {
+  const st = STAGES[1];
+  const item = DATA.s2[s2.idx];
+  const body = `
+    <div class="bubble-arena">
+      ${item.words.map((w, i) => {
+        let cls = '';
+        if (s2.locked) {
+          if (i === item.odd) cls = 'pop-ok';
+          else if (i === s2.chosen) cls = 'pop-bad';
+        }
+        return `
+          <div class="word-bubble ${cls}" onclick="s2Pick(${i})">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+              ${renderZyWord(w)}
+              ${s2.locked ? `<span style="font-size:14px;font-weight:800;color:#475569;">${item.labels[i]}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+    ${s2.locked ? `<div style="text-align:center;margin-top:8px;"><button class="btn btn-primary" onclick="s2Next()">${s2.idx < DATA.s2.length - 1 ? '抓下一個臥底 ➡️' : '領取水晶 💎'}</button></div>` : ''}
+  `;
+  document.getElementById('app').innerHTML = stageShell(
+    st, `第 ${s2.idx + 1} / ${DATA.s2.length} 題${s2.combo > 1 ? `｜🔥 連擊 x${s2.combo}` : ''}`,
+    (s2.idx / DATA.s2.length) * 100, s2.tip, s2.tipCls, item.labels.join('、'), body
+  );
+}
+function s2Pick(i) {
+  if (s2.locked) return;
+  const item = DATA.s2[s2.idx];
+  s2.chosen = i;
+  if (i === item.odd) {
+    s2.pts += 2;
+    s2.combo++;
+    s2.locked = true;
+    s2.tip = `🎯 抓到臥底！${item.reason}（+2 分）`;
+    s2.tipCls = 'ok';
+    sfxOk();
+    burstConfetti(30);
+    renderS2();
+  } else if (state.mode === 'adventure') {
+    s2.combo = 0;
+    sfxBad();
+    s2.tip = `哎呀，「${item.labels[i]}」不是臥底喔！再想一想哪一個跟其他兩個不同類？`;
+    s2.tipCls = 'bad';
+    renderS2();
+  } else {
+    s2.combo = 0;
+    s2.locked = true;
+    s2.tip = `可惜答錯了！${item.reason}`;
+    s2.tipCls = 'bad';
+    sfxBad();
+    renderS2();
+  }
+}
+function s2Next() {
+  sfxClick();
+  if (s2.idx < DATA.s2.length - 1) {
+    s2.idx++; s2.locked = false; s2.chosen = -1;
+    s2.tip = '這 3 顆泡泡裡哪一個是不同類的「臥底」？';
+    s2.tipCls = '';
+    renderS2();
+  } else {
+    finishStage(2, s2.pts);
+  }
+}
+
+// ==================== STAGE 3: 語詞煉金工坊 ====================
+let s3 = {};
+function initS3() {
+  s3 = { idx: 0, pts: 0, phase: 1, locked: false, tip: '步驟一：看圖選出缺少的「字靈珠」完成語詞！', tipCls: '' };
+  renderS3();
+}
+function renderS3() {
+  const st = STAGES[2];
+  const item = DATA.s3[s3.idx];
+  const isP1 = s3.phase === 1;
+  const body = `
+    <div class="alchemy-box">
+      <div class="alchemy-stage-row">
+        <div class="alchemy-pic">${ART[item.art]}</div>
+        <div class="cauldron-formula">
+          ${isP1 ? `
+            <div class="orb-slot ${s3.locked ? 'filled' : ''}">${s3.locked ? renderSyllable(item.ans1) : '？'}</div>
+            <span>＋</span>
+            <div>${renderSyllable(item.second)}</div>
+          ` : `
+            ${item.pos2 === 'after' ? `
+              <div class="orb-slot filled">${renderSyllable(item.ans1)}</div>
+              <span>＋</span>
+              <div class="orb-slot ${s3.locked ? 'filled' : ''}">${s3.locked ? renderSyllable(item.ans2) : '？'}</div>
+            ` : `
+              <div class="orb-slot ${s3.locked ? 'filled' : ''}">${s3.locked ? renderSyllable(item.ans2) : '？'}</div>
+              <span>＋</span>
+              <div class="orb-slot filled">${renderSyllable(item.ans1)}</div>
+            `}
+          `}
+        </div>
+      </div>
+
+      ${!s3.locked ? `
+        <div class="orb-choices">
+          ${(isP1 ? item.choices1 : item.choices2).map(c => `
+            <button class="orb-btn" onclick="s3Pick('${c}')">${renderSyllable(c)}</button>
+          `).join('')}
+        </div>
+      ` : `
+        <button class="btn btn-purple" onclick="s3Next()">
+          ${isP1 ? '🧪 啟動分身煉金（造新詞）➡️' : (s3.idx < DATA.s3.length - 1 ? '煉製下一組寶物 ➡️' : '領取水晶 💎')}
+        </button>
+      `}
+    </div>
+  `;
+  document.getElementById('app').innerHTML = stageShell(
+    st, `第 ${s3.idx + 1} / ${DATA.s3.length} 題・${isP1 ? '步驟一：補語詞' : '步驟二：造新詞'}`,
+    ((s3.idx * 2 + (s3.phase - 1)) / (DATA.s3.length * 2)) * 100,
+    s3.tip, s3.tipCls, isP1 ? item.word : item.newWord, body
+  );
+}
+function s3Pick(c) {
+  if (s3.locked) return;
+  const item = DATA.s3[s3.idx];
+  const ans = s3.phase === 1 ? item.ans1 : item.ans2;
+  if (c === ans) {
+    s3.pts += 2;
+    s3.locked = true;
+    s3.tip = s3.phase === 1
+      ? `✨ 合成成功！「${item.word}（${item.ans1} ${item.second}）」（+2 分）`
+      : `🔥 煉金成功！造出新詞「${item.newWord}」（+2 分）`;
+    s3.tipCls = 'ok';
+    sfxOk();
+    burstConfetti(28);
+    renderS3();
+  } else if (state.mode === 'adventure') {
+    sfxBad();
+    s3.tip = s3.phase === 1
+      ? `魔藥冒黑煙啦！仔細聽看看「${item.word}」的第一個字怎麼唸？`
+      : `這個組合還不夠像日常語詞喔，換一顆字靈珠試試看！`;
+    s3.tipCls = 'bad';
+    renderS3();
+  } else {
+    s3.locked = true;
+    s3.tip = s3.phase === 1
+      ? `正確的第一字是「${item.ans1}」（${item.word}）。`
+      : `正確搭配是「${item.ans2}」（${item.newWord}）。`;
+    s3.tipCls = 'bad';
+    sfxBad();
+    renderS3();
+  }
+}
+function s3Next() {
+  sfxClick();
+  if (s3.phase === 1) {
+    s3.phase = 2;
+    s3.locked = false;
+    s3.tip = `步驟二：用剛剛的字靈珠，搭配一顆新珠子造出有意義的新語詞！`;
+    s3.tipCls = '';
+    renderS3();
+  } else if (s3.idx < DATA.s3.length - 1) {
+    s3.idx++;
+    s3.phase = 1;
+    s3.locked = false;
+    s3.tip = '步驟一：看圖選出缺少的「字靈珠」完成語詞！';
+    s3.tipCls = '';
+    renderS3();
+  } else {
+    finishStage(3, s3.pts);
+  }
+}
+
+// ==================== STAGE 4: 聲調音律滑梯 ====================
+let s4 = {};
+function initS4() {
+  s4 = { idx: 0, pts: 0, locked: false, filled: '', tip: '點選正確的魔法聲調徽章，放進發光方框裡！', tipCls: '' };
+  renderS4();
+}
+function renderS4() {
+  const st = STAGES[3];
+  const item = DATA.s4[s4.idx];
+  const badges = [
+    { t: 'ˊ', name: '二聲', sub: '↗️ 爬坡火箭' },
+    { t: 'ˇ', name: '三聲', sub: '⤵️ 轉彎滑梯' },
+    { t: 'ˋ', name: '四聲', sub: '↘️ 瀑布俯衝' },
+    { t: '˙', name: '輕聲', sub: '🎈 頭頂氣球' }
+  ];
+  const body = `
+    <div class="tone-arena">
+      <div class="tone-card">
+        ${renderSyllable(item.c1)}
+        ${renderSyllable(item.c2, { filledTone: s4.filled })}
+        ${s4.locked ? `<div style="font-size:18px;font-weight:800;color:#059669;">${item.word}</div>` : ''}
+      </div>
+      ${!s4.locked ? `
+        <div class="tone-badges">
+          ${badges.map(b => `
+            <button class="tone-badge-btn" onclick="s4Pick('${b.t}')">
+              <span class="t-sym">${renderToneMark(b.t)}</span>
+              <span class="t-name">${b.name}</span>
+              <span class="t-sub">${b.sub}</span>
+            </button>
+          `).join('')}
+        </div>
+      ` : `
+        <button class="btn btn-primary" onclick="s4Next()">${s4.idx < DATA.s4.length - 1 ? '下一組音符 ➡️' : '領取水晶 💎'}</button>
+      `}
+    </div>
+  `;
+  document.getElementById('app').innerHTML = stageShell(
+    st, `第 ${s4.idx + 1} / ${DATA.s4.length} 題`, (s4.idx / DATA.s4.length) * 100,
+    s4.tip, s4.tipCls, item.word, body
+  );
+}
+function s4Pick(t) {
+  if (s4.locked) return;
+  const item = DATA.s4[s4.idx];
+  sfxTonePreview(t);
+  if (t === item.ans) {
+    s4.pts += 2;
+    s4.filled = t;
+    s4.locked = true;
+    s4.tip = `🎵 音準滿分！「${item.word}」第二字就是「${t}」！（+2 分）`;
+    s4.tipCls = 'ok';
+    setTimeout(sfxOk, 180);
+    burstConfetti(28);
+    renderS4();
+  } else if (state.mode === 'adventure') {
+    sfxBad();
+    s4.tip = item.ans === '˙'
+      ? `偷偷提示：看方框在字的「正上方」，那是哪一個聲調呢？`
+      : `音符跑調囉！再唸一次「${item.word}」，感受第二字的聲調起伏！`;
+    s4.tipCls = 'bad';
+    renderS4();
+  } else {
+    s4.filled = item.ans;
+    s4.locked = true;
+    s4.tip = `正確聲調是「${item.ans}」（${item.word}）。`;
+    s4.tipCls = 'bad';
+    sfxBad();
+    renderS4();
+  }
+}
+function s4Next() {
+  sfxClick();
+  if (s4.idx < DATA.s4.length - 1) {
+    s4.idx++; s4.locked = false; s4.filled = '';
+    s4.tip = '仔細看空心方框的位置，選出第二字正確的聲調！';
+    s4.tipCls = '';
+    renderS4();
+  } else {
+    finishStage(4, s4.pts);
+  }
+}
+
+// ==================== STAGE 5: 好朋友還是相反國 ====================
+let s5 = {};
+function initS5() {
+  s5 = { idx: 0, pts: 0, locked: false, tilt: '', tip: '這兩個注音精靈是意思相近的「好朋友」，還是意思不同的「相反國」？', tipCls: '' };
+  renderS5();
+}
+function renderS5() {
+  const st = STAGES[4];
+  const item = DATA.s5[s5.idx];
+  const body = `
+    <div class="seesaw-arena">
+      <div class="seesaw-wrap ${s5.tilt}">
+        <div class="spirit-card">
+          ${renderZyWord(item.a)}
+          ${s5.locked ? `<div style="text-align:center;font-size:15px;font-weight:800;color:#475569;margin-top:8px;">${item.ha}</div>` : ''}
+        </div>
+        <div class="vs-badge">${s5.locked ? (item.same ? '○' : '×') : '？'}</div>
+        <div class="spirit-card">
+          ${renderZyWord(item.b)}
+          ${s5.locked ? `<div style="text-align:center;font-size:15px;font-weight:800;color:#475569;margin-top:8px;">${item.hb}</div>` : ''}
+        </div>
+      </div>
+
+      ${!s5.locked ? `
+        <div class="ox-btns">
+          <button class="ox-btn btn-o" onclick="s5Pick(true)">⭕ 意思相近（好朋友）</button>
+          <button class="ox-btn btn-x" onclick="s5Pick(false)">❌ 意思不同（相反國）</button>
+        </div>
+      ` : `
+        <button class="btn btn-primary" onclick="s5Next()">${s5.idx < DATA.s5.length - 1 ? '下一組精靈 ➡️' : '領取水晶 💎'}</button>
+      `}
+    </div>
+  `;
+  document.getElementById('app').innerHTML = stageShell(
+    st, `第 ${s5.idx + 1} / ${DATA.s5.length} 題`, (s5.idx / DATA.s5.length) * 100,
+    s5.tip, s5.tipCls, `${item.ha}，${item.hb}`, body
+  );
+}
+function s5Pick(choice) {
+  if (s5.locked) return;
+  const item = DATA.s5[s5.idx];
+  if (choice === item.same) {
+    s5.pts += 2;
+    s5.locked = true;
+    s5.tilt = 'tilt-ok';
+    s5.tip = `⚖️ 判斷正確！「${item.ha}」和「${item.hb}」意思${item.same ? '相近（○）' : '相反（×）'}！（+2 分）`;
+    s5.tipCls = 'ok';
+    sfxOk();
+    burstConfetti(28);
+    renderS5();
+  } else if (state.mode === 'adventure') {
+    sfxBad();
+    s5.tilt = 'tilt-bad';
+    s5.tip = `天平歪掉囉！唸唸看「${item.ha}」和「${item.hb}」，意思一樣還是相反呢？`;
+    s5.tipCls = 'bad';
+    renderS5();
+  } else {
+    s5.locked = true;
+    s5.tilt = 'tilt-bad';
+    s5.tip = `「${item.ha}」和「${item.hb}」意思${item.same ? '相近（○）' : '相反（×）'}。`;
+    s5.tipCls = 'bad';
+    sfxBad();
+    renderS5();
+  }
+}
+function s5Next() {
+  sfxClick();
+  if (s5.idx < DATA.s5.length - 1) {
+    s5.idx++; s5.locked = false; s5.tilt = '';
+    s5.tip = '這兩個詞是意思相近（○），還是不同（×）？';
+    s5.tipCls = '';
+    renderS5();
+  } else {
+    finishStage(5, s5.pts);
+  }
+}
+
+// ==================== STAGE 6: 魔法背包整理師 ====================
+let s6 = {};
+function initS6() {
+  s6 = { idx: 0, pts: 0, locked: false, tip: '說出正確的單位量詞，背包精靈就會把寶物收進去喔！', tipCls: '' };
+  renderS6();
+}
+function renderS6() {
+  const st = STAGES[5];
+  const item = DATA.s6[s6.idx];
+  const body = `
+    <div class="backpack-arena">
+      <div class="bp-showcase">
+        <div class="bp-pic-box ${s6.locked ? 'fly-in' : ''}">${ART[item.art]}</div>
+        <div class="bp-phrase">
+          <span class="bp-num-han">${item.numHan}</span>
+          <div class="orb-slot ${s6.locked ? 'filled' : ''}">${s6.locked ? renderSyllable(item.ans) : '？'}</div>
+          ${renderZyWord(item.noun)}
+        </div>
+      </div>
+      ${!s6.locked ? `
+        <div class="orb-choices">
+          ${item.choices.map(c => `<button class="orb-btn" onclick="s6Pick('${c}')">${renderSyllable(c)}</button>`).join('')}
+        </div>
+      ` : `
+        <button class="btn btn-ok" onclick="s6Next()">${s6.idx < DATA.s6.length - 1 ? '收進背包！下一題 ➡️' : '領取水晶 💎'}</button>
+      `}
+    </div>
+  `;
+  document.getElementById('app').innerHTML = stageShell(
+    st, `第 ${s6.idx + 1} / ${DATA.s6.length} 題`, (s6.idx / DATA.s6.length) * 100,
+    s6.tip, s6.tipCls, item.word, body
+  );
+}
+function s6Pick(c) {
+  if (s6.locked) return;
+  const item = DATA.s6[s6.idx];
+  if (c === item.ans) {
+    s6.pts += 2;
+    s6.locked = true;
+    s6.tip = `🎒 咻！收進背包啦！「${item.word}」（+2 分）`;
+    s6.tipCls = 'ok';
+    sfxOk();
+    burstConfetti(30);
+    renderS6();
+  } else if (state.mode === 'adventure') {
+    sfxBad();
+    s6.tip = `背包精靈搖搖頭！唸唸看「${item.numHan}（？）${item.word.slice(2)}」，哪個量詞最順口？`;
+    s6.tipCls = 'bad';
+    renderS6();
+  } else {
+    s6.locked = true;
+    s6.tip = `正確量詞是「${item.ans}」（${item.word}）。`;
+    s6.tipCls = 'bad';
+    sfxBad();
+    renderS6();
+  }
+}
+function s6Next() {
+  sfxClick();
+  if (s6.idx < DATA.s6.length - 1) {
+    s6.idx++; s6.locked = false;
+    s6.tip = '選出正確的單位量詞，把寶物收進魔法背包！';
+    s6.tipCls = '';
+    renderS6();
+  } else {
+    finishStage(6, s6.pts);
+  }
+}
+
+// ==================== STAGE 7: 偵探捲軸破案室 ====================
+let s7 = {};
+function initS7() {
+  s7 = { pIdx: 0, qIdx: 0, pts: 0, locked: false, chosen: -1, tip: '先由右到左讀一讀秘密捲軸，再選出正確答案解開密碼鎖！', tipCls: '' };
+  renderS7();
+}
+function renderS7() {
+  const st = STAGES[6];
+  const pass = DATA.s7[s7.pIdx];
+  const qObj = pass.questions[s7.qIdx];
+  const globalQ = s7.pIdx * 3 + s7.qIdx + 1;
+  const optNums = ['①', '②', '③', '④'];
+
+  const scrollHtml = pass.cols.map(col => `
+    <div class="sv-col">
+      ${col.map(tok => {
+        if (Array.isArray(tok)) return `<div class="sv-proper">${tok.map(t => renderSyllable(t)).join('')}</div>`;
+        if (tok === '，' || tok === '。') return `<span class="sv-punct">${tok}</span>`;
+        return renderSyllable(tok);
+      }).join('')}
+    </div>
+  `).join('');
+
+  const qSyms = qObj.q.split(' ').map(tok => tok === '？' ? `<span style="font-size:20px;font-weight:900;">？</span>` : renderSyllable(tok)).join('');
+
+  const body = `
+    <div class="detective-layout">
+      <div class="detective-q-panel">
+        <div class="dq-card">
+          <div style="font-weight:800;color:#4f46e5;margin-bottom:8px;">🔍 密碼鎖第 ${globalQ} 題</div>
+          <div class="dq-qtext">${qSyms}</div>
+          <div class="dq-opts">
+            ${qObj.opts.map((o, i) => {
+              let cls = '';
+              if (s7.locked) {
+                if (i === qObj.ans) cls = 'ok';
+                else if (i === s7.chosen) cls = 'bad';
+              }
+              return `
+                <button class="dq-opt-btn ${cls}" onclick="s7Pick(${i})">
+                  <span style="font-size:20px;font-weight:800;color:#4f46e5;">${optNums[i]}</span>
+                  <span class="dq-opt-word">${o.split(' ').map(s => renderSyllable(s)).join('')}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+        ${s7.locked ? `<button class="btn btn-purple" onclick="s7Next()">${globalQ < 6 ? '解開下一道鎖 ➡️' : '打開寶箱領水晶 💎'}</button>` : ''}
+      </div>
+
+      <div class="scroll-box">
+        <div class="scroll-header">
+          <span>📜 ${pass.title}（由右至左閱讀）</span>
+        </div>
+        <div class="scroll-vertical">${scrollHtml}</div>
+      </div>
+    </div>
+  `;
+  document.getElementById('app').innerHTML = stageShell(
+    st, `第 ${globalQ} / 6 題`, ((globalQ - 1) / 6) * 100,
+    s7.tip, s7.tipCls, pass.speech, body
+  );
+}
+function s7Pick(i) {
+  if (s7.locked) return;
+  const qObj = DATA.s7[s7.pIdx].questions[s7.qIdx];
+  s7.chosen = i;
+  if (i === qObj.ans) {
+    s7.pts += 2;
+    s7.locked = true;
+    s7.tip = `🔓 喀嚓！密碼鎖解開啦！偵探眼光真敏銳！（+2 分）`;
+    s7.tipCls = 'ok';
+    sfxOk();
+    burstConfetti(28);
+    renderS7();
+  } else if (state.mode === 'adventure') {
+    sfxBad();
+    s7.tip = `密碼不對喔！再看一次右邊的秘密捲軸，線索就藏在裡面！`;
+    s7.tipCls = 'bad';
+    renderS7();
+  } else {
+    s7.locked = true;
+    s7.tip = `正確答案是第 ${qObj.ans + 1} 個選項喔。`;
+    s7.tipCls = 'bad';
+    sfxBad();
+    renderS7();
+  }
+}
+function s7Next() {
+  sfxClick();
+  if (s7.qIdx < 2) {
+    s7.qIdx++; s7.locked = false; s7.chosen = -1;
+    s7.tip = '繼續從捲軸裡找線索吧！';
+    s7.tipCls = '';
+    renderS7();
+  } else if (s7.pIdx === 0) {
+    s7.pIdx = 1; s7.qIdx = 0; s7.locked = false; s7.chosen = -1;
+    s7.tip = '打開第二張秘密捲軸，挑戰最後 3 道密碼鎖！';
+    s7.tipCls = '';
+    renderS7();
+  } else {
+    finishStage(7, s7.pts);
+  }
+}
+
+// ==================== STAGE 8: 彩虹電路大接通 ====================
+let s8 = {};
+const WIRE_COLORS = ['#f97316', '#ec4899', '#10b981', '#6366f1'];
+function initS8() {
+  s8 = {
+    selTop: null,
+    selBot: null,
+    matched: [], // [{ id, color }]
+    wrongPair: null,
+    pts: 0,
+    attempts: {},
+    tip: '先點一個上方圖案，再點下方對應的注音，就能接通彩虹電線喔！',
+    tipCls: ''
+  };
+  renderS8();
+}
+function renderS8() {
+  const st = STAGES[7];
+  const allMatched = s8.matched.length === 4;
+  const body = `
+    <div class="wire-board" id="wire-board">
+      <svg class="wire-svg" id="wire-svg"></svg>
+      <div class="wire-row">
+        ${DATA.s8.top.map(item => {
+          const isM = s8.matched.some(m => m.id === item.id);
+          const isSel = s8.selTop === item.id;
+          const isBad = s8.wrongPair && s8.wrongPair.top === item.id;
+          return `
+            <div class="wire-node-card ${isM ? 'matched' : ''} ${isSel ? 'selected' : ''} ${isBad ? 'wrong' : ''}"
+                 data-top="${item.id}" onclick="s8ClickTop('${item.id}')">
+              <div class="wire-pic">${ART[item.art]}</div>
+              <div class="wire-dot" id="dot-top-${item.id}"></div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+      <div class="wire-spacer"></div>
+      <div class="wire-row">
+        ${DATA.s8.bottom.map(item => {
+          const isM = s8.matched.some(m => m.id === item.id);
+          const isSel = s8.selBot === item.id;
+          const isBad = s8.wrongPair && s8.wrongPair.bot === item.id;
+          return `
+            <div class="wire-node-card ${isM ? 'matched' : ''} ${isSel ? 'selected' : ''} ${isBad ? 'wrong' : ''}"
+                 data-bot="${item.id}" onclick="s8ClickBot('${item.id}')">
+              <div class="wire-dot" id="dot-bot-${item.id}"></div>
+              <div class="wire-zy">${renderZyWord(item.zy)}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+    ${allMatched ? `<div style="text-align:center;margin-top:16px;"><button class="btn btn-ok" onclick="finishStage(8, s8.pts)">🎆 點亮城堡煙火！領取最後一顆水晶 💎</button></div>` : ''}
+  `;
+  document.getElementById('app').innerHTML = stageShell(
+    st, `已接通 ${s8.matched.length} / 4 條電路`, (s8.matched.length / 4) * 100,
+    s8.tip, s8.tipCls, '', body
+  );
+  requestAnimationFrame(drawWires);
+}
+function drawWires() {
+  const board = document.getElementById('wire-board');
+  const svg = document.getElementById('wire-svg');
+  if (!board || !svg) return;
+  const br = board.getBoundingClientRect();
+  svg.setAttribute('viewBox', `0 0 ${br.width} ${br.height}`);
+  svg.innerHTML = s8.matched.map(m => {
+    const d1 = document.getElementById(`dot-top-${m.id}`);
+    const d2 = document.getElementById(`dot-bot-${m.id}`);
+    if (!d1 || !d2) return '';
+    const r1 = d1.getBoundingClientRect();
+    const r2 = d2.getBoundingClientRect();
+    const x1 = r1.left + r1.width / 2 - br.left;
+    const y1 = r1.top + r1.height / 2 - br.top;
+    const x2 = r2.left + r2.width / 2 - br.left;
+    const y2 = r2.top + r2.height / 2 - br.top;
+    const midY = (y1 + y2) / 2;
+    return `<path d="M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}" fill="none" stroke="${m.color}" stroke-width="6" stroke-linecap="round" opacity="0.9"/>`;
+  }).join('');
+}
+window.addEventListener('resize', () => { if (state.view === 'stage' && state.stageId === 8) drawWires(); });
+
+function s8ClickTop(id) {
+  if (s8.matched.some(m => m.id === id)) return;
+  sfxClick();
+  s8.wrongPair = null;
+  s8.selTop = (s8.selTop === id) ? null : id;
+  if (s8.selTop && s8.selBot) s8Check();
+  else renderS8();
+}
+function s8ClickBot(id) {
+  if (s8.matched.some(m => m.id === id)) return;
+  sfxClick();
+  s8.wrongPair = null;
+  s8.selBot = (s8.selBot === id) ? null : id;
+  if (s8.selTop && s8.selBot) s8Check();
+  else renderS8();
+}
+function s8Check() {
+  const t = s8.selTop, b = s8.selBot;
+  if (t === b) {
+    const firstTry = !s8.attempts[t];
+    if (state.mode === 'adventure' || firstTry) s8.pts += 2;
+    s8.matched.push({ id: t, color: WIRE_COLORS[s8.matched.length % WIRE_COLORS.length] });
+    const item = DATA.s8.top.find(x => x.id === t);
+    s8.selTop = null; s8.selBot = null;
+    s8.tip = `⚡ 接通成功！「${item.word}」發光了！`;
+    s8.tipCls = 'ok';
+    sfxOk();
+    burstConfetti(32);
+    renderS8();
+  } else {
+    s8.attempts[t] = true;
+    s8.wrongPair = { top: t, bot: b };
+    s8.selTop = null; s8.selBot = null;
+    s8.tip = '滋滋！這條線路不對喔，仔細拼看看下方注音再連一次！';
+    s8.tipCls = 'bad';
+    sfxBad();
+    renderS8();
+  }
+}
+
+// ==================== VICTORY REPORT SCREEN ====================
+function renderReport() {
+  state.view = 'report';
+  updateHud();
+  const sc = totalScore();
+  const stars = sc >= 90 ? '⭐⭐⭐' : sc >= 70 ? '⭐⭐' : '⭐';
+  const rank = sc === 100 ? '👑 傳奇注音大勇者' : sc >= 90 ? '🌟 閃耀水晶守護者' : sc >= 70 ? '🛡️ 勇敢注音騎士' : '🌱 潛力見習勇者';
+  burstConfetti(90);
+  sfxClear();
+
+  const weak = STAGES.filter(s => state.done[s.id] && (state.scores[s.id] / s.maxPts) < 0.8);
+
+  document.getElementById('app').innerHTML = `
+    <div class="report-box">
+      <div class="stars-big">${stars}</div>
+      <h2 style="margin:0 0 6px 0;font-size:26px;">${rank}</h2>
+      <div class="score-big">${sc} 分</div>
+      <p style="color:#64748b;margin:8px 0 0 0;">已收集 ${doneCount()} / 8 顆聲音水晶（模式：${state.mode === 'adventure' ? '🌈 冒險模式' : '🏆 勇者試煉'}）</p>
+
+      <div class="report-bars">
+        ${STAGES.map(st => {
+          const got = state.scores[st.id] ?? 0;
+          const pct = Math.round((got / st.maxPts) * 100);
+          const cls = pct >= 85 ? '' : pct >= 60 ? 'mid' : 'low';
+          return `
+            <div class="r-row">
+              <div class="r-top">
+                <span>${st.emoji} ${st.title}（${st.sub}）</span>
+                <span>${state.done[st.id] ? `${got} / ${st.maxPts} 分` : '尚未挑戰'}</span>
+              </div>
+              <div class="r-track"><div class="r-fill ${cls}" style="width:${pct}%"></div></div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="bobo-tip ${weak.length === 0 ? 'ok' : ''}" style="justify-content:center;">
+        ${weak.length === 0
+          ? '🎉 波波精靈：你對所有注音題型都掌握得超棒，王國恢復熱鬧的聲音啦！'
+          : `💡 波波精靈小建議：可以再多練習「${weak.map(w => w.sub).join('、')}」，就能衝上 100 分喔！`}
+      </div>
+
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="goHome()">🗺️ 回到王國地圖</button>
+        <button class="btn btn-ghost" onclick="resetAll()">🔄 重新挑戰全部關卡</button>
+      </div>
+    </div>
+  `;
+}
+
+// Start on Home Map (or direct #stage=N if provided)
+const hashMatch = location.hash.match(/stage=(\d)/);
+if (hashMatch) startStage(Number(hashMatch[1]));
+else renderHome();
+</script>
+</body>
+</html>
