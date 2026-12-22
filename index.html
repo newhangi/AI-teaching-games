@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 互動教學遊戲百寶箱｜AI Teaching Games</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --bg-elev: #0f172a;
+    --card: #111b2e;
+    --card-hover: #16233b;
+    --ink: #f8fafc;
+    --ink-soft: #cbd5e1;
+    --muted: #94a3b8;
+    --line: rgba(148, 163, 184, 0.18);
+    --primary: #6366f1;
+    --primary-soft: rgba(99, 102, 241, 0.16);
+    --accent: #f59e0b;
+    --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.32);
+    --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.44);
+    --shadow-lg: 0 22px 48px rgba(99, 102, 241, 0.24);
+    --radius: 22px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 14% 6%, rgba(99, 102, 241, 0.22), transparent 36%),
+      radial-gradient(circle at 86% 10%, rgba(236, 72, 153, 0.16), transparent 34%),
+      radial-gradient(circle at 50% 96%, rgba(16, 185, 129, 0.14), transparent 42%),
+      var(--bg);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+  }
+
+  /* ==================== HERO ==================== */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 30px;
+    padding: 36px 34px 30px;
+    background: linear-gradient(135deg, #171c3a 0%, #2b2768 48%, #4c1d95 82%, #701a75 100%);
+    border: 1px solid rgba(165, 180, 252, 0.24);
+    color: #fff;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48);
+    margin-bottom: 22px;
+  }
+
+  .hero::before,
+  .hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero::before {
+    width: 340px; height: 340px;
+    right: -80px; top: -120px;
+    background: radial-gradient(circle, rgba(253, 224, 71, 0.34), transparent 70%);
+  }
+  .hero::after {
+    width: 260px; height: 260px;
+    left: -60px; bottom: -130px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.28), transparent 70%);
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .hero-text {
+    flex: 1 1 460px;
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(250, 204, 21, 0.16);
+    border: 1px solid rgba(253, 224, 71, 0.36);
+    color: #fef08a;
+    backdrop-filter: blur(8px);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+  }
+
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+    animation: livePulse 1.8s infinite;
+  }
+
+  @keyframes livePulse {
+    0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+  }
+
+  .hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 4vw, 38px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-weight: 900;
+  }
+
+  .hero p {
+    margin: 0 0 16px;
+    font-size: 15.5px;
+    color: rgba(241, 245, 249, 0.90);
+    max-width: 660px;
+  }
+
+  .hero p strong {
+    color: #fde047;
+    font-weight: 800;
+  }
+
+  .mission-banner {
+    margin-top: 18px;
+    padding: 14px 18px;
+    border-radius: 18px;
+    background: rgba(15, 23, 42, 0.42);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13.5px;
+    color: #e2e8f0;
+  }
+
+  .mission-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-weight: 700;
+  }
+
+  .mission-points span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .updating-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.18);
+    border: 1px solid rgba(52, 211, 153, 0.38);
+    color: #6ee7b7;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+
+  .stat-pill.counter-pill {
+    background: rgba(14, 165, 233, 0.20);
+    border-color: rgba(56, 189, 248, 0.42);
+    color: #e0f2fe;
+  }
+
+  .stat-pill.counter-pill strong {
+    color: #fde047;
+    font-variant-numeric: tabular-nums;
+    font-weight: 900;
+  }
+
+  .ai-warning {
+    margin-bottom: 20px;
+    padding: 13px 18px;
+    border-radius: 16px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.36);
+    color: #fde68a;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  }
+
+  .ai-warning .warn-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .ai-warning strong {
+    color: #fef08a;
+  }
+
+  .search-box {
+    flex: 0 1 320px;
+    width: 100%;
+    position: relative;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 14px 44px 14px 44px;
+    border-radius: 18px;
+    border: 1.5px solid rgba(165, 180, 252, 0.32);
+    background: rgba(15, 23, 42, 0.72);
+    color: #f8fafc;
+    font-size: 15px;
+    font-weight: 600;
+    outline: none;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    transition: border-color 0.2s, transform 0.15s, background 0.2s;
+  }
+
+  .search-box input::placeholder {
+    color: #94a3b8;
+  }
+
+  .search-box input:focus {
+    border-color: #fde047;
+    background: rgba(15, 23, 42, 0.92);
+    transform: translateY(-1px);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 17px;
+    pointer-events: none;
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: rgba(148, 163, 184, 0.24);
+    color: #f8fafc;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear.show { display: inline-flex; }
+
+  /* ==================== FILTER BAR ==================== */
+  .filter-panel {
+    background: rgba(17, 27, 46, 0.82);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 16px 20px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .filter-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-right: 4px;
+    min-width: 56px;
+  }
+
+  .chip {
+    border: 1.5px solid rgba(148, 163, 184, 0.22);
+    background: rgba(30, 41, 59, 0.72);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.16s ease;
+    font-family: inherit;
+  }
+
+  .chip:hover {
+    border-color: rgba(129, 140, 248, 0.65);
+    background: rgba(51, 65, 85, 0.85);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  .chip.active {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-color: #818cf8;
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.38);
+  }
+
+  .chip .cnt {
+    font-size: 12px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.10);
+    color: inherit;
+  }
+  .chip.active .cnt {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .chip.grade.active {
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    border-color: #fbbf24;
+    color: #0f172a;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.32);
+  }
+  .chip.grade.active .cnt {
+    background: rgba(15, 23, 42, 0.16);
+  }
+
+  /* ==================== SECTION HEADERS ==================== */
+  .section-block {
+    margin-bottom: 36px;
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 0 4px;
+  }
+
+  .section-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+  }
+
+  .section-head h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+
+  .section-sub {
+    margin: 2px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .section-count {
+    font-size: 13px;
+    font-weight: 800;
+    color: #cbd5e1;
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid var(--line);
+    padding: 5px 13px;
+    border-radius: 999px;
+  }
+
+  /* ==================== GAME GRID & CARDS ==================== */
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 20px;
+  }
+
+  .game-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--line);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+  }
+
+  .game-card:hover {
+    transform: translateY(-6px);
+    background: var(--card-hover);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(129, 140, 248, 0.58);
+  }
+
+  .thumb-link {
+    display: block;
+    position: relative;
+    aspect-ratio: 16 / 9.5;
+    overflow: hidden;
+    background: #090d16;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  }
+
+  .thumb-link svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .game-card:hover .thumb-link svg {
+    transform: scale(1.045);
+  }
+
+  .thumb-badges {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    pointer-events: none;
+  }
+
+  .badge-grade {
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+    background: rgba(7, 11, 20, 0.74);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .badge-ribbon {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 900;
+    color: #0f172a;
+    background: #fde047;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.34);
+  }
+
+  .card-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .tag-unit {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--tag-dark-bg, rgba(99, 102, 241, 0.20));
+    color: var(--tag-dark-fg, #a5b4fc);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .tag-feature {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.12);
+    color: #cbd5e1;
+  }
+
+  .card-title {
+    margin: 0 0 8px;
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.32;
+    color: #f8fafc;
+  }
+
+  .card-desc {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.64;
+    flex: 1;
+  }
+
+  .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.20);
+  }
+
+  .btn-play {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 16px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, var(--btn-c1, #4f46e5), var(--btn-c2, #6366f1));
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+    transition: transform 0.14s ease, filter 0.14s ease;
+  }
+
+  .btn-play:hover {
+    filter: brightness(1.10);
+    transform: translateY(-1px);
+  }
+
+  .btn-play:active {
+    transform: translateY(1px);
+  }
+
+  .btn-newtab {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(148, 163, 184, 0.24);
+    background: rgba(30, 41, 59, 0.72);
+    color: #cbd5e1;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 800;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+  }
+
+  .btn-newtab:hover {
+    background: rgba(99, 102, 241, 0.24);
+    border-color: #818cf8;
+    color: #fff;
+  }
+
+  /* ==================== EMPTY STATE & FOOTER ==================== */
+  .empty-state {
+    text-align: center;
+    padding: 56px 20px;
+    background: var(--card);
+    border-radius: 24px;
+    border: 1.5px dashed rgba(148, 163, 184, 0.28);
+  }
+  .empty-state .emoji { font-size: 46px; margin-bottom: 10px; }
+  .empty-state h3 { margin: 0 0 8px; font-size: 20px; color: #f8fafc; }
+  .empty-state p { margin: 0 0 18px; color: var(--muted); }
+  .btn-reset {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 800;
+    padding: 10px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  footer {
+    margin-top: 42px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13.5px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    line-height: 1.8;
+  }
+
+  footer strong { color: #e2e8f0; }
+  footer code {
+    background: rgba(148, 163, 184, 0.16);
+    color: #fde047;
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 14px 14px 48px; }
+    .hero { padding: 26px 20px 24px; border-radius: 24px; }
+    .filter-panel { padding: 14px; }
+    .games-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-kicker"><span class="pulse-dot"></span> AI 協作教學實驗室・持續開發更新中</div>
+        <h1>🎮 AI 互動教學遊戲百寶箱</h1>
+        <p>這裡的所有互動遊戲，皆透過 <strong>AI 協作針對真實教學現場痛點量身打造</strong>——把學生最容易卡關的注音聲調、九九乘法、因數與倍數辨識、速率追趕等單元，轉化為看得懂、玩得開心的闖關任務！</p>
+        <div class="hero-stats" id="hero-stats"></div>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="search-input" type="search" placeholder="搜尋遊戲名稱、年級或單元..." autocomplete="off">
+        <button class="search-clear" id="search-clear" type="button" title="清除搜尋">✕</button>
+      </div>
+    </div>
+    <div class="mission-banner">
+      <div class="mission-points">
+        <span>🎯 聚焦教學痛點・拆解迷思概念</span>
+        <span>🤖 教學現場發想 × AI 協作打造</span>
+        <span>📱 跨裝置免安裝・打開即玩</span>
+      </div>
+      <span class="updating-badge">🚀 新單元與題庫陸續更新中</span>
+    </div>
+  </header>
+
+  <div class="ai-warning" role="note" aria-label="AI 使用警語">
+    <span class="warn-icon">⚠️</span>
+    <span><strong>使用警語：</strong>本站教學遊戲由 AI 協作建置，<strong>AI可能會有錯誤，請務必斟酌使用。</strong>（如發現題目或內容有誤，請依實際課本與教師指導為準）</span>
+  </div>
+
+  <section class="filter-panel" aria-label="遊戲分類篩選">
+    <div class="filter-row" id="subject-filters"></div>
+    <div class="filter-row" id="grade-filters"></div>
+  </section>
+
+  <main id="catalog"></main>
+
+  <footer>
+    <strong>AI 互動教學遊戲百寶箱</strong>・以 AI 協作解決第一線教學痛點，更多年級與單元遊戲<strong>陸續更新中 🚀</strong><br>
+    ⚠️ <strong>AI可能會有錯誤，請務必斟酌使用。</strong>・累計進入人次：<strong id="footer-visit-count">計算中...</strong><br>
+    適用電腦、平板與手機免安裝遊玩・點選遊戲按鈕旁的 <code>↗</code> 可於新分頁開啟
+  </footer>
+</div>
+
+<script>
+// ==================== 精繪遊戲縮圖庫（零外部圖片依賴） ====================
+const THUMBS = {
+  zhuyin: `<svg viewBox="0 0 400 238" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bg-zy" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#4f46e5"/>
+        <stop offset="52%" stop-color="#7c3aed"/>
+        <stop offset="100%" stop-color="#ec4899"/>
+      </linearGradient>
+      <radialGradient id="glow-zy" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="400" height="238" fill="url(#bg-zy)"/>
+    <circle cx="315" cy="54" r="78" fill="url(#glow-zy)" opacity="0.45"/>
+    <circle cx="72" cy="196" r="90" fill="#38bdf8" opacity="0.18"/>
+    <!-- Floating Bopomofo tiles -->
+    <g transform="translate(36, 72) rotate(-10)">
+      <rect width="58" height="58" rx="16" fill="#fffbeb" stroke="#fde047" stroke-width="3"/>
+      <text x="29" y="42" text-anchor="middle" font-size="32" font-weight="900" fill="#ea580c">ㄅ</text>
+    </g>
+    <g transform="translate(106, 134) rotate(7)">
+      <rect width="54" height="54" rx="15" fill="#ecfeff" stroke="#67e8f9" stroke-width="3"/>
+      <text x="27" y="39" text-anchor="middle" font-size="30" font-weight="900" fill="#0284c7">ㄆ</text>
+    </g>
+    <g transform="translate(298, 128) rotate(-8)">
+      <rect width="56" height="56" rx="15" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="3"/>
+      <text x="28" y="40" text-anchor="middle" font-size="30" font-weight="900" fill="#db2777">ㄇ</text>
+    </g>
+    <!-- Bobo Spirit -->
+    <g transform="translate(200, 124)">
+      <circle cx="0" cy="0" r="52" fill="#fbbf24" stroke="#fff" stroke-width="4.5"/>
+      <path d="M-8 -52 Q0 -72 14 -60 Q5 -52 7 -49" fill="#fef08a" stroke="#fff" stroke-width="3"/>
+      <ellipse cx="-52" cy="2" rx="14" ry="8" transform="rotate(-18 -52 2)" fill="#fde047" stroke="#fff" stroke-width="3"/>
+      <ellipse cx="52" cy="2" rx="14" ry="8" transform="rotate(18 52 2)" fill="#fde047" stroke="#fff" stroke-width="3"/>
+      <circle cx="-17" cy="-6" r="6.5" fill="#1e293b"/>
+      <circle cx="17" cy="-6" r="6.5" fill="#1e293b"/>
+      <circle cx="-15" cy="-8.5" r="2.4" fill="#fff"/>
+      <circle cx="19" cy="-8.5" r="2.4" fill="#fff"/>
+      <ellipse cx="-28" cy="8" rx="7" ry="4" fill="#fb7185" opacity="0.75"/>
+      <ellipse cx="28" cy="8" rx="7" ry="4" fill="#fb7185" opacity="0.75"/>
+      <path d="M-11 10 Q0 21 11 10" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <!-- Crystal -->
+    <g transform="translate(316, 68)">
+      <polygon points="0,-24 18,-4 0,24 -18,-4" fill="#7dd3fc" stroke="#fff" stroke-width="2.5"/>
+      <polygon points="0,-24 18,-4 0,0" fill="#e0f2fe" opacity="0.8"/>
+    </g>
+    <text x="115" y="64" font-size="20">✨</text>
+    <text x="275" y="196" font-size="18">⭐</text>
+  </svg>`,
+
+  orchard: `<svg viewBox="0 0 400 238" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky-or" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#38bdf8"/>
+        <stop offset="65%" stop-color="#bae6fd"/>
+        <stop offset="100%" stop-color="#fef9c3"/>
+      </linearGradient>
+    </defs>
+    <rect width="400" height="238" fill="url(#sky-or)"/>
+    <!-- Sun -->
+    <circle cx="336" cy="54" r="26" fill="#fde047" stroke="#f59e0b" stroke-width="3"/>
+    <!-- Ocean & Island -->
+    <rect x="0" y="176" width="400" height="62" fill="#0ea5e9" opacity="0.45"/>
+    <ellipse cx="200" cy="196" rx="166" ry="46" fill="#4ade80" stroke="#16a34a" stroke-width="3"/>
+    <ellipse cx="200" cy="202" rx="138" ry="30" fill="#86efac" opacity="0.65"/>
+    <!-- Wooden Sign -->
+    <rect x="122" y="76" width="156" height="68" rx="16" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+    <rect x="193" y="144" width="14" height="36" fill="#b45309"/>
+    <text x="200" y="120" text-anchor="middle" font-size="32" font-weight="900" fill="#92400e">3 × 4 = 12</text>
+    <!-- Strawberry -->
+    <g transform="translate(68, 134)">
+      <path d="M-20 -6 C-24 10 -12 34 0 36 C12 34 24 10 20 -6 C16 -16 -16 -16 -20 -6 Z" fill="#f43f5e" stroke="#881337" stroke-width="2.5"/>
+      <path d="M-14 -10 L0 -20 L14 -10 L6 -4 L0 -9 L-6 -4 Z" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
+      <circle cx="-7" cy="6" r="2" fill="#fef08a"/>
+      <circle cx="6" cy="6" r="2" fill="#fef08a"/>
+      <circle cx="0" cy="17" r="2" fill="#fef08a"/>
+    </g>
+    <!-- Green Apple -->
+    <g transform="translate(332, 138)">
+      <circle cx="-7" cy="8" r="19" fill="#84cc16" stroke="#365314" stroke-width="2.5"/>
+      <circle cx="7" cy="8" r="19" fill="#84cc16" stroke="#365314" stroke-width="2.5"/>
+      <circle cx="0" cy="10" r="18" fill="#84cc16"/>
+      <path d="M0 -10 Q2 -20 8 -23" stroke="#78350f" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="10" cy="-14" rx="8" ry="4.5" transform="rotate(-24 10 -14)" fill="#22c55e"/>
+    </g>
+    <!-- Clouds -->
+    <path d="M46 66 C36 66 34 54 44 52 C46 42 60 40 66 47 C74 44 84 52 80 62 C78 66 72 66 46 66 Z" fill="#fff" opacity="0.92"/>
+  </svg>`,
+
+  orchardVs: `<svg viewBox="0 0 400 238" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="vs-l" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fb7185"/>
+        <stop offset="100%" stop-color="#f97316"/>
+      </linearGradient>
+      <linearGradient id="vs-r" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#06b6d4"/>
+        <stop offset="100%" stop-color="#3b82f6"/>
+      </linearGradient>
+    </defs>
+    <polygon points="0,0 222,0 178,238 0,238" fill="url(#vs-l)"/>
+    <polygon points="222,0 400,0 400,238 178,238" fill="url(#vs-r)"/>
+    <line x1="222" y1="0" x2="178" y2="238" stroke="#fef08a" stroke-width="5"/>
+    <!-- Left Juice Cup (P1) -->
+    <g transform="translate(86, 128)">
+      <path d="M-28 -26 L28 -26 L22 38 C21 44 15 48 0 48 C-15 48 -21 44 -22 38 Z" fill="#fef08a" stroke="#fff" stroke-width="3.5"/>
+      <path d="M-24 -6 L24 -6 L20 35 C18 40 12 43 0 43 C-12 43 -18 40 -20 35 Z" fill="#fb923c"/>
+      <line x1="10" y1="-26" x2="22" y2="-52" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <text x="0" y="24" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">P1</text>
+    </g>
+    <!-- Right Juice Cup (P2) -->
+    <g transform="translate(314, 128)">
+      <path d="M-28 -26 L28 -26 L22 38 C21 44 15 48 0 48 C-15 48 -21 44 -22 38 Z" fill="#dcfce7" stroke="#fff" stroke-width="3.5"/>
+      <path d="M-24 -6 L24 -6 L20 35 C18 40 12 43 0 43 C-12 43 -18 40 -20 35 Z" fill="#22c55e"/>
+      <line x1="-10" y1="-26" x2="-22" y2="-52" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <text x="0" y="24" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">P2</text>
+    </g>
+    <!-- VS Emblem -->
+    <g transform="translate(200, 118)">
+      <polygon points="0,-46 38,-18 28,36 0,48 -28,36 -38,-18" fill="#fde047" stroke="#0f172a" stroke-width="4.5"/>
+      <text x="0" y="13" text-anchor="middle" font-size="34" font-weight="900" fill="#0f172a">VS</text>
+    </g>
+    <rect x="145" y="182" width="110" height="32" rx="16" fill="rgba(15,23,42,0.75)"/>
+    <text x="200" y="203" text-anchor="middle" font-size="16" font-weight="900" fill="#fde047">7 × 8 = ?</text>
+  </svg>`,
+
+  phantom1: `<svg viewBox="0 0 400 238" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bg-p1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0f172a"/>
+        <stop offset="60%" stop-color="#1e1b4b"/>
+        <stop offset="100%" stop-color="#064e3b"/>
+      </linearGradient>
+    </defs>
+    <rect width="400" height="238" fill="url(#bg-p1)"/>
+    <!-- Laser Grid -->
+    <line x1="0" y1="42" x2="400" y2="188" stroke="#34d399" stroke-width="2" opacity="0.55"/>
+    <line x1="0" y1="168" x2="400" y2="34" stroke="#34d399" stroke-width="2" opacity="0.45"/>
+    <line x1="70" y1="0" x2="340" y2="238" stroke="#10b981" stroke-width="1.5" opacity="0.35"/>
+    <!-- Vault Door Ring -->
+    <circle cx="292" cy="118" r="64" fill="#1e293b" stroke="#34d399" stroke-width="4"/>
+    <circle cx="292" cy="118" r="44" fill="#0f172a" stroke="#6ee7b7" stroke-width="2.5" stroke-dasharray="10 6"/>
+    <!-- Evenly Divided Treasure Crates -->
+    <g transform="translate(54, 96)">
+      <rect x="0" y="0" width="44" height="44" rx="10" fill="#fbbf24" stroke="#fff" stroke-width="2.5"/>
+      <rect x="54" y="0" width="44" height="44" rx="10" fill="#fbbf24" stroke="#fff" stroke-width="2.5"/>
+      <rect x="108" y="0" width="44" height="44" rx="10" fill="#fbbf24" stroke="#fff" stroke-width="2.5"/>
+      <text x="22" y="29" text-anchor="middle" font-size="22" font-weight="900" fill="#78350f">4</text>
+      <text x="76" y="29" text-anchor="middle" font-size="22" font-weight="900" fill="#78350f">4</text>
+      <text x="130" y="29" text-anchor="middle" font-size="22" font-weight="900" fill="#78350f">4</text>
+    </g>
+    <!-- Phantom Top Hat -->
+    <g transform="translate(292, 118)">
+      <rect x="-24" y="-26" width="48" height="32" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+      <rect x="-24" y="-4" width="48" height="8" fill="#10b981"/>
+      <ellipse cx="0" cy="6" rx="34" ry="7" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+      <text x="0" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#6ee7b7">因數平分</text>
+    </g>
+    <rect x="54" y="156" width="152" height="30" rx="15" fill="rgba(16,185,129,0.22)" stroke="#34d399" stroke-width="1.5"/>
+    <text x="130" y="176" text-anchor="middle" font-size="14" font-weight="900" fill="#a7f3d0">12 ÷ 3 = 4（無餘數）</text>
+  </svg>`,
+
+  phantom2: `<svg viewBox="0 0 400 238" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bg-p2" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#1e1b4b"/>
+        <stop offset="55%" stop-color="#312e81"/>
+        <stop offset="100%" stop-color="#4c1d95"/>
+      </linearGradient>
+    </defs>
+    <rect width="400" height="238" fill="url(#bg-p2)"/>
+    <!-- Intersecting Venn Circles -->
+    <circle cx="152" cy="122" r="66" fill="#f43f5e" opacity="0.28" stroke="#fda4af" stroke-width="3"/>
+    <circle cx="248" cy="122" r="66" fill="#38bdf8" opacity="0.28" stroke="#7dd3fc" stroke-width="3"/>
+    <!-- Left Ruby Gem -->
+    <polygon points="108,92 128,116 108,148 88,116" fill="#fb7185" stroke="#fff" stroke-width="2.5"/>
+    <text x="108" y="170" text-anchor="middle" font-size="14" font-weight="900" fill="#fecdd3">24</text>
+    <!-- Right Sapphire Gem -->
+    <polygon points="292,92 312,116 292,148 272,116" fill="#38bdf8" stroke="#fff" stroke-width="2.5"/>
+    <text x="292" y="170" text-anchor="middle" font-size="14" font-weight="900" fill="#bae6fd">36</text>
+    <!-- Center Crown GCF -->
+    <g transform="translate(200, 122)">
+      <circle cx="0" cy="0" r="38" fill="#facc15" stroke="#fff" stroke-width="3.5"/>
+      <text x="0" y="-6" text-anchor="middle" font-size="16">👑</text>
+      <text x="0" y="14" text-anchor="middle" font-size="18" font-weight="900" fill="#1e1b4b">GCF</text>
+      <text x="0" y="29" text-anchor="middle" font-size="11" font-weight="900" fill="#78350f">最大公因數</text>
+    </g>
+  </svg>`,
+
+  phantom3: `<svg viewBox="0 0 400 238" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bg-p3" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0f172a"/>
+        <stop offset="55%" stop-color="#1e3a8a"/>
+        <stop offset="100%" stop-color="#0e7490"/>
+      </linearGradient>
+    </defs>
+    <rect width="400" height="238" fill="url(#bg-p3)"/>
+    <!-- Number Line Track -->
+    <line x1="28" y1="168" x2="372" y2="168" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+    <!-- Chain Hops -->
+    <path d="M58 164 Q100 100 142 164" fill="none" stroke="#fde047" stroke-width="3.5" stroke-dasharray="6 4"/>
+    <path d="M142 164 Q184 100 226 164" fill="none" stroke="#fde047" stroke-width="3.5" stroke-dasharray="6 4"/>
+    <path d="M226 164 Q268 100 310 164" fill="none" stroke="#fde047" stroke-width="3.5" stroke-dasharray="6 4"/>
+    <!-- Cargo Multiples -->
+    <g transform="translate(34, 70)">
+      <rect x="0" y="0" width="66" height="44" rx="10" fill="#f97316" stroke="#fff" stroke-width="2.5"/>
+      <text x="33" y="29" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">×1</text>
+    </g>
+    <g transform="translate(118, 70)">
+      <rect x="0" y="0" width="66" height="44" rx="10" fill="#eab308" stroke="#fff" stroke-width="2.5"/>
+      <text x="33" y="29" text-anchor="middle" font-size="22" font-weight="900" fill="#0f172a">×2</text>
+    </g>
+    <g transform="translate(202, 70)">
+      <rect x="0" y="0" width="66" height="44" rx="10" fill="#22c55e" stroke="#fff" stroke-width="2.5"/>
+      <text x="33" y="29" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">×3</text>
+    </g>
+    <g transform="translate(286, 70)">
+      <rect x="0" y="0" width="76" height="44" rx="10" fill="#38bdf8" stroke="#fff" stroke-width="2.5"/>
+      <text x="38" y="30" text-anchor="middle" font-size="26" font-weight="900" fill="#0f172a">∞</text>
+    </g>
+    <circle cx="58" cy="168" r="7" fill="#fde047"/>
+    <circle cx="142" cy="168" r="7" fill="#fde047"/>
+    <circle cx="226" cy="168" r="7" fill="#fde047"/>
+    <circle cx="310" cy="168" r="7" fill="#fde047"/>
+    <text x="200" y="206" text-anchor="middle" font-size="14" font-weight="800" fill="#bae6fd">倍數連鎖・2 / 3 / 5 / 10 判別雷達</text>
+  </svg>`,
+
+  phantom4: `<svg viewBox="0 0 400 238" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bg-p4" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0f172a"/>
+        <stop offset="55%" stop-color="#3b0764"/>
+        <stop offset="100%" stop-color="#1d4ed8"/>
+      </linearGradient>
+    </defs>
+    <rect width="400" height="238" fill="url(#bg-p4)"/>
+    <!-- Dual Resonance Waves -->
+    <path d="M24 102 Q76 50 128 102 T232 102 T336 102" fill="none" stroke="#38bdf8" stroke-width="4"/>
+    <path d="M24 148 Q64 96 104 148 T184 148 T264 148 T344 148" fill="none" stroke="#f472b6" stroke-width="4"/>
+    <!-- Vertical Sync Beam -->
+    <line x1="274" y1="36" x2="274" y2="206" stroke="#fde047" stroke-width="3.5" stroke-dasharray="6 5"/>
+    <!-- Sync Flash -->
+    <g transform="translate(274, 122)">
+      <circle cx="0" cy="0" r="42" fill="#facc15" opacity="0.22"/>
+      <circle cx="0" cy="0" r="30" fill="#facc15" stroke="#fff" stroke-width="3"/>
+      <text x="0" y="6" text-anchor="middle" font-size="18" font-weight="900" fill="#0f172a">LCM</text>
+      <text x="0" y="21" text-anchor="middle" font-size="10" font-weight="900" fill="#78350f">同步共振</text>
+    </g>
+    <!-- Mini Blocks Left -->
+    <rect x="44" y="168" width="54" height="24" rx="6" fill="#38bdf8" stroke="#fff" stroke-width="2"/>
+    <rect x="102" y="168" width="54" height="24" rx="6" fill="#38bdf8" stroke="#fff" stroke-width="2"/>
+    <rect x="44" y="196" width="36" height="18" rx="5" fill="#f472b6" stroke="#fff" stroke-width="2"/>
+    <rect x="84" y="196" width="36" height="18" rx="5" fill="#f472b6" stroke="#fff" stroke-width="2"/>
+    <rect x="124" y="196" width="36" height="18" rx="5" fill="#f472b6" stroke="#fff" stroke-width="2"/>
+  </svg>`,
+
+  phantom5: `<svg viewBox="0 0 400 238" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bg-p5" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#450a0a"/>
+        <stop offset="50%" stop-color="#7f1d1d"/>
+        <stop offset="100%" stop-color="#1e1b4b"/>
+      </linearGradient>
+    </defs>
+    <rect width="400" height="238" fill="url(#bg-p5)"/>
+    <!-- Dramatic Rays -->
+    <polygon points="200,118 0,0 70,0" fill="#f59e0b" opacity="0.14"/>
+    <polygon points="200,118 330,0 400,0" fill="#f59e0b" opacity="0.14"/>
+    <polygon points="200,118 0,238 90,238" fill="#ef4444" opacity="0.14"/>
+    <polygon points="200,118 310,238 400,238" fill="#ef4444" opacity="0.14"/>
+    <!-- Left Card: GCF -->
+    <g transform="translate(46, 78) rotate(-5)">
+      <rect width="108" height="90" rx="16" fill="#0f172a" stroke="#34d399" stroke-width="3.5"/>
+      <text x="54" y="38" text-anchor="middle" font-size="24">✂️</text>
+      <text x="54" y="66" text-anchor="middle" font-size="22" font-weight="900" fill="#6ee7b7">GCF</text>
+      <text x="54" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#cbd5e1">最大公因數</text>
+    </g>
+    <!-- Right Card: LCM -->
+    <g transform="translate(246, 74) rotate(5)">
+      <rect width="108" height="90" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="3.5"/>
+      <text x="54" y="38" text-anchor="middle" font-size="24">⚡</text>
+      <text x="54" y="66" text-anchor="middle" font-size="22" font-weight="900" fill="#7dd3fc">LCM</text>
+      <text x="54" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#cbd5e1">最小公倍數</text>
+    </g>
+    <!-- Boss Crest -->
+    <g transform="translate(200, 118)">
+      <circle cx="0" cy="0" r="34" fill="#facc15" stroke="#fff" stroke-width="3.5"/>
+      <text x="0" y="-2" text-anchor="middle" font-size="18">👑</text>
+      <text x="0" y="18" text-anchor="middle" font-size="17" font-weight="900" fill="#7f1d1d">BOSS</text>
+    </g>
+    <text x="200" y="210" text-anchor="middle" font-size="14" font-weight="900" fill="#fde68a">終極辨識作戰・極速盲測道場</text>
+  </svg>`,
+
+  chaser: `<svg viewBox="0 0 400 238" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bg-ch" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0c4a6e"/>
+        <stop offset="55%" stop-color="#1e3a8a"/>
+        <stop offset="100%" stop-color="#312e81"/>
+      </linearGradient>
+    </defs>
+    <rect width="400" height="238" fill="url(#bg-ch)"/>
+    <!-- Stars -->
+    <text x="38" y="66" font-size="20">⭐</text>
+    <text x="66" y="60" font-size="22">⭐</text>
+    <text x="96" y="66" font-size="20">⭐</text>
+    <!-- Speed Track Segment Diagram -->
+    <line x1="40" y1="158" x2="358" y2="158" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round"/>
+    <line x1="108" y1="138" x2="278" y2="138" stroke="#fde047" stroke-width="3" stroke-dasharray="7 5"/>
+    <circle cx="108" cy="158" r="8" fill="#38bdf8" stroke="#fff" stroke-width="2.5"/>
+    <circle cx="278" cy="158" r="8" fill="#fb7185" stroke="#fff" stroke-width="2.5"/>
+    <!-- Chaser Boat -->
+    <g transform="translate(108, 120)">
+      <path d="M-26 10 L26 10 L18 24 L-20 24 Z" fill="#38bdf8" stroke="#fff" stroke-width="2.5"/>
+      <polygon points="-4,10 -4,-20 20,6" fill="#fef08a" stroke="#fff" stroke-width="2"/>
+      <line x1="-38" y1="6" x2="-24" y2="6" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+      <line x1="-46" y1="15" x2="-28" y2="15" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <!-- Pirate Ship -->
+    <g transform="translate(278, 120)">
+      <path d="M-26 10 L26 10 L18 24 L-20 24 Z" fill="#b45309" stroke="#fff" stroke-width="2.5"/>
+      <polygon points="-4,10 -4,-22 22,4" fill="#ef4444" stroke="#fff" stroke-width="2"/>
+      <circle cx="5" cy="-4" r="4" fill="#fff"/>
+    </g>
+    <!-- Label -->
+    <rect x="130" y="180" width="142" height="32" rx="16" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.28)"/>
+    <text x="201" y="201" text-anchor="middle" font-size="14" font-weight="900" fill="#fde047">距離 ÷ 速率差 = 時間</text>
+  </svg>`,
+
+  escape: `<svg viewBox="0 0 400 238" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bg-es" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0f172a"/>
+        <stop offset="52%" stop-color="#1e293b"/>
+        <stop offset="100%" stop-color="#0f766e"/>
+      </linearGradient>
+    </defs>
+    <rect width="400" height="238" fill="url(#bg-es)"/>
+    <!-- Circuit Lines -->
+    <path d="M24 58 H96 L116 78 H152" fill="none" stroke="#2dd4bf" stroke-width="2.5" opacity="0.55"/>
+    <path d="M376 68 H306 L286 88 H248" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+    <path d="M40 184 H110 L132 162" fill="none" stroke="#facc15" stroke-width="2.5" opacity="0.45"/>
+    <circle cx="96" cy="58" r="4" fill="#2dd4bf"/>
+    <circle cx="306" cy="68" r="4" fill="#38bdf8"/>
+    <!-- Glowing Door / Keyhole -->
+    <g transform="translate(200, 118)">
+      <rect x="-52" y="-66" width="104" height="132" rx="18" fill="#1e293b" stroke="#5eead4" stroke-width="3.5"/>
+      <rect x="-40" y="-54" width="80" height="108" rx="12" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.5"/>
+      <circle cx="0" cy="-12" r="18" fill="#fde047"/>
+      <polygon points="-8,0 8,0 13,34 -13,34" fill="#fde047"/>
+      <text x="0" y="-34" text-anchor="middle" font-size="13" font-weight="900" fill="#5eead4">AI ESCAPE</text>
+    </g>
+    <!-- Campus Books & Magnifier -->
+    <g transform="translate(76, 134)">
+      <rect x="-20" y="-12" width="14" height="36" rx="3" fill="#f472b6" stroke="#fff" stroke-width="2"/>
+      <rect x="-4" y="-18" width="14" height="42" rx="3" fill="#60a5fa" stroke="#fff" stroke-width="2"/>
+      <rect x="12" y="-8" width="14" height="32" rx="3" fill="#fbbf24" stroke="#fff" stroke-width="2"/>
+    </g>
+    <g transform="translate(322, 136)">
+      <circle cx="0" cy="0" r="18" fill="#38bdf8" opacity="0.35" stroke="#fff" stroke-width="3.5"/>
+      <line x1="13" y1="13" x2="28" y2="28" stroke="#fde047" stroke-width="5.5" stroke-linecap="round"/>
+    </g>
+  </svg>`
+};
+
+// ==================== 遊戲清單（未來新增遊戲只要在這裡加一筆！） ====================
+const GAMES = [
+  {
+    id: 'zhuyin',
+    file: 'zhuyin_kingdom_game.html',
+    title: 'ㄅㄆㄇ精靈王國：遺失的八顆聲音水晶',
+    desc: '跟著波波精靈闖過 8 大注音魔法關卡（看圖拼注音、聲調、造詞、量詞、閱讀捲軸與電路連連看），內建隨機題庫防背題，支援冒險提示與勇者試煉雙模式！',
+    subject: '國語',
+    sectionId: 'zhuyin',
+    grade: '一年級',
+    unit: '注音符號總複習',
+    ribbon: '8 大關卡',
+    features: ['隨機防背題', '語音朗讀'],
+    thumb: 'zhuyin',
+    tagBg: 'rgba(236, 72, 153, 0.20)', tagFg: '#f9a8d4',
+    btnC1: '#ec4899', btnC2: '#8b5cf6'
+  },
+  {
+    id: 'orchard-times',
+    file: 'orchard-times.html',
+    title: '果園小島：九九乘法',
+    desc: '挑選喜歡的角色與草莓、鳳梨、青蘋果，用水果邊數邊練九九乘法與生活應用題！答對收集香甜果汁，答錯還會貼心記住並再次複習。',
+    subject: '數學',
+    sectionId: 'times99',
+    grade: '二年級',
+    unit: '九九乘法',
+    ribbon: '單人闖關',
+    features: ['水果圖解', '錯題複習'],
+    thumb: 'orchard',
+    tagBg: 'rgba(34, 197, 94, 0.20)', tagFg: '#86efac',
+    btnC1: '#16a34a', btnC2: '#65a30d'
+  },
+  {
+    id: 'orchard-times-vs',
+    file: 'orchard-times-vs.html',
+    title: '果汁大對戰：九九乘法雙人版',
+    desc: '果園小島熱血雙人對戰升級版！邀請同學同場比拼九九乘法計算速度與準確度，看誰能搶先榨出滿滿果汁、奪下果園小島冠軍！',
+    subject: '數學',
+    sectionId: 'times99',
+    grade: '二年級',
+    unit: '九九乘法',
+    ribbon: '雙人對戰',
+    features: ['2P 競技', '速度挑戰'],
+    thumb: 'orchardVs',
+    tagBg: 'rgba(249, 115, 22, 0.22)', tagFg: '#fdba74',
+    btnC1: '#f97316', btnC2: '#e11d48'
+  },
+  {
+    id: 'phantom1',
+    file: 'phantom1-factors.html',
+    title: '怪盜分工錄 1：因數潛行計畫',
+    desc: '潛入六大傳奇金庫！找出所有能將秘寶「完全平分裝箱、不留餘數」的因數組合破解雷射密碼鎖，並在進階任務中依條件篩選最佳撤退方案。',
+    subject: '數學',
+    sectionId: 'phantom',
+    grade: '五年級',
+    unit: '因數與倍數',
+    ribbon: 'EP.1 因數',
+    features: ['平分裝箱', '6 大金庫'],
+    thumb: 'phantom1',
+    tagBg: 'rgba(16, 185, 129, 0.20)', tagFg: '#6ee7b7',
+    btnC1: '#059669', btnC2: '#0d9488'
+  },
+  {
+    id: 'phantom2',
+    file: 'phantom2-gcf.html',
+    title: '怪盜分工錄 2：雙寶同步計畫',
+    desc: '挑戰雙重秘寶金庫！找出能讓兩種秘寶同時剛好平分的公因數與「最大公因數 (GCF)」，一次制霸平分裝袋與裁切最大正方形兩大必考題型。',
+    subject: '數學',
+    sectionId: 'phantom',
+    grade: '五年級',
+    unit: '因數與倍數',
+    ribbon: 'EP.2 最大公因數',
+    features: ['GCF 實戰', '最大正方形'],
+    thumb: 'phantom2',
+    tagBg: 'rgba(99, 102, 241, 0.24)', tagFg: '#a5b4fc',
+    btnC1: '#4f46e5', btnC2: '#7c3aed'
+  },
+  {
+    id: 'phantom3',
+    file: 'phantom3-multiples.html',
+    title: '怪盜分工錄 3：倍數連鎖計畫',
+    desc: '啟動貨櫃倍數疊加與區間數線鎖定，解鎖 2・5・10 尾數雷達與 3 的各位數字和密碼儀，全面攻略倍數概念與判別法！',
+    subject: '數學',
+    sectionId: 'phantom',
+    grade: '五年級',
+    unit: '因數與倍數',
+    ribbon: 'EP.3 倍數',
+    features: ['倍數判別法', '數線鎖定'],
+    thumb: 'phantom3',
+    tagBg: 'rgba(14, 165, 233, 0.22)', tagFg: '#7dd3fc',
+    btnC1: '#0284c7', btnC2: '#2563eb'
+  },
+  {
+    id: 'phantom4',
+    file: 'phantom4-lcm.html',
+    title: '怪盜分工錄 4：同步共振計畫',
+    desc: '開啟雙軌共振時間軸與雙塔追趕齊平器，破解「最小公倍數 (LCM)」，挑戰同時發車時刻、區間分組餘數與小金磚拼出最小正方形！',
+    subject: '數學',
+    sectionId: 'phantom',
+    grade: '五年級',
+    unit: '因數與倍數',
+    ribbon: 'EP.4 最小公倍數',
+    features: ['LCM 實戰', '同時發車'],
+    thumb: 'phantom4',
+    tagBg: 'rgba(139, 92, 246, 0.24)', tagFg: '#c4b5fd',
+    btnC1: '#7c3aed', btnC2: '#2563eb'
+  },
+  {
+    id: 'phantom5',
+    file: 'phantom5-boss.html',
+    title: '怪盜分工錄 5：終極辨識作戰',
+    desc: '段考最強大魔王總決戰！先在戰術鑑定台靠實力判斷該用 GCF 還是 LCM，卡關還能進入 8 題極速盲測道場賺怪盜金幣換取機密情報！',
+    subject: '數學',
+    sectionId: 'phantom',
+    grade: '五年級',
+    unit: '因數與倍數',
+    ribbon: 'EP.5 魔王總決戰',
+    features: ['GCF vs LCM', '盲測道場'],
+    thumb: 'phantom5',
+    tagBg: 'rgba(239, 68, 68, 0.24)', tagFg: '#fca5a5',
+    btnC1: '#dc2626', btnC2: '#9333ea'
+  },
+  {
+    id: 'chaser-speed',
+    file: 'chaser-speed.html',
+    title: '追擊者：速率追趕大冒險',
+    desc: '先在「線段圖新手村」輕鬆看懂追及問題解法，再出發闖關擊敗海盜王、解鎖無盡特訓！每次重新出題，支援三星挑戰與星星提示。',
+    subject: '數學',
+    sectionId: 'speed',
+    grade: '六年級',
+    unit: '速率與追趕問題',
+    ribbon: '隨機數字出題',
+    features: ['線段圖教學', '無盡特訓'],
+    thumb: 'chaser',
+    tagBg: 'rgba(59, 130, 246, 0.24)', tagFg: '#93c5fd',
+    btnC1: '#1d4ed8', btnC2: '#0284c7'
+  },
+  {
+    id: 'wenxin-ai-escape',
+    file: 'wenxin-ai-escape.html',
+    title: '文欣 AI 密逃',
+    desc: '踏入文欣校園展開互動解謎冒險！在校園場景中自由探索、觀察線索、排列書架與破解各式機關謎題，體驗 AI 素養與邏輯推理的樂趣。',
+    subject: 'AI 與解謎',
+    sectionId: 'ai',
+    grade: '跨年級',
+    unit: '校園密室逃脫',
+    ribbon: '互動冒險',
+    features: ['校園探索', '邏輯解謎'],
+    thumb: 'escape',
+    tagBg: 'rgba(20, 184, 166, 0.22)', tagFg: '#5eead4',
+    btnC1: '#0d9488', btnC2: '#0284c7'
+  }
+];
+
+const SECTIONS = [
+  { id: 'zhuyin', icon: '📘', bg: '#fdf2f8', title: '國語・注音符號樂園', sub: '一年級注音拼讀、聲調與閱讀理解綜合闖關' },
+  { id: 'times99', icon: '🍓', bg: '#f0fdf4', title: '數學・九九乘法果園', sub: '二年級九九乘法練習，支援單人闖關與雙人對戰' },
+  { id: 'phantom', icon: '🎩', bg: '#eef2ff', title: '數學・因數與倍數《怪盜分工錄》系列', sub: '五年級完整五部曲：依序從因數、GCF、倍數、LCM 一路挑戰到段考魔王戰！' },
+  { id: 'speed', icon: '⚓', bg: '#eff6ff', title: '數學・速率與追趕問題', sub: '六年級線段圖直覺教學＋海盜王追及大冒險' },
+  { id: 'ai', icon: '🤖', bg: '#f0fdfa', title: '跨領域・AI 素養與密室逃脫', sub: '結合校園場景與邏輯思考的互動解謎冒險' }
+];
+
+// ==================== 篩選狀態與渲染 ====================
+const filterState = {
+  subject: '全部',
+  grade: '全部',
+  query: ''
+};
+
+const SUBJECTS = [
+  { key: '全部', label: '✨ 全部遊戲' },
+  { key: '國語', label: '📘 國語注音' },
+  { key: '數學', label: '🔢 數學闖關' },
+  { key: 'AI 與解謎', label: '🤖 AI 與解謎' }
+];
+
+const GRADES = ['全部', '一年級', '二年級', '五年級', '六年級', '跨年級'];
+
+function renderStats() {
+  const subjectsCount = new Set(GAMES.map(g => g.subject)).size;
+  document.getElementById('hero-stats').innerHTML = `
+    <span class="stat-pill">🕹️ 目前收錄 ${GAMES.length} 款遊戲</span>
+    <span class="stat-pill">📚 ${subjectsCount} 大主題領域</span>
+    <span class="stat-pill counter-pill">👁️ 累計進入 <strong id="hero-visit-count">計算中...</strong> 人次</span>
+  `;
+}
+
+async function initVisitCounter() {
+  const heroEl = document.getElementById('hero-visit-count');
+  const footerEl = document.getElementById('footer-visit-count');
+  const cacheKey = 'newhangi_ai_teaching_games_visits';
+  const updateDisplay = (num) => {
+    const formatted = Number(num).toLocaleString('zh-TW');
+    if (heroEl) heroEl.textContent = formatted;
+    if (footerEl) footerEl.textContent = `${formatted} 人次`;
+  };
+
+  try {
+    const res = await fetch('https://abacus.jasoncameron.dev/hit/newhangi-ai-teaching-games/visits', {
+      cache: 'no-store'
+    });
+    if (!res.ok) throw new Error('Counter API error');
+    const data = await res.json();
+    if (typeof data.value === 'number') {
+      try { localStorage.setItem(cacheKey, String(data.value)); } catch (_) {}
+      updateDisplay(data.value);
+      return;
+    }
+    throw new Error('Invalid counter payload');
+  } catch (_) {
+    // 離線或單機開啟時的備援計數
+    let fallback = 1;
+    try {
+      fallback = (parseInt(localStorage.getItem(cacheKey) || '0', 10) || 0) + 1;
+      localStorage.setItem(cacheKey, String(fallback));
+    } catch (__) {}
+    updateDisplay(fallback);
+  }
+}
+
+function renderFilters() {
+  document.getElementById('subject-filters').innerHTML = `
+    <span class="filter-label">主題領域</span>
+    ${SUBJECTS.map(s => {
+      const count = s.key === '全部' ? GAMES.length : GAMES.filter(g => g.subject === s.key).length;
+      return `<button class="chip ${filterState.subject === s.key ? 'active' : ''}" onclick="setSubject('${s.key}')">${s.label}<span class="cnt">${count}</span></button>`;
+    }).join('')}
+  `;
+
+  document.getElementById('grade-filters').innerHTML = `
+    <span class="filter-label">適用年級</span>
+    ${GRADES.map(gr => {
+      const count = gr === '全部' ? GAMES.length : GAMES.filter(g => g.grade === gr).length;
+      return `<button class="chip grade ${filterState.grade === gr ? 'active' : ''}" onclick="setGrade('${gr}')">${gr === '全部' ? '全部年級' : gr}<span class="cnt">${count}</span></button>`;
+    }).join('')}
+  `;
+}
+
+function cardHtml(g) {
+  return `
+    <article class="game-card" style="--tag-dark-bg:${g.tagBg};--tag-dark-fg:${g.tagFg};--btn-c1:${g.btnC1};--btn-c2:${g.btnC2};">
+      <a class="thumb-link" href="./${g.file}" aria-label="開始遊玩 ${g.title}">
+        ${THUMBS[g.thumb]}
+        <div class="thumb-badges">
+          <span class="badge-grade">${g.grade}・${g.subject}</span>
+          ${g.ribbon ? `<span class="badge-ribbon">${g.ribbon}</span>` : ''}
+        </div>
+      </a>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="tag-unit">${g.unit}</span>
+          ${g.features.map(f => `<span class="tag-feature">${f}</span>`).join('')}
+        </div>
+        <h3 class="card-title">${g.title}</h3>
+        <p class="card-desc">${g.desc}</p>
+        <div class="card-actions">
+          <a class="btn-play" href="./${g.file}">▶ 開始遊玩</a>
+          <a class="btn-newtab" href="./${g.file}" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderCatalog() {
+  const q = filterState.query.trim().toLowerCase();
+  const filtered = GAMES.filter(g => {
+    if (filterState.subject !== '全部' && g.subject !== filterState.subject) return false;
+    if (filterState.grade !== '全部' && g.grade !== filterState.grade) return false;
+    if (q) {
+      const hay = `${g.title} ${g.desc} ${g.subject} ${g.grade} ${g.unit} ${g.ribbon} ${g.features.join(' ')}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const el = document.getElementById('catalog');
+  if (filtered.length === 0) {
+    el.innerHTML = `
+      <div class="empty-state">
+        <div class="emoji">🔍</div>
+        <h3>找不到符合條件的遊戲</h3>
+        <p>試試切換其他年級、領域，或清除搜尋關鍵字吧！</p>
+        <button class="btn-reset" onclick="resetFilters()">顯示全部 ${GAMES.length} 款遊戲</button>
+      </div>
+    `;
+    return;
+  }
+
+  const grouped = SECTIONS
+    .map(sec => ({ sec, items: filtered.filter(g => g.sectionId === sec.id) }))
+    .filter(group => group.items.length > 0);
+
+  el.innerHTML = grouped.map(({ sec, items }) => `
+    <section class="section-block">
+      <div class="section-head">
+        <div class="section-title-group">
+          <div class="section-icon" style="--sec-bg:${sec.bg};">${sec.icon}</div>
+          <div>
+            <h2>${sec.title}</h2>
+            <p class="section-sub">${sec.sub}</p>
+          </div>
+        </div>
+        <span class="section-count">${items.length} 款遊戲</span>
+      </div>
+      <div class="games-grid">
+        ${items.map(cardHtml).join('')}
+      </div>
+    </section>
+  `).join('');
+}
+
+function setSubject(s) {
+  filterState.subject = s;
+  renderFilters();
+  renderCatalog();
+}
+
+function setGrade(gr) {
+  filterState.grade = gr;
+  renderFilters();
+  renderCatalog();
+}
+
+function resetFilters() {
+  filterState.subject = '全部';
+  filterState.grade = '全部';
+  filterState.query = '';
+  document.getElementById('search-input').value = '';
+  document.getElementById('search-clear').classList.remove('show');
+  renderFilters();
+  renderCatalog();
+}
+
+const searchInput = document.getElementById('search-input');
+const searchClear = document.getElementById('search-clear');
+searchInput.addEventListener('input', e => {
+  filterState.query = e.target.value;
+  searchClear.classList.toggle('show', filterState.query.length > 0);
+  renderCatalog();
+});
+searchClear.addEventListener('click', () => {
+  filterState.query = '';
+  searchInput.value = '';
+  searchClear.classList.remove('show');
+  renderCatalog();
+  searchInput.focus();
+});
+
+renderStats();
+initVisitCounter();
+renderFilters();
+renderCatalog();
+</script>
+</body>
+</html>
