@@ -1,0 +1,4841 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>怪盜分工錄 5：終極辨識作戰（GCF vs LCM 魔王總決戰）</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%230B0D18'/%3E%3Cpolygon points='18,3 31,11 27,31 18,34 9,31 5,11' fill='%23E62E3D' stroke='%23FFD23F' stroke-width='2.2'/%3E%3Ctext x='18' y='23' text-anchor='middle' fill='%23FFFFFF' font-size='14' font-weight='900'%3E5%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+/* =========================================================
+   《怪盜分工錄 5：終極辨識作戰》五部曲魔王總決戰視覺風格
+   ========================================================= */
+
+:root {
+  --bg-dark: #0A0B14;
+  --surface-dark: #151424;
+  --surface-dark-2: #221D35;
+  --surface-card: #FFFFFF;
+  --ink: #0B0B10;
+  --crimson: #E62E3D;
+  --gold: #FFD23F;
+  --gold-deep: #F59E0B;
+  --cyan: #00E5FF;
+  --emerald: #10E88A;
+  --purple: #A855F7;
+  --text-dark: #14161F;
+  --text-muted: #555B70;
+  --text-light: #F5F7FF;
+  --shadow-ink: 5px 5px 0 #0B0B10;
+  --radius: 14px;
+  --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-display: 'Bungee', 'Impact', 'Noto Sans TC', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.45;
+}
+
+/* 終章紅金青霓虹網點背景 */
+.bg-pattern {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-color: #0A0B14;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.055) 1.5px, transparent 1.5px),
+    linear-gradient(125deg, rgba(230, 46, 61, 0.18) 0%, transparent 36%, transparent 64%, rgba(0, 229, 255, 0.14) 100%),
+    linear-gradient(38deg, rgba(255, 210, 63, 0.13) 0%, transparent 40%, transparent 72%, rgba(168, 85, 247, 0.15) 100%);
+  background-size: 20px 20px, 100% 100%, 100% 100%;
+}
+
+.bg-laser-beams {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(112deg, transparent 48.8%, rgba(230, 46, 61, 0.09) 49.6%, rgba(230, 46, 61, 0.2) 50%, rgba(230, 46, 61, 0.09) 50.4%, transparent 51.2%),
+    linear-gradient(68deg, transparent 48.8%, rgba(255, 210, 63, 0.08) 49.6%, rgba(255, 210, 63, 0.16) 50%, rgba(255, 210, 63, 0.08) 50.4%, transparent 51.2%);
+}
+
+.fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 2500;
+}
+
+.hidden { display: none !important; }
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 18px 18px 42px;
+}
+
+.screen.active { display: block; }
+
+.comic-card {
+  background: var(--surface-card);
+  border: 3.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-ink);
+}
+
+.comic-card-dark {
+  background: var(--surface-dark);
+  color: var(--text-light);
+  border: 3.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-ink);
+}
+
+/* ========== Cut-in ========== */
+.cutin-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background: rgba(10, 11, 20, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.cutin-ribbon {
+  width: 112%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 18px 40px;
+  background: linear-gradient(100deg, #110E1E 0%, #7F1D1D 48%, #E62E3D 100%);
+  border-top: 5px solid var(--gold);
+  border-bottom: 5px solid var(--cyan);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.7);
+  transform: rotate(-3deg);
+  animation: cutinSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cutin-ribbon.gold-cutin {
+  background: linear-gradient(100deg, #121226 0%, #991B1B 46%, #F59E0B 100%);
+}
+
+.cutin-portrait {
+  width: 84px;
+  height: 84px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 4px solid #FFFFFF;
+  box-shadow: 5px 5px 0 var(--ink);
+  flex-shrink: 0;
+}
+
+.cutin-portrait svg { width: 100%; height: 100%; display: block; }
+
+.cutin-kicker {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.cutin-headline {
+  font-size: clamp(1.55rem, 3.2vw, 2.3rem);
+  font-weight: 900;
+  color: #FFFFFF;
+  text-shadow: 4px 4px 0 var(--ink);
+}
+
+@keyframes cutinSlide {
+  0% { transform: translateX(-18%) rotate(-3deg) scale(0.95); opacity: 0; }
+  100% { transform: translateX(0) rotate(-3deg) scale(1); opacity: 1; }
+}
+
+/* ========== 大廳畫面 ========== */
+.home-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hero-panel {
+  display: grid;
+  grid-template-columns: 1.4fr 0.78fr;
+  gap: 22px;
+  padding: 26px 30px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF5F5 52%, #FFFBEB 100%);
+}
+
+.comic-tag {
+  display: inline-block;
+  background: var(--crimson);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 2px solid var(--ink);
+  margin-bottom: 10px;
+}
+
+.game-title {
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  font-weight: 900;
+  line-height: 1.12;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.title-accent { color: var(--crimson); }
+
+.title-ep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  background: linear-gradient(135deg, var(--crimson), var(--gold));
+  color: #FFFFFF;
+  border: 3.5px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--ink);
+  vertical-align: middle;
+  margin-left: 4px;
+  transform: rotate(-5deg);
+}
+
+.title-sub {
+  display: block;
+  font-size: clamp(1.06rem, 1.75vw, 1.35rem);
+  color: #4A1020;
+  margin-top: 6px;
+}
+
+.hero-desc {
+  font-size: 0.96rem;
+  color: #2B3144;
+  margin-bottom: 15px;
+  max-width: 620px;
+}
+
+.hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.pill {
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  background: #FFFFFF;
+}
+
+.pill-cyan { background: #E0FBFF; }
+.pill-gold { background: #FFF6CC; }
+.pill-red { background: #FFE4E6; }
+.pill-purple { background: #F3E8FF; }
+
+.hero-right { display: flex; align-items: center; justify-content: center; }
+
+.emblem-frame { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+.hero-svg {
+  width: 196px;
+  height: auto;
+  filter: drop-shadow(5px 5px 0 #0B0B10);
+  animation: floatEmblem 3.8s ease-in-out infinite;
+}
+
+@keyframes floatEmblem {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
+
+.progress-badge {
+  background: var(--ink);
+  color: var(--gold);
+  font-weight: 900;
+  font-size: 0.9rem;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 2.5px solid var(--crimson);
+}
+
+/* 🪙 怪盜金幣錢包與按鈕樣式 */
+.coin-wallet-badge {
+  background: linear-gradient(135deg, #2B1F06 0%, #4A3208 100%);
+  color: #FFF3B0;
+  font-weight: 900;
+  font-size: 0.88rem;
+  padding: 5px 15px;
+  border-radius: 999px;
+  border: 2.5px solid var(--gold);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.coin-wallet-badge strong {
+  font-family: var(--font-display);
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+.hud-coin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, #2D2006, #4D3609);
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.hud-coin-pill.coin-pop {
+  transform: scale(1.16);
+  box-shadow: 0 0 16px rgba(255, 210, 63, 0.85);
+}
+
+.btn-hint.no-coin {
+  background: #334155;
+  color: #CBD5E1;
+  border-color: #64748B;
+}
+
+.btn-radio-earn {
+  margin-top: 8px;
+  background: linear-gradient(135deg, var(--gold), #FF7A00);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* 📂 付費解鎖的駭客機密情報卡（高對比黃黑霓虹，一眼看見！） */
+.intel-dossier-card {
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #FFFBEB 0%, #FEF08A 100%);
+  border: 3.5px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--gold-deep);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: intelPop 0.3s cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+
+.intel-dossier-card.flash-new {
+  animation: intelFlash 0.55s ease;
+}
+
+@keyframes intelPop {
+  0% { transform: translateY(-10px) scale(0.96); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes intelFlash {
+  0% { box-shadow: 0 0 0 0 rgba(255, 210, 63, 0.9), 5px 5px 0 var(--gold-deep); }
+  50% { box-shadow: 0 0 28px 6px rgba(255, 210, 63, 0.95), 5px 5px 0 var(--crimson); }
+  100% { box-shadow: 5px 5px 0 var(--gold-deep); }
+}
+
+.intel-dossier-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.intel-stamp {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  background: var(--ink);
+  color: var(--gold);
+  padding: 4px 11px;
+  border-radius: 6px;
+}
+
+.intel-tier-badge {
+  background: var(--crimson);
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+}
+
+.intel-dossier-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.intel-item {
+  background: #FFFFFF;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.55;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.intel-item-tag {
+  display: inline-block;
+  background: #0F1426;
+  color: var(--cyan);
+  font-size: 0.74rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 5px;
+  margin-right: 7px;
+  vertical-align: middle;
+}
+
+.btn-hint:disabled {
+  opacity: 0.68;
+  cursor: default;
+}
+
+/* 極速道場橫幅 */
+.prep-notice-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 20px;
+  background: linear-gradient(135deg, #FFFBEB 0%, #FEF08A 100%);
+  border-color: var(--ink);
+  box-shadow: 5px 5px 0 var(--crimson);
+}
+
+.prep-icon-box {
+  width: 62px;
+  height: 62px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 1.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 3px solid var(--crimson);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.prep-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.prep-title-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.prep-tag {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  background: var(--crimson);
+  color: #FFFFFF;
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 2px solid var(--ink);
+}
+
+.prep-title-row h3 {
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.prep-copy p {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #2D230B;
+  line-height: 1.55;
+}
+
+.btn-reroll-home {
+  background: linear-gradient(135deg, var(--gold), #F59E0B);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  padding: 9px 15px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.btn-reroll-hud {
+  background: linear-gradient(135deg, var(--gold), #F59E0B);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.paper-remind-strip {
+  background: #FFF9DB;
+  border: 2px dashed #D97706;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 0.83rem;
+  font-weight: 800;
+  color: #78350F;
+}
+
+.paper-remind-strip.dark-remind {
+  background: rgba(255, 210, 63, 0.14);
+  border-color: var(--gold);
+  color: #FEF08A;
+}
+
+.blitz-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  background: linear-gradient(135deg, #1E1338 0%, #3F0F2B 55%, #5C1A0E 100%);
+  color: #FFFFFF;
+  flex-wrap: wrap;
+}
+
+.blitz-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.blitz-tag {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  flex-shrink: 0;
+}
+
+.blitz-banner-left h3 { font-size: 1.08rem; font-weight: 900; margin-bottom: 2px; color: #FFF5CC; }
+.blitz-banner-left p { font-size: 0.84rem; color: #E2D6F3; }
+
+.blitz-banner-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.blitz-best-pill {
+  background: rgba(0, 0, 0, 0.35);
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.btn-blitz-start {
+  background: linear-gradient(135deg, var(--gold), #FF7A00);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* 標題與音訊 */
+.section-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.section-heading {
+  color: #FFFFFF;
+  font-size: 1.25rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-heading span {
+  font-family: var(--font-display);
+  background: var(--crimson);
+  color: #FFFFFF;
+  padding: 3px 10px;
+  border-radius: 8px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 0.95rem;
+}
+
+.audio-pill-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.btn-icon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--surface-dark-2);
+  color: #FFFFFF;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.btn-icon-pill.bgm-pill.playing {
+  background: linear-gradient(135deg, #6E1423, #3B1868);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; }
+.eq-bars i { display: block; width: 3px; height: 4px; background: var(--gold); border-radius: 2px; }
+.playing .eq-bars i { animation: eqBounce 0.6s ease-in-out infinite alternate; }
+.playing .eq-bars i:nth-child(2) { animation-delay: 0.14s; }
+.playing .eq-bars i:nth-child(3) { animation-delay: 0.28s; }
+.playing .eq-bars i:nth-child(4) { animation-delay: 0.42s; }
+@keyframes eqBounce { from { height: 3px; } to { height: 13px; } }
+
+/* 6 關魔王卡 */
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mission-card {
+  background: #FFFFFF;
+  border: 3.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-ink);
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mission-card:hover { transform: translate(-2px, -4px); box-shadow: 7px 9px 0 var(--ink); }
+.mission-card.is-final { background: linear-gradient(145deg, #FFF5F5 0%, #FEF3C7 100%); }
+.mission-card.cleared { border-color: #065F46; }
+
+.mc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mc-code { font-family: var(--font-display); font-size: 0.78rem; background: var(--ink); color: var(--gold); padding: 3px 9px; border-radius: 6px; }
+.is-final .mc-code { background: var(--crimson); color: #FFFFFF; }
+.mc-badge { font-size: 0.74rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #FEE2E2; border: 2px solid var(--ink); color: var(--ink); }
+.mc-title { font-size: 1.12rem; font-weight: 900; color: var(--ink); }
+.mc-sub { font-size: 0.85rem; color: var(--text-muted); flex: 1; }
+.mc-meta-row { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 2px dashed #D6DAE8; font-size: 0.82rem; font-weight: 800; }
+.mc-stars { color: #D4A106; font-size: 0.95rem; letter-spacing: 1px; }
+.mc-stars.empty { color: #C4C9D9; }
+
+/* FREE VAULT V */
+.sandbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  background: linear-gradient(135deg, #14172B 0%, #2B1330 100%);
+  color: #FFFFFF;
+  flex-wrap: wrap;
+}
+
+.sandbox-info { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 260px; }
+.sandbox-badge { font-family: var(--font-display); font-size: 0.8rem; background: var(--cyan); color: var(--ink); padding: 6px 11px; border-radius: 8px; border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); flex-shrink: 0; }
+.sandbox-info h3 { font-size: 1.02rem; font-weight: 900; margin-bottom: 2px; }
+.sandbox-info p { font-size: 0.84rem; color: #C5C8E8; }
+.sandbox-controls { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; }
+.sandbox-label { display: flex; flex-direction: column; gap: 3px; font-size: 0.74rem; font-weight: 800; color: var(--cyan); }
+.sandbox-amp { color: var(--gold); font-weight: 900; padding-bottom: 8px; }
+.comic-input { width: 68px; height: 38px; border: 2.5px solid var(--ink); border-radius: 9px; text-align: center; font-family: var(--font-sans); font-size: 0.95rem; font-weight: 900; }
+
+/* 通用按鈕 */
+.btn-primary {
+  background: linear-gradient(135deg, var(--crimson) 0%, #FF4757 100%);
+  color: #FFFFFF;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  padding: 9px 18px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.btn-primary.btn-lg { padding: 11px 22px; font-size: 0.98rem; }
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  border-radius: 9px;
+  padding: 6px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ========== 遊戲作戰畫面 ========== */
+.game-shell,
+.blitz-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  flex-wrap: wrap;
+}
+.hud-left { display: flex; align-items: center; gap: 10px; }
+.hud-case-info { display: flex; align-items: center; gap: 7px; }
+.case-code-tag { font-family: var(--font-display); font-size: 0.72rem; background: var(--crimson); color: #FFFFFF; padding: 3px 8px; border-radius: 5px; }
+.hud-case-info h2 { font-size: 1.02rem; font-weight: 900; color: #FFFFFF; }
+.mission-pill-hud { background: #0B0D18; border: 2px solid rgba(255, 210, 63, 0.55); border-radius: 999px; padding: 5px 14px; color: #FFFFFF; font-size: 0.86rem; }
+.hud-right { display: flex; align-items: center; gap: 8px; }
+.stealth-box { display: flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.08); padding: 4px 10px; border-radius: 999px; }
+.stealth-label { font-size: 0.74rem; color: #B9C4E4; font-weight: 700; }
+.stealth-stars { color: var(--gold); font-size: 0.95rem; letter-spacing: 1px; }
+.btn-bgm-hud { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-dark-2); color: #FFFFFF; border: 2px solid rgba(255, 255, 255, 0.25); border-radius: 999px; padding: 5px 11px; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 800; cursor: pointer; }
+.btn-bgm-hud.playing { border-color: var(--gold); color: var(--gold); }
+.btn-icon-sm { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.25); background: var(--surface-dark-2); color: #FFFFFF; cursor: pointer; }
+
+.battle-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.68fr) minmax(300px, 0.88fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.main-col { display: flex; flex-direction: column; gap: 14px; }
+
+/* ========== STEP 1：戰術鑑定台 ========== */
+.diagnosis-panel {
+  padding: 18px 20px;
+  background: linear-gradient(135deg, #161329 0%, #26142A 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.diag-header,
+.solve-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.diag-title { display: flex; align-items: center; gap: 9px; font-size: 0.98rem; font-weight: 900; }
+
+.step-pill {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 2px solid var(--ink);
+}
+
+.step-pill-dark { background: var(--ink); color: var(--gold); }
+
+.btn-kw-radar {
+  background: rgba(0, 229, 255, 0.14);
+  color: var(--cyan);
+  border: 2px solid var(--cyan);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.btn-kw-radar.active {
+  background: var(--cyan);
+  color: var(--ink);
+}
+
+.story-box {
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 1rem;
+  color: #F8FAFC;
+  line-height: 1.65;
+}
+
+.story-box strong { color: var(--gold); }
+
+.story-box.kw-on .kw {
+  background: var(--gold);
+  color: var(--ink);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-weight: 900;
+  box-shadow: 0 0 10px rgba(255, 210, 63, 0.5);
+}
+
+.weapon-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.weapon-card {
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 14px 14px;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.weapon-card:hover { transform: translateY(-3px); box-shadow: 6px 7px 0 var(--ink); }
+
+.weapon-gcf { background: linear-gradient(135deg, #ECFEFF 0%, #CFFAFE 100%); color: #0B192C; }
+.weapon-lcm { background: linear-gradient(135deg, #FEFCE8 0%, #FDE68A 100%); color: #271804; }
+
+.weapon-card.locked-win {
+  background: linear-gradient(135deg, #10E88A 0%, #34D399 100%);
+  border-color: #FFFFFF;
+  color: var(--ink);
+}
+
+.weapon-card.dimmed { opacity: 0.42; pointer-events: none; }
+
+.weapon-icon { font-size: 1.7rem; }
+.weapon-name { font-size: 1.06rem; font-weight: 900; }
+.weapon-desc { font-size: 0.78rem; font-weight: 700; opacity: 0.85; line-height: 1.4; }
+
+.diag-feedback {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #DCE5FF;
+  background: rgba(255, 255, 255, 0.07);
+  border-left: 4px solid var(--cyan);
+  padding: 9px 13px;
+  border-radius: 7px;
+}
+
+.diag-feedback.ok { border-left-color: var(--emerald); background: rgba(16, 232, 138, 0.16); color: #C7FFE5; }
+.diag-feedback.err { border-left-color: var(--crimson); background: rgba(230, 46, 61, 0.2); color: #FFD1D6; }
+
+/* ========== STEP 2：雙核實戰解鎖台 ========== */
+.solve-panel {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.weapon-locked-badge {
+  background: #14192C;
+  color: var(--emerald);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.badge-gold { color: var(--gold); }
+
+.visual-proof-stage {
+  background: #0F1426;
+  color: #FFFFFF;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vp-title { font-size: 0.86rem; font-weight: 900; color: var(--cyan); }
+.vp-pill { font-size: 0.78rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: var(--gold); }
+.vp-pill.ok { background: var(--emerald); color: var(--ink); }
+.vp-pill.err { background: var(--crimson); color: #FFFFFF; }
+
+.vp-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.vp-chip {
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 2px solid #334155;
+  background: #1E293B;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+.vp-chip.active { background: var(--gold); color: var(--ink); border-color: #FFFFFF; }
+.vp-svg-box { width: 100%; overflow-x: auto; }
+.vp-svg-box svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+.vp-note { font-size: 0.82rem; color: #CBD5E1; font-weight: 700; }
+
+.solve-questions-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.solve-q-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #F8FAFF;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  padding: 10px 14px;
+  flex-wrap: wrap;
+}
+
+.solve-q-label { font-size: 0.92rem; font-weight: 900; color: var(--ink); }
+.solve-q-right { display: flex; align-items: center; gap: 6px; font-weight: 900; }
+
+.exam-num-input {
+  width: 82px;
+  height: 44px;
+  border: 3px solid var(--ink);
+  border-radius: 9px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  background: #FFFFFF;
+  color: var(--ink);
+}
+
+.solve-feedback {
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 2.5px solid var(--crimson);
+  background: #FFF1F2;
+  color: #881337;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.solve-feedback.ok { border-color: #059669; background: #ECFDF5; color: #065F46; }
+.solve-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+/* ========== FINAL BOSS 三防護罩戰場 ========== */
+.boss-rush-panel {
+  padding: 20px 22px;
+  background: linear-gradient(135deg, #1A0E24 0%, #340F24 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.boss-hp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.boss-kicker { font-family: var(--font-display); font-size: 0.76rem; color: var(--gold); letter-spacing: 1px; }
+.boss-hp-header h3 { font-size: 1.14rem; font-weight: 900; color: #FFFFFF; margin-top: 2px; }
+
+.hp-bar-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.hp-label { font-size: 0.74rem; font-weight: 900; color: #FDA4AF; }
+.hp-pips { display: flex; gap: 7px; }
+.hp-pip {
+  width: 34px;
+  height: 14px;
+  border-radius: 5px;
+  border: 2px solid #FFFFFF;
+  background: #334155;
+}
+.hp-pip.active {
+  background: linear-gradient(90deg, var(--crimson), var(--gold));
+  box-shadow: 0 0 10px rgba(230, 46, 61, 0.7);
+}
+
+.boss-weapon-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.mini-weapon-btn {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2.5px solid var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.w-gcf { background: #CFFAFE; color: var(--ink); }
+.w-lcm { background: #FEF08A; color: var(--ink); }
+.mini-weapon-btn.selected {
+  background: var(--emerald);
+  border-color: #FFFFFF;
+  box-shadow: 0 0 14px rgba(16, 232, 138, 0.65);
+}
+
+.boss-input-area {
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 11px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.boss-input-area label { font-weight: 900; font-size: 0.94rem; color: #FFF5CC; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* FREE VAULT V 雙核輸入 */
+.dual-free-inputs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+
+.dual-input-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 3px solid var(--ink);
+  font-weight: 900;
+  font-size: 0.88rem;
+}
+
+.card-gcf { background: #E0FBFF; }
+.card-lcm { background: #FFF6CC; }
+.dual-times-sign { font-family: var(--font-display); font-size: 1.5rem; color: var(--ink); }
+
+/* ========== 右欄 ========== */
+.side-panel { display: flex; flex-direction: column; gap: 14px; }
+.radio-card { padding: 13px 14px; }
+.radio-header { display: flex; align-items: center; gap: 7px; font-family: var(--font-display); font-size: 0.72rem; color: var(--cyan); margin-bottom: 10px; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--crimson); box-shadow: 0 0 8px var(--crimson); animation: blinkLive 1.2s ease-in-out infinite; }
+@keyframes blinkLive { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+.btn-hint { margin-left: auto; background: var(--gold); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 11px; font-family: var(--font-sans); font-size: 0.76rem; font-weight: 900; cursor: pointer; }
+.radio-body { display: flex; gap: 11px; align-items: flex-start; }
+.radio-avatar { width: 72px; height: 72px; border-radius: 12px; overflow: hidden; border: 2.5px solid var(--crimson); flex-shrink: 0; background: #0D1020; }
+.radio-avatar svg { width: 100%; height: 100%; display: block; }
+.speaker-name { font-size: 0.8rem; font-weight: 900; color: var(--gold); margin-bottom: 3px; }
+.radio-speech p { font-size: 0.84rem; color: #E7EEFF; line-height: 1.5; }
+
+.cheat-card { overflow: hidden; }
+.cheat-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; background: transparent; border: none; color: var(--gold); padding: 11px 14px; font-family: var(--font-sans); font-size: 0.85rem; font-weight: 900; cursor: pointer; }
+.cheat-body { padding: 10px 14px 12px; font-size: 0.82rem; color: #DCE6FF; line-height: 1.55; border-top: 1.5px solid rgba(255, 255, 255, 0.12); display: flex; flex-direction: column; gap: 8px; }
+.compass-row { padding: 7px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); }
+.gcf-row strong { color: var(--cyan); }
+.lcm-row strong { color: var(--gold); }
+.formula-row code { background: #0B0D18; color: var(--emerald); padding: 1px 6px; border-radius: 4px; font-family: var(--font-display); }
+
+.notebook-card { padding: 14px 15px; display: flex; flex-direction: column; gap: 10px; }
+.notebook-header { display: flex; align-items: center; justify-content: space-between; }
+.notebook-header h3 { font-size: 0.98rem; font-weight: 900; }
+.nb-badge { background: #FEE2E2; border: 2px solid var(--ink); border-radius: 999px; padding: 2px 9px; font-size: 0.74rem; font-weight: 900; }
+.notebook-list { display: flex; flex-direction: column; gap: 6px; }
+.nb-empty { font-size: 0.82rem; color: var(--text-muted); text-align: center; padding: 14px 8px; background: #F8FAFF; border-radius: 8px; border: 1.5px dashed #CDD4E6; }
+.nb-row { background: #ECFDF5; border: 2px solid #059669; border-radius: 8px; padding: 7px 10px; font-size: 0.82rem; font-weight: 800; color: #064E3B; }
+
+/* ========== SPEED BLITZ 道場 ========== */
+.combo-pill { background: linear-gradient(135deg, #FF7A00, #E62E3D); color: #FFFFFF; padding: 5px 12px; border-radius: 999px; font-family: var(--font-display); font-size: 0.84rem; border: 2px solid var(--ink); }
+.score-pill { background: var(--gold); color: var(--ink); padding: 5px 12px; border-radius: 999px; font-weight: 900; font-size: 0.84rem; border: 2px solid var(--ink); }
+
+.blitz-stage {
+  max-width: 860px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.blitz-progress-row { display: flex; align-items: center; gap: 14px; }
+.blitz-q-counter { font-family: var(--font-display); font-size: 0.92rem; color: var(--crimson); flex-shrink: 0; }
+.blitz-bar-track { flex: 1; height: 14px; background: #E2E8F0; border: 2.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
+.blitz-bar-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--gold), var(--crimson)); transition: width 0.25s ease; }
+
+.blitz-question-text {
+  font-size: clamp(1.16rem, 2.2vw, 1.44rem);
+  font-weight: 900;
+  color: var(--ink);
+  background: #F8FAFF;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  padding: 24px 22px;
+  line-height: 1.6;
+}
+
+.blitz-btn-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.blitz-choice-btn {
+  padding: 22px 16px;
+  border-radius: 14px;
+  border: 3.5px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.12s ease;
+}
+.blitz-choice-btn:hover { transform: translateY(-3px); }
+.b-gcf { background: linear-gradient(135deg, #ECFEFF, #A5F3FC); color: var(--ink); }
+.b-lcm { background: linear-gradient(135deg, #FEFCE8, #FDE047); color: var(--ink); }
+.bc-icon { font-size: 2.2rem; }
+.bc-title { font-size: 1.2rem; font-weight: 900; }
+.bc-sub { font-size: 0.84rem; font-weight: 700; opacity: 0.85; }
+
+.blitz-result-card {
+  border-radius: 12px;
+  border: 3px solid var(--ink);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+.blitz-result-card.ok { background: #ECFDF5; border-color: #059669; }
+.blitz-result-card.err { background: #FFF1F2; border-color: var(--crimson); }
+.blitz-result-title { font-size: 1.12rem; font-weight: 900; }
+.blitz-result-explain { font-size: 0.96rem; font-weight: 800; color: #1E293B; }
+
+/* ========== Victory Modal ========== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(8, 10, 20, 0.76);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 650px;
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+  align-items: center;
+}
+
+.modal-tag { font-family: var(--font-display); font-size: 0.78rem; padding: 4px 12px; border-radius: 6px; border: 2.5px solid var(--ink); background: var(--emerald); color: var(--ink); }
+.victory-stars { font-size: 2.4rem; color: var(--gold); text-shadow: 3px 3px 0 var(--ink); letter-spacing: 6px; }
+.modal-card h2 { font-size: 1.42rem; font-weight: 900; color: var(--ink); }
+.victory-summary-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; padding: 10px; background: #14192C; border: 3px solid var(--ink); border-radius: 12px; }
+.v-chip { font-family: var(--font-display); font-size: 0.95rem; background: var(--gold); color: var(--ink); padding: 4px 12px; border-radius: 8px; border: 2px solid var(--ink); }
+.v-chip.cyan { background: var(--cyan); }
+.v-chip.emerald { background: var(--emerald); }
+.victory-takeaway { font-size: 0.94rem; font-weight: 700; color: #1E293B; background: #F4F7FF; border: 2.5px solid var(--ink); border-radius: 12px; padding: 13px 16px; text-align: left; width: 100%; line-height: 1.6; }
+.modal-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; width: 100%; }
+
+.btn-reset-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 92, 108, 0.55);
+  color: #FCA5A5;
+}
+.btn-reset-pill:hover {
+  background: rgba(230, 46, 61, 0.25);
+  border-color: #FF5C6C;
+  color: #FFFFFF;
+}
+.btn-reset-pill.confirming {
+  background: var(--crimson);
+  border-color: #FFD23F;
+  color: #FFFFFF;
+  animation: pulseReset 0.6s ease-in-out infinite alternate;
+}
+.btn-reset-pill.done {
+  background: var(--emerald);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+@keyframes pulseReset {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.04); }
+}
+
+@media (max-width: 980px) {
+  .hero-panel { grid-template-columns: 1fr; }
+  .mission-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .battle-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .mission-grid,
+  .weapon-choice-grid,
+  .blitz-btn-row,
+  .boss-weapon-row { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+  <div class="bg-pattern" aria-hidden="true"></div>
+  <div class="bg-laser-beams" aria-hidden="true"></div>
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Persona 風漫畫切入特效 -->
+  <div id="cutin-overlay" class="cutin-overlay hidden" aria-hidden="true">
+    <div class="cutin-ribbon">
+      <div class="cutin-portrait" id="cutin-portrait"></div>
+      <div class="cutin-text-wrap">
+        <div class="cutin-kicker" id="cutin-kicker">TACTICAL LOCK CONFIRMED</div>
+        <div class="cutin-headline" id="cutin-headline">戰術鑑定命中！</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 大廳 / 魔王總決戰選擇畫面 ========== -->
+  <section id="screen-home" class="screen active">
+    <div class="home-container">
+      <header class="hero-panel comic-card">
+        <div class="hero-left">
+          <div class="comic-tag">PHANTOM MATH HEIST V // 五年級因數與倍數・終極魔王總複習</div>
+          <h1 class="game-title">
+            <span class="title-accent">怪盜</span>分工錄 <span class="title-ep">5</span>
+            <span class="title-sub">終極辨識作戰（GCF vs LCM 魔王總決戰）</span>
+          </h1>
+          <p class="hero-desc">
+            段考最強大魔王現身！所有關卡<strong>不再提供免費心法提示</strong>——先在<strong>「戰術鑑定台」</strong>靠實力辨識該用 <strong>✂️ 最大公因數 (GCF)</strong> 還是 <strong>⚡ 最小公倍數 (LCM)</strong>，卡關時就去<strong>「🔥 極速盲測道場」</strong>賺 🪙 怪盜金幣向駭客露娜換取機密情報！
+          </p>
+          <div class="hero-pills">
+            <span class="pill pill-cyan">✂️ GCF vs ⚡ LCM 秒判</span>
+            <span class="pill pill-gold">🧱 切正方形 vs 拼正方形對決</span>
+            <span class="pill pill-red">💀 魔王 3 防護罩連戰</span>
+            <span class="pill pill-purple">🔥 8 題極速盲測道場</span>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="emblem-frame">
+            <!-- 第五部壓軸總決戰徽章 SVG -->
+            <svg viewBox="0 0 240 220" class="hero-svg" aria-label="怪盜分工錄5終極徽章">
+              <defs>
+                <linearGradient id="shieldGrad5" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1A0E24" />
+                  <stop offset="48%" stop-color="#4A0E24" />
+                  <stop offset="100%" stop-color="#E62E3D" />
+                </linearGradient>
+                <linearGradient id="crownGold5" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFF59D" />
+                  <stop offset="50%" stop-color="#FFD23F" />
+                  <stop offset="100%" stop-color="#FF7A00" />
+                </linearGradient>
+              </defs>
+              <polygon points="120,8 224,54 208,176 120,210 32,176 16,54" fill="url(#shieldGrad5)" stroke="#0B0B10" stroke-width="5.5" stroke-linejoin="round" />
+              <polygon points="120,20 210,60 196,166 120,196 44,166 30,60" fill="none" stroke="#FFD23F" stroke-width="2.5" stroke-dasharray="7 4" />
+              <!-- 交叉雙核光刃（青 GCF × 金 LCM） -->
+              <line x1="42" y1="170" x2="198" y2="52" stroke="#00E5FF" stroke-width="7" stroke-linecap="round" opacity="0.7" />
+              <line x1="42" y1="52" x2="198" y2="170" stroke="#FFD23F" stroke-width="7" stroke-linecap="round" opacity="0.7" />
+              <!-- 魔王王冠 -->
+              <polygon points="86,38 96,16 110,30 120,10 130,30 144,16 154,38" fill="url(#crownGold5)" stroke="#0B0B10" stroke-width="3" stroke-linejoin="round" />
+              <!-- 禮帽 -->
+              <path d="M70,78 L170,78 L159,40 L81,40 Z" fill="#12141F" stroke="#0B0B10" stroke-width="4" stroke-linejoin="round" />
+              <rect x="52" y="74" width="136" height="14" rx="5" fill="#12141F" stroke="#0B0B10" stroke-width="4" />
+              <rect x="78" y="63" width="84" height="10" fill="#E62E3D" />
+              <rect x="112" y="63" width="16" height="10" fill="#FFD23F" />
+              <!-- 面具 -->
+              <path d="M58,98 C73,87 103,91 120,108 C137,91 167,87 182,98 C178,122 155,137 134,131 C126,129 122,123 120,118 C118,123 114,129 106,131 C85,137 62,122 58,98 Z" fill="#FFFFFF" stroke="#0B0B10" stroke-width="4" stroke-linejoin="round" />
+              <path d="M75,108 C84,102 98,105 106,113 C96,119 82,118 75,108 Z" fill="#0B0B10" />
+              <path d="M165,108 C156,102 142,105 134,113 C144,119 158,118 165,108 Z" fill="#0B0B10" />
+              <circle cx="93" cy="110" r="3.4" fill="#00E5FF" />
+              <circle cx="147" cy="110" r="3.4" fill="#FFD23F" />
+              <!-- GCF vs LCM 決戰圓徽 -->
+              <rect x="58" y="146" width="54" height="26" rx="8" fill="#00E5FF" stroke="#0B0B10" stroke-width="3" />
+              <text x="85" y="164" text-anchor="middle" fill="#0B0B10" font-size="12" font-weight="900" font-family="Bungee, sans-serif">GCF</text>
+              <rect x="128" y="146" width="54" height="26" rx="8" fill="#FFD23F" stroke="#0B0B10" stroke-width="3" />
+              <text x="155" y="164" text-anchor="middle" fill="#0B0B10" font-size="12" font-weight="900" font-family="Bungee, sans-serif">LCM</text>
+              <circle cx="120" cy="159" r="12" fill="#E62E3D" stroke="#0B0B10" stroke-width="3" />
+              <text x="120" y="163" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="900" font-family="Bungee, sans-serif">VS</text>
+            </svg>
+            <div class="progress-badge" id="home-progress-badge">已擊破魔王：0 / 6</div>
+            <div class="coin-wallet-badge" id="home-coin-badge" title="在極速盲測道場每答對 1 題賺 1 枚金幣，可向駭客露娜換情報！">🪙 怪盜金幣：<strong id="home-coin-count">0</strong> 枚</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 📝 課前必備裝備告示：請準備計算紙與筆！ -->
+      <section class="prep-notice-banner comic-card" role="note" aria-label="紙筆準備告示">
+        <div class="prep-icon-box" aria-hidden="true">📝✏️</div>
+        <div class="prep-copy">
+          <div class="prep-title-row">
+            <span class="prep-tag">IMPORTANT // 出任務前必看告示</span>
+            <h3>請先準備好「計算紙 ＋ 鉛筆」再開始挑戰！</h3>
+          </div>
+          <p>
+            本關魔王題的數字與應用題步驟較複雜，<strong>無法單靠心算解題，本遊戲介面也沒有內建手寫白板</strong>——請務必在紙上寫下因數、倍數、算式或畫草圖，算好再回畫面破解密碼鎖！（每次重玩或點「🎲 隨機換題」都會重新隨機出新題喔！）
+          </p>
+        </div>
+      </section>
+
+      <!-- 極速盲測道場橫幅（課堂投影全班搶答神器！） -->
+      <section class="blitz-banner comic-card">
+        <div class="blitz-banner-left">
+          <div class="blitz-tag">⚡ SPEED BLITZ DOJO</div>
+          <div>
+            <h3>GCF vs LCM 極速盲測道場（24 題抽 8 題・每答對 1 題賺 ＋1 🪙 怪盜金幣！）</h3>
+            <p>課堂投影搶答兼賺錢神器！每答對 1 題立即獲得 <strong>1 枚怪盜金幣</strong>，作戰卡關時可用 <strong>1 金幣向駭客露娜購買機密情報</strong>！</p>
+          </div>
+        </div>
+        <div class="blitz-banner-right">
+          <span id="home-blitz-best" class="blitz-best-pill">最高紀錄：尚未挑戰</span>
+          <button id="btn-open-blitz" class="btn-blitz-start" type="button">🔥 進入極速道場</button>
+        </div>
+      </section>
+
+      <div class="section-header-row">
+        <h2 class="section-heading"><span>05</span> 選擇魔王總決戰關卡（辨識 ＋ 實戰）</h2>
+        <div class="audio-pill-group">
+          <button id="btn-home-bgm" class="btn-icon-pill bgm-pill" title="背景音樂開關">
+            <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span id="home-bgm-text">點此開啟 BGM・終章前奏</span>
+          </button>
+          <button id="btn-home-mute" class="btn-icon-pill" title="音效開關">🔊 音效開</button>
+          <button id="btn-reset-progress" class="btn-icon-pill btn-reset-pill" type="button" title="一鍵清空所有魔王星等、道場紀錄與怪盜金幣（方便換班重新開始）">🔄 重置進度與金幣</button>
+        </div>
+      </div>
+
+      <div id="mission-grid" class="mission-grid"></div>
+
+      <!-- FREE VAULT V：雙核自由分析金庫 -->
+      <div class="sandbox-bar comic-card">
+        <div class="sandbox-info">
+          <div class="sandbox-badge">FREE VAULT V</div>
+          <div>
+            <h3>自訂雙核分析金庫（同時破解 GCF ＋ LCM ＆ 驗證神級公式！）</h3>
+            <p>輸入任意兩個 2 ~ 60 的數字，同時算出最大公因數與最小公倍數，並親眼驗證「GCF × LCM ＝ A × B」！</p>
+          </div>
+        </div>
+        <div class="sandbox-controls">
+          <label class="sandbox-label">
+            數字 A
+            <input id="sandbox-num-a" type="number" min="2" max="60" value="18" class="comic-input" />
+          </label>
+          <span class="sandbox-amp">&amp;</span>
+          <label class="sandbox-label">
+            數字 B
+            <input id="sandbox-num-b" type="number" min="2" max="60" value="24" class="comic-input" />
+          </label>
+          <button id="btn-start-sandbox" class="btn-primary">⚡ 啟動雙核分析</button>
+          <button id="btn-random-sandbox" class="btn-reroll-home" type="button">🎲 隨機雙核題</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 魔王實戰作戰畫面 ========== -->
+  <section id="screen-game" class="screen">
+    <div class="game-shell">
+      <!-- 頂部單列 HUD -->
+      <header class="hud-bar comic-card-dark">
+        <div class="hud-left">
+          <button id="btn-back-home" class="btn-ghost" type="button">← 魔王地圖</button>
+          <div class="hud-case-info">
+            <span id="hud-case-code" class="case-code-tag">BOSS 01</span>
+            <h2 id="hud-case-title">雙寶平分突圍戰</h2>
+          </div>
+        </div>
+        <div class="hud-center">
+          <div class="mission-pill-hud">
+            <strong id="hud-mission-spec">36 顆鑽石 &amp; 48 枚徽章</strong>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div class="hud-coin-pill" id="hud-coin-pill" title="1 枚金幣可向駭客露娜換 1 次機密情報">🪙 <strong id="hud-coin-count">0</strong></div>
+          <button id="btn-reroll-boss" class="btn-reroll-hud" type="button" title="隨機換一組全新數字題目">🎲 隨機換題</button>
+          <div class="stealth-box" title="減少失誤可保持三星完美破案">
+            <span class="stealth-label">戰術評價</span>
+            <span id="hud-stars" class="stealth-stars">★★★</span>
+          </div>
+          <button id="btn-game-bgm" class="btn-bgm-hud" type="button" title="切換背景音樂">
+            <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span id="hud-bgm-label">點開 BGM</span>
+          </button>
+          <button id="btn-game-mute" class="btn-icon-sm" type="button" title="切換音效">🔊</button>
+        </div>
+      </header>
+
+      <!-- 主作戰雙欄 -->
+      <main class="battle-grid">
+        <!-- 左欄：戰術鑑定 ＋ 雙核解題 ＋ 視覺驗證台 -->
+        <div class="main-col">
+          <!-- 📂 駭客露娜機密情報解密卡（付費購買後立刻高亮度現身於主畫面最上方！） -->
+          <section id="intel-dossier-card" class="intel-dossier-card comic-card hidden" aria-live="polite">
+            <div class="intel-dossier-head">
+              <span class="intel-stamp">🕵️ CLASSIFIED INTEL // 駭客露娜機密情報</span>
+              <span id="intel-tier-badge" class="intel-tier-badge">已解密 1 則</span>
+            </div>
+            <div id="intel-dossier-list" class="intel-dossier-list"></div>
+          </section>
+
+          <!-- ====== 階段 1：⚔️ 戰術鑑定台（BOSS 01~05） ====== -->
+          <section id="panel-diagnosis" class="diagnosis-panel comic-card-dark">
+            <div class="diag-header">
+              <div class="diag-title">
+                <span class="step-pill">STEP 1</span>
+                <span>⚔️ 戰術鑑定台：這題該派哪把數學武器出戰？</span>
+              </div>
+              <span class="weapon-locked-badge badge-gold">🪙 卡關可用金幣換情報</span>
+            </div>
+
+            <div id="diag-story-box" class="story-box"></div>
+
+            <div id="weapon-choice-grid" class="weapon-choice-grid">
+              <button id="btn-choose-gcf" class="weapon-card weapon-gcf" type="button">
+                <div class="weapon-icon">✂️</div>
+                <div class="weapon-name">最大公因數 (GCF)</div>
+                <div class="weapon-desc">點擊鎖定 GCF 武器出戰</div>
+              </button>
+              <button id="btn-choose-lcm" class="weapon-card weapon-lcm" type="button">
+                <div class="weapon-icon">⚡</div>
+                <div class="weapon-name">最小公倍數 (LCM)</div>
+                <div class="weapon-desc">點擊鎖定 LCM 武器出戰</div>
+              </button>
+            </div>
+
+            <div id="diag-feedback" class="diag-feedback">
+              ⚔️ 細讀題目並拿紙筆思考，選出正確武器！卡關時可花 1 🪙 點右上角「💡 換情報」向駭客露娜購買機密線索。
+            </div>
+          </section>
+
+          <!-- ====== 階段 2：🔓 雙核實戰解題 console（BOSS 01~05 解鎖後展開） ====== -->
+          <section id="panel-solve" class="solve-panel comic-card hidden">
+            <div class="solve-header">
+              <div class="diag-title">
+                <span class="step-pill step-pill-dark">STEP 2</span>
+                <h3 id="solve-heading">🔓 實戰密碼破解 ＋ 具象藍圖驗證</h3>
+              </div>
+              <span id="solve-weapon-badge" class="weapon-locked-badge">✂️ 已鎖定：最大公因數 (GCF)</span>
+            </div>
+
+            <!-- 互動具象驗證台（自由試探不扣星） -->
+            <div id="visual-proof-stage" class="visual-proof-stage"></div>
+
+            <!-- 實戰填答區 -->
+            <div class="paper-remind-strip">📝 <strong>紙筆計算提醒</strong>：本介面沒有內建白板，請直接拿手邊計算紙列式計算後再填入答案！</div>
+            <div id="solve-questions-box" class="solve-questions-box"></div>
+            <div id="solve-feedback" class="solve-feedback hidden"></div>
+            <div class="solve-actions">
+              <button id="btn-submit-solve" class="btn-primary btn-lg" type="button">🚀 發射破鎖光束</button>
+            </div>
+          </section>
+
+          <!-- ====== 特殊模式 A：FINAL BOSS 三防護罩連戰 ====== -->
+          <section id="panel-boss-rush" class="boss-rush-panel comic-card-dark hidden">
+            <div class="boss-hp-header">
+              <div>
+                <div class="boss-kicker">FINAL OVERLORD // 幻影總魔王</div>
+                <h3 id="boss-shield-title">第一防護罩：雙寶剩餘平分</h3>
+              </div>
+              <div class="hp-bar-wrap">
+                <span class="hp-label">魔王防護罩 HP</span>
+                <div id="boss-hp-pips" class="hp-pips">
+                  <span class="hp-pip active"></span>
+                  <span class="hp-pip active"></span>
+                  <span class="hp-pip active"></span>
+                </div>
+              </div>
+            </div>
+
+            <div id="boss-story-box" class="story-box"></div>
+            <div class="paper-remind-strip dark-remind">📝 <strong>紙筆計算提醒</strong>：魔王三連戰請務必在計算紙上寫出「加減餘數」與因數／倍數算式，別硬靠心算！</div>
+
+            <!-- 防護罩內建辨識（第 1、2 罩先選武器再填數；第 3 罩直接雙核終極一擊） -->
+            <div id="boss-weapon-row" class="boss-weapon-row">
+              <button id="btn-boss-gcf" class="mini-weapon-btn w-gcf" type="button">✂️ 用最大公因數 (GCF)</button>
+              <button id="btn-boss-lcm" class="mini-weapon-btn w-lcm" type="button">⚡ 用最小公倍數 (LCM)</button>
+            </div>
+
+            <div id="boss-input-area" class="boss-input-area"></div>
+            <div id="boss-feedback" class="diag-feedback">
+              ⚔️ 連續擊破 3 道防護罩即可奪得五部曲傳奇大怪盜稱號！
+            </div>
+            <div class="solve-actions">
+              <button id="btn-boss-submit" class="btn-primary btn-lg" type="button">💥 擊破防護罩！</button>
+            </div>
+          </section>
+
+          <!-- ====== 特殊模式 B：FREE VAULT V 雙核自由分析 ====== -->
+          <section id="panel-dual-free" class="solve-panel comic-card hidden">
+            <div class="solve-header">
+              <div class="diag-title">
+                <span class="step-pill step-pill-dark">FREE VAULT V</span>
+                <h3 id="dual-free-title">雙核自由分析：18 與 24</h3>
+              </div>
+              <span class="weapon-locked-badge badge-gold">GCF × LCM ＝ A × B 驗證</span>
+            </div>
+
+            <div id="dual-free-visual" class="visual-proof-stage"></div>
+            <div class="paper-remind-strip">📝 <strong>紙筆計算提醒</strong>：請在計算紙上列式求出最大公因數與最小公倍數，再回來驗證 GCF × LCM ＝ A × B！</div>
+
+            <div class="dual-free-inputs">
+              <label class="dual-input-card card-gcf">
+                <span>✂️ 最大公因數 (GCF)</span>
+                <input id="input-free-gcf" type="number" min="1" max="100" class="exam-num-input" placeholder="?" />
+              </label>
+              <span class="dual-times-sign">×</span>
+              <label class="dual-input-card card-lcm">
+                <span>⚡ 最小公倍數 (LCM)</span>
+                <input id="input-free-lcm" type="number" min="1" max="4000" class="exam-num-input" placeholder="?" />
+              </label>
+              <button id="btn-submit-dual-free" class="btn-primary btn-lg" type="button">🔓 雙核驗證！</button>
+            </div>
+            <div id="dual-free-feedback" class="solve-feedback hidden"></div>
+          </section>
+        </div>
+
+        <!-- 右欄：無線電付費情報 ＋ 戰報筆記（不提供免費心法） -->
+        <aside class="side-panel">
+          <section class="radio-card comic-card-dark">
+            <div class="radio-header">
+              <span class="live-dot"></span>
+              <span>PHANTOM RADIO // LIVE</span>
+              <button id="btn-hint" class="btn-hint" type="button">💡 換情報 (1🪙)</button>
+            </div>
+            <div class="radio-body">
+              <div id="radio-avatar" class="radio-avatar"></div>
+              <div class="radio-speech">
+                <div id="radio-speaker" class="speaker-name">情報駭客・露娜</div>
+                <p id="radio-text">準備進入終極辨識作戰！</p>
+                <button id="btn-radio-earn-coins" class="btn-radio-earn hidden" type="button">🔥 去極速道場答題賺金幣（1題＝1🪙）</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="notebook-card comic-card">
+            <div class="notebook-header">
+              <h3>📓 怪盜魔王戰報</h3>
+              <span id="notebook-badge" class="nb-badge">備戰中</span>
+            </div>
+            <div id="notebook-list" class="notebook-list">
+              <div class="nb-empty">完成戰術鑑定與具象驗證後，重點解題算式會自動記錄在這裡！</div>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+  </section>
+
+  <!-- ========== 極速盲測道場畫面（SPEED BLITZ） ========== -->
+  <section id="screen-blitz" class="screen">
+    <div class="blitz-shell">
+      <header class="hud-bar comic-card-dark">
+        <div class="hud-left">
+          <button id="btn-blitz-back" class="btn-ghost" type="button">← 回魔王地圖</button>
+          <div class="hud-case-info">
+            <span class="case-code-tag">SPEED BLITZ</span>
+            <h2>GCF vs LCM 8 題極速盲測道場</h2>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div class="hud-coin-pill blitz-coin-pill" id="blitz-coin-pill">🪙 <strong id="blitz-coin-count">0</strong></div>
+          <div class="combo-pill" id="blitz-combo-pill">🔥 COMBO 0</div>
+          <div class="score-pill" id="blitz-score-pill">答對 0 / 8</div>
+        </div>
+      </header>
+
+      <section class="blitz-stage comic-card">
+        <div class="blitz-progress-row">
+          <span id="blitz-q-counter" class="blitz-q-counter">第 1 / 8 題</span>
+          <div class="blitz-bar-track">
+            <div id="blitz-bar-fill" class="blitz-bar-fill" style="width: 12.5%"></div>
+          </div>
+        </div>
+
+        <div id="blitz-question-text" class="blitz-question-text">載入中...</div>
+
+        <div id="blitz-btn-row" class="blitz-btn-row">
+          <button id="btn-blitz-gcf" class="blitz-choice-btn b-gcf" type="button">
+            <span class="bc-icon">✂️</span>
+            <span class="bc-title">最大公因數 (GCF)</span>
+            <span class="bc-sub">點擊判定為 GCF</span>
+          </button>
+          <button id="btn-blitz-lcm" class="blitz-choice-btn b-lcm" type="button">
+            <span class="bc-icon">⚡</span>
+            <span class="bc-title">最小公倍數 (LCM)</span>
+            <span class="bc-sub">點擊判定為 LCM</span>
+          </button>
+        </div>
+
+        <div id="blitz-result-card" class="blitz-result-card hidden">
+          <div id="blitz-result-title" class="blitz-result-title">✅ 秒殺命中！</div>
+          <p id="blitz-result-explain" class="blitz-result-explain"></p>
+          <button id="btn-blitz-next" class="btn-primary btn-lg" type="button">⚡ 下一題</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ========== 破案 / 道場結算彈窗 ========== -->
+  <div id="modal-victory" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+    <div class="modal-card comic-card victory-modal">
+      <div class="modal-tag tag-victory" id="victory-tag">BOSS DEFEATED!</div>
+      <div id="victory-stars" class="victory-stars">★★★</div>
+      <h2 id="victory-title">魔王擊破！</h2>
+      <div id="victory-summary-bar" class="victory-summary-bar"></div>
+      <p id="victory-takeaway" class="victory-takeaway"></p>
+      <div class="modal-actions">
+        <button id="btn-victory-home" class="btn-secondary" type="button">← 回魔王地圖</button>
+        <button id="btn-victory-replay" class="btn-secondary" type="button">🎲 換新題再戰</button>
+        <button id="btn-victory-next" class="btn-primary btn-lg" type="button">⚡ 下一位魔王</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+// === levels.js ===
+/**
+ * 《怪盜分工錄 5：終極辨識作戰》（GCF vs LCM 魔王總決戰）
+ * 升級版：智慧隨機出題引擎（每次重玩或點「🎲 隨機換題」自動抽全新已驗算題目！）
+ * - 6 大魔王關卡各自內建多組嚴格驗算題庫（保證 100% 整除、區間唯一解、陷阱自動聯動）
+ * - 極速盲測道場擴充為 24 題情境大題庫（12 GCF ＋ 12 LCM），每次洗牌均衡抽 8 題
+ * - FREE VAULT V 支援手動輸入或一鍵「🎲 隨機雙核題」
+ */
+
+function gcd(a, b) {
+  let x = Math.abs(a);
+  let y = Math.abs(b);
+  while (y !== 0) {
+    const t = y;
+    y = x % y;
+    x = t;
+  }
+  return x;
+}
+
+function lcm(a, b) {
+  return Math.abs(a * b) / gcd(a, b);
+}
+
+/**
+ * 從陣列中隨機挑一組（若有提供上次索引，保證不會連續抽到同一題！）
+ */
+function pickVariant(pool, lastIdx = -1) {
+  if (pool.length <= 1) return { item: pool[0], idx: 0 };
+  let idx = Math.floor(Math.random() * pool.length);
+  if (idx === lastIdx) {
+    idx = (idx + 1 + Math.floor(Math.random() * (pool.length - 1))) % pool.length;
+  }
+  return { item: pool[idx], idx };
+}
+
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function formatTime(h, m) {
+  return `${h}:${String(m).padStart(2, '0')}`;
+}
+
+/* ========== 各魔王已驗算隨機參數池 ========== */
+const BOSS1_POOL = [
+  { a: 36, b: 48, nameA: '星辰鑽石', unitA: '顆', nameB: '黃金徽章', unitB: '枚' },
+  { a: 24, b: 36, nameA: '翡翠原石', unitA: '顆', nameB: '紅寶石', unitB: '顆' },
+  { a: 30, b: 45, nameA: '黃金金幣', unitA: '枚', nameB: '秘寶魔方', unitB: '顆' },
+  { a: 28, b: 42, nameA: '星辰藍寶', unitA: '顆', nameB: '銀色徽章', unitB: '枚' },
+  { a: 32, b: 48, nameA: '能量晶核', unitA: '顆', nameB: '黃金聖杯', unitB: '個' }
+];
+
+const BOSS2_POOL = [
+  { a: 12, b: 15, startH: 9, startM: 0, labelA: '藍翼無人機', labelB: '金翼無人機' },
+  { a: 10, b: 12, startH: 8, startM: 0, labelA: '暗影列車', labelB: '黃金列車' },
+  { a: 8, b: 12, startH: 8, startM: 15, labelA: '藍光雷射', labelB: '金光雷射' },
+  { a: 10, b: 15, startH: 9, startM: 20, labelA: 'A 線巡邏車', labelB: 'B 線巡邏車' },
+  { a: 15, b: 20, startH: 8, startM: 30, labelA: '東塔探照燈', labelB: '西塔探照燈' }
+];
+
+const BOSS3_POOL = [
+  { a: 60, b: 42 }, // GCF=6, 10x7=70
+  { a: 48, b: 36 }, // GCF=12, 4x3=12
+  { a: 45, b: 30 }, // GCF=15, 3x2=6
+  { a: 56, b: 40 }, // GCF=8, 7x5=35
+  { a: 54, b: 36 }  // GCF=18, 3x2=6
+];
+
+const BOSS4_POOL = [
+  { a: 15, b: 10 }, // LCM=30, 2x3=6
+  { a: 12, b: 8 },  // LCM=24, 2x3=6
+  { a: 12, b: 9 },  // LCM=36, 3x4=12
+  { a: 10, b: 6 },  // LCM=30, 3x5=15
+  { a: 18, b: 12 }  // LCM=36, 2x3=6
+];
+
+const BOSS5_POOL = [
+  { a: 9, b: 12, rem: 4, minVal: 80, maxVal: 120 },  // LCM=36 -> 108+4=112
+  { a: 6, b: 8, rem: 3, minVal: 60, maxVal: 85 },    // LCM=24 -> 72+3=75
+  { a: 8, b: 12, rem: 5, minVal: 80, maxVal: 110 },  // LCM=24 -> 96+5=101
+  { a: 10, b: 15, rem: 2, minVal: 70, maxVal: 110 }, // LCM=30 -> 90+2=92
+  { a: 6, b: 9, rem: 4, minVal: 60, maxVal: 80 }     // LCM=18 -> 72+4=76
+];
+
+const SHIELD1_POOL = [
+  { rawA: 50, rawB: 38, rem: 2, itemA: '鑽石', itemB: '徽章' }, // 48 & 36 -> GCF=12
+  { rawA: 45, rawB: 33, rem: 3, itemA: '翡翠', itemB: '金幣' }, // 42 & 30 -> GCF=6
+  { rawA: 52, rawB: 40, rem: 4, itemA: '紅寶', itemB: '魔方' }, // 48 & 36 -> GCF=12
+  { rawA: 63, rawB: 48, rem: 3, itemA: '晶核', itemB: '徽章' }  // 60 & 45 -> GCF=15
+];
+
+const SHIELD2_POOL = [
+  { a: 6, b: 9, short: 1, minVal: 50, maxVal: 65 },  // LCM=18 -> 54-1=53
+  { a: 6, b: 8, short: 1, minVal: 60, maxVal: 80 },  // LCM=24 -> 72-1=71
+  { a: 8, b: 12, short: 2, minVal: 60, maxVal: 85 }, // LCM=24 -> 72-2=70
+  { a: 10, b: 15, short: 1, minVal: 75, maxVal: 105 } // LCM=30 -> 90-1=89
+];
+
+const SHIELD3_POOL = [
+  { a: 18, b: 24 }, // GCF=6, LCM=72, prod=432
+  { a: 12, b: 18 }, // GCF=6, LCM=36, prod=216
+  { a: 16, b: 24 }, // GCF=8, LCM=48, prod=384
+  { a: 15, b: 20 }, // GCF=5, LCM=60, prod=300
+  { a: 20, b: 30 }  // GCF=10, LCM=60, prod=600
+];
+
+/* ========== 大廳 6 大魔王卡片定義 ========== */
+const BOSS_META = [
+  {
+    id: 1,
+    code: 'BOSS 01',
+    bgmTrack: 'boss1',
+    title: '雙寶平分突圍戰',
+    subtitle: '經典對照 A：平分裝箱不留餘數（支援 🎲 隨機換數字）',
+    badge: '平分裝箱鑑定',
+    hudSpec: '5 組隨機秘寶・平分挑戰'
+  },
+  {
+    id: 2,
+    code: 'BOSS 02',
+    bgmTrack: 'boss2',
+    title: '雙線警戒同步網',
+    subtitle: '經典對照 B：兩組巡邏不同週期出發（支援 🎲 隨機換時刻）',
+    badge: '同時相遇鑑定',
+    hudSpec: '5 組隨機週期・鐘面實戰'
+  },
+  {
+    id: 3,
+    code: 'BOSS 03',
+    bgmTrack: 'boss3',
+    title: '大牆切最大方磚（上）',
+    subtitle: '段考雙胞胎（上）：大長方形往內切最大正方形（支援 🎲 隨機換尺寸）',
+    badge: '大長方形切小磚',
+    hudSpec: '5 組隨機大牆・切割藍圖'
+  },
+  {
+    id: 4,
+    code: 'BOSS 04',
+    bgmTrack: 'boss4',
+    title: '小磚拼最小方陣（下）',
+    subtitle: '段考雙胞胎（下）：小長方形往外拼最小正方形（支援 🎲 隨機換尺寸）',
+    badge: '小長方形拼大方陣',
+    hudSpec: '5 組隨機金磚・拼接藍圖'
+  },
+  {
+    id: 5,
+    code: 'BOSS 05',
+    bgmTrack: 'boss5',
+    title: '幽靈金庫「餘數」機關',
+    subtitle: '段考大魔王：兩種分裝都多出餘數，鎖定區間總數（支援 🎲 隨機換題）',
+    badge: '區間餘數大魔王',
+    hudSpec: '5 組隨機區間・餘數機關'
+  },
+  {
+    id: 6,
+    code: 'FINAL BOSS',
+    bgmTrack: 'boss6',
+    title: '幻影魔王終極三連戰',
+    subtitle: '五部曲終極壓軸：3 道隨機混合防護罩 ＋ GCF × LCM 隱藏奧義！',
+    badge: '魔王 HP 三連戰',
+    hudSpec: '三罩隨機組合・終極決戰'
+  }
+];
+
+const lastVariantByBoss = {};
+
+/**
+ * 動態產生指定 Boss ID 的完整可玩關卡物件（每次呼叫保證換新變化！）
+ */
+function generateBossInstance(bossId, forceFirst = false) {
+  const meta = BOSS_META.find(m => m.id === bossId) || BOSS_META[0];
+  const prevIdx = forceFirst ? -1 : (lastVariantByBoss[bossId] ?? -1);
+
+  if (bossId === 1) {
+    const picked = forceFirst ? { item: BOSS1_POOL[0], idx: 0 } : pickVariant(BOSS1_POOL, prevIdx);
+    lastVariantByBoss[1] = picked.idx;
+    const { a, b, nameA, unitA, nameB, unitB } = picked.item;
+    const g = gcd(a, b);
+    const L = lcm(a, b);
+    const perA = a / g;
+    const perB = b / g;
+    return {
+      ...meta,
+      variantIndex: picked.idx,
+      type: 'gcf',
+      simMode: 'dual_pack',
+      hudSpec: `${a} ${unitA}${nameA} & ${b} ${unitB}${nameB}`,
+      a, b, nameA, unitA, nameB, unitB,
+      storyHtml: `怪盜團截獲 <strong>${a} ${unitA}${nameA}</strong> 與 <strong>${b} ${unitB}${nameB}</strong>，要把兩種秘寶<span class="kw">平分裝箱</span>，讓每箱裡的${nameA}一樣多、${nameB}也一樣多，而且<span class="kw">不留餘數</span>，請問<span class="kw">最多可以分成幾箱</span>？此時每箱各裝幾個？`,
+      keywords: ['平分裝箱', '不留餘數', '最多可以分成幾箱'],
+      wrongTypeMsg: `⚡ 等等！想一下合理性：如果用最小公倍數 ${L}，難道 ${a} ${unitA}${nameA}能分成 ${L} 箱嗎？把東西「平分裝袋／裝箱（結果一定 ≤ 原本數量）」是往內切分，要用【✂️ 最大公因數 (GCF)】！`,
+      correctTypeMsg: `🎯 鑑定神準！「平分裝箱、最多分幾箱」＝ 找同時整除 ${a} 和 ${b} 的【最大公因數 (GCF)】！快拿紙筆列算式破鎖吧！`,
+      introSpeaker: 'luna',
+      introText: `準備好計算紙和筆囉！本關不提供免費心法，請先讀懂題目，決定派「✂️ 最大公因數 (GCF)」還是「⚡ 最小公倍數 (LCM)」出戰！卡關時可花 1 🪙 點右上角「💡 換情報」向露娜購買機密線索！`,
+      questions: [
+        { id: 'core', label: '① 最多可以分成幾箱（👑 最大公因數）', unit: '箱', answer: g },
+        { id: 'perA', label: `② 每箱可裝幾${unitA}${nameA}（${a} ÷ 箱數）`, unit: unitA, answer: perA },
+        { id: 'perB', label: `③ 每箱可裝幾${unitB}${nameB}（${b} ÷ 箱數）`, unit: unitB, answer: perB }
+      ],
+      clearText: `BOSS 01 擊破！看到「平分裝箱／分給幾人／最多分幾組、不留餘數」，結果一定比原數量小或相等，100% 鎖定【最大公因數 (GCF)】！${a} 和 ${b} 的最大公因數是 ${g} 箱，每箱 ${perA} ${unitA}${nameA}＋${perB} ${unitB}${nameB}！`
+    };
+  }
+
+  if (bossId === 2) {
+    const picked = forceFirst ? { item: BOSS2_POOL[0], idx: 0 } : pickVariant(BOSS2_POOL, prevIdx);
+    lastVariantByBoss[2] = picked.idx;
+    const { a, b, startH, startM, labelA, labelB } = picked.item;
+    const g = gcd(a, b);
+    const L = lcm(a, b);
+    const totalEnd = startH * 60 + startM + L;
+    const endH = Math.floor(totalEnd / 60);
+    const endM = totalEnd % 60;
+    const startStr = formatTime(startH, startM);
+    const endStr = formatTime(endH, endM);
+    return {
+      ...meta,
+      variantIndex: picked.idx,
+      type: 'lcm',
+      simMode: 'dual_timeline',
+      hudSpec: `${a} 分 & ${b} 分・${startStr} 出發`,
+      a, b, startH, startM, labelA, labelB, endH, endM,
+      storyHtml: `博物館警戒啟動：${labelA}每 <strong>${a} 分鐘</strong>、${labelB}每 <strong>${b} 分鐘</strong>經過大廳一次。兩者在上午 <strong>${startStr}</strong> <span class="kw">同時出發</span>，請問每隔幾分鐘會<span class="kw">再度同時相遇</span>？<span class="kw">下一次</span>同時相遇是上午幾時幾分？`,
+      keywords: ['同時出發', '再度同時相遇', '下一次'],
+      wrongTypeMsg: `⚡ 小心陷阱！如果用最大公因數 ${g}，過了 ${g} 分鐘連 ${a} 分鐘的週期都還沒跑完一圈呢！要等兩個週期往外推進、首度重疊相遇，必須用【⚡ 最小公倍數 (LCM)】！`,
+      correctTypeMsg: `🎯 判斷滿分！「不同週期同時出發，找下一次再度相遇」＝ 往外找 ${a} 和 ${b} 的【最小公倍數 (LCM)】！拿起紙筆算算看並注意 60 分鐘進位喔！`,
+      introSpeaker: 'bolt',
+      introText: `雙線警戒來了！${labelA}每 ${a} 分鐘、${labelB}每 ${b} 分鐘一輪。先拿紙筆鑑定這題要用 GCF 還是 LCM，再仔細算下一次相遇的鐘面時間！`,
+      questions: [
+        { id: 'core', label: '① 每隔幾分鐘會再度同時相遇（👑 最小公倍數）', unit: '分鐘', answer: L },
+        { id: 'hour', label: '② 下一次同時相遇是上午幾時？', unit: '時', answer: endH },
+        { id: 'min', label: '③ 下一次同時相遇是幾分？（整點填 0）', unit: '分', answer: endM }
+      ],
+      clearText: `BOSS 02 擊破！看到「不同間隔同時出發／發車／閃燈，求下一次同時相遇」，時間只會往外變長，100% 鎖定【最小公倍數 (LCM)】！${a} 和 ${b} 的 LCM ＝ ${L} 分鐘，${startStr} ＋ ${L} 分 ＝ 上午 ${endStr}！`
+    };
+  }
+
+  if (bossId === 3) {
+    const picked = forceFirst ? { item: BOSS3_POOL[0], idx: 0 } : pickVariant(BOSS3_POOL, prevIdx);
+    lastVariantByBoss[3] = picked.idx;
+    const { a, b } = picked.item;
+    const g = gcd(a, b);
+    const L = lcm(a, b);
+    const cols = a / g;
+    const rows = b / g;
+    const total = cols * rows;
+    return {
+      ...meta,
+      variantIndex: picked.idx,
+      type: 'gcf',
+      simMode: 'cut_square',
+      hudSpec: `${a}×${b} cm 大牆・切最大正方形`,
+      a, b,
+      colsAns: cols,
+      rowsAns: rows,
+      trapAdd: cols + rows,
+      storyHtml: `密室有一面長 <strong>${a} 公分</strong>、寬 <strong>${b} 公分</strong>的大牆，怪盜團要把整面牆<span class="kw">切割鋪滿</span>大小完全相同的<span class="kw">最大正方形</span>感應板（<span class="kw">不能留縫</span>）。請問最大正方形邊長幾公分？共可切出幾塊？`,
+      keywords: ['切割鋪滿', '最大正方形', '不能留縫'],
+      wrongTypeMsg: `⚡ 抓到超大段考陷阱！我們是要把「${a}×${b} 的大牆往內切成小正方形」，正方形邊長一定 ≤ ${b}！用最小公倍數（${L} cm）比整面牆還大喔！請改選【✂️ 最大公因數 (GCF)】！`,
+      correctTypeMsg: `🎯 觀念超清晰！「大長方形往內切／鋪成最大正方形」＝ 找 ${a} 與 ${b} 的【最大公因數 (GCF)】！在紙上算總塊數時記得用乘法，別踩加法陷阱！`,
+      introSpeaker: 'luna',
+      introText: `段考最常混淆的「雙胞胎幾何題」上半場——這題是把「${a}×${b} 的大牆往內切」，先鑑定戰術武器！`,
+      questions: [
+        { id: 'core', label: '① 最大正方形的邊長（👑 最大公因數）', unit: 'cm', answer: g },
+        { id: 'total', label: '② 整面牆共可切出幾塊正方形？', unit: '塊', answer: total }
+      ],
+      clearText: `BOSS 03 擊破！牢記鐵律：「大長方形切小正方形 ➔ 變小 ➔ 最大公因數 (GCF)」！${a} 與 ${b} 的最大公因數是 ${g} cm，長邊切 ${cols} 塊、寬邊切 ${rows} 塊，共 ${cols} × ${rows} ＝ ${total} 塊！`
+    };
+  }
+
+  if (bossId === 4) {
+    const picked = forceFirst ? { item: BOSS4_POOL[0], idx: 0 } : pickVariant(BOSS4_POOL, prevIdx);
+    lastVariantByBoss[4] = picked.idx;
+    const { a, b } = picked.item;
+    const g = gcd(a, b);
+    const L = lcm(a, b);
+    const cols = L / a;
+    const rows = L / b;
+    const total = cols * rows;
+    return {
+      ...meta,
+      variantIndex: picked.idx,
+      type: 'lcm',
+      simMode: 'build_square',
+      hudSpec: `${a}×${b} cm 小磚・拼最小正方形`,
+      a, b,
+      colsAns: cols,
+      rowsAns: rows,
+      trapAdd: cols + rows,
+      storyHtml: `這次手上有一堆長 <strong>${a} 公分</strong>、寬 <strong>${b} 公分</strong>的小長方形金磚，要<span class="kw">同方向拼接</span>（不切割）<span class="kw">拼出最小的正方形</span>秘寶盤。請問最小正方形邊長幾公分？共需要幾塊金磚？`,
+      keywords: ['同方向拼接', '拼出最小的正方形', '不切割'],
+      wrongTypeMsg: `⚡ 雙胞胎陷阱啟動！這題是拿 ${a}×${b} 的小金磚「往外拼出更大的正方形」（不能切開金磚！），如果用最大公因數 ${g} cm 比金磚本身還小呢！請改選【⚡ 最小公倍數 (LCM)】！`,
+      correctTypeMsg: `🎯 雙胞胎徹底分清！「小長方形往外拼出最小正方形」＝ 找 ${a} 與 ${b} 的【最小公倍數 (LCM)】！用計算紙和藍圖台一起驗證吧！`,
+      introSpeaker: 'bolt',
+      introText: `雙胞胎幾何題下半場！剛剛是「大牆往內切」，現在是「${a}×${b} 小磚往外拼」——你能一秒看出這兩題的關鍵差異嗎？`,
+      questions: [
+        { id: 'core', label: '① 最小正方形的邊長（👑 最小公倍數）', unit: 'cm', answer: L },
+        { id: 'total', label: '② 拼出這個最小正方形共需要幾塊金磚？', unit: '塊', answer: total }
+      ],
+      clearText: `BOSS 04 擊破！把 BOSS 03 與 BOSS 04 記在一起就無敵了：「大紙切小塊 ＝ GCF」、「小磚拼大方 ＝ LCM」！${a} 和 ${b} 的最小公倍數是 ${L} cm，橫 ${cols} 塊 × 直 ${rows} 塊 ＝ 共 ${total} 塊金磚！`
+    };
+  }
+
+  if (bossId === 5) {
+    const picked = forceFirst ? { item: BOSS5_POOL[0], idx: 0 } : pickVariant(BOSS5_POOL, prevIdx);
+    lastVariantByBoss[5] = picked.idx;
+    const { a, b, rem, minVal, maxVal } = picked.item;
+    const L = lcm(a, b);
+    let baseMul = L;
+    for (let k = 1; k * L <= maxVal; k++) {
+      if (k * L + rem >= minVal && k * L + rem <= maxVal) {
+        baseMul = k * L;
+        break;
+      }
+    }
+    const finalAns = baseMul + rem;
+    return {
+      ...meta,
+      variantIndex: picked.idx,
+      type: 'lcm',
+      simMode: 'range_rem',
+      hudSpec: `${a} & ${b} 裝盒多 ${rem} 顆・${minVal}～${maxVal}`,
+      a, b, remainder: rem, minVal, maxVal, baseMul,
+      storyHtml: `幽靈金庫裡的紅寶石總數在 <strong>${minVal} ～ ${maxVal} 顆</strong>之間。不論<span class="kw">每 ${a} 顆裝一盒</span>，或<span class="kw">每 ${b} 顆裝一盒</span>，最後竟然都<span class="kw">多出 ${rem} 顆</span>！請問 ${a} 和 ${b} 的最小公倍數是多少？金庫裡原本共有幾顆紅寶石？`,
+      keywords: [`每 ${a} 顆裝一盒`, `每 ${b} 顆裝一盒`, `都多出 ${rem} 顆`],
+      wrongTypeMsg: `⚡ 注意看題目結構！我們不知道總數（在 ${minVal}～${maxVal} 之間），而是知道「總數比 ${a} 和 ${b} 的公倍數多 ${rem} 顆」——要找比 ${a} 和 ${b} 更大的共同倍數，必須用【⚡ 最小公倍數 (LCM)】！`,
+      correctTypeMsg: `🎯 太強了！先拿紙筆算出 ${a} 和 ${b} 的【最小公倍數】，放大到 ${minVal}～${maxVal} 區間內，最後再「加上多出的 ${rem} 顆」就破案！`,
+      introSpeaker: 'luna',
+      introText: `這是五年級段考最常出現的「餘數魔王題」！請拿好紙筆列式，破鎖時千萬別忘記最後要加上「多出 ${rem} 顆」喔！`,
+      questions: [
+        { id: 'core', label: `① ${a} 和 ${b} 的最小公倍數（👑 LCM）`, unit: '', answer: L },
+        { id: 'final', label: `② ${minVal} ～ ${maxVal} 之間原本共有幾顆紅寶石？`, unit: '顆', answer: finalAns }
+      ],
+      clearText: `BOSS 05 擊破！${a} 和 ${b} 的最小公倍數是 ${L}，在 ${minVal}～${maxVal} 之間的公倍數是 ${baseMul}，因為每次分裝都「多出 ${rem} 顆」，所以原本共有 ${baseMul} ＋ ${rem} ＝ 【${finalAns} 顆】！（驗算：${finalAns}÷${a}=${Math.floor(finalAns / a)}…${rem}、${finalAns}÷${b}=${Math.floor(finalAns / b)}…${rem} ✅）`
+    };
+  }
+
+  // FINAL BOSS (id === 6): 3 道防護罩各自隨機抽題！
+  const prevTriple = lastVariantByBoss[6] || { s1: -1, s2: -1, s3: -1 };
+  const p1 = forceFirst ? { item: SHIELD1_POOL[0], idx: 0 } : pickVariant(SHIELD1_POOL, prevTriple.s1);
+  const p2 = forceFirst ? { item: SHIELD2_POOL[0], idx: 0 } : pickVariant(SHIELD2_POOL, prevTriple.s2);
+  const p3 = forceFirst ? { item: SHIELD3_POOL[0], idx: 0 } : pickVariant(SHIELD3_POOL, prevTriple.s3);
+  lastVariantByBoss[6] = { s1: p1.idx, s2: p2.idx, s3: p3.idx };
+
+  const s1 = p1.item;
+  const s1CleanA = s1.rawA - s1.rem;
+  const s1CleanB = s1.rawB - s1.rem;
+  const s1Ans = gcd(s1CleanA, s1CleanB);
+  const s1RawGcd = gcd(s1.rawA, s1.rawB);
+
+  const s2 = p2.item;
+  const s2Lcm = lcm(s2.a, s2.b);
+  let s2Base = s2Lcm;
+  for (let k = 1; k * s2Lcm <= s2.maxVal + s2.short; k++) {
+    const cand = k * s2Lcm - s2.short;
+    if (cand >= s2.minVal && cand <= s2.maxVal) {
+      s2Base = k * s2Lcm;
+      break;
+    }
+  }
+  const s2Ans = s2Base - s2.short;
+
+  const s3 = p3.item;
+  const s3G = gcd(s3.a, s3.b);
+  const s3L = lcm(s3.a, s3.b);
+  const s3Prod = s3.a * s3.b;
+
+  return {
+    ...meta,
+    type: 'boss_rush',
+    simMode: 'boss_rush',
+    hudSpec: '3 道隨機防護罩・終極決戰',
+    a: s3.a,
+    b: s3.b,
+    introSpeaker: 'bolt',
+    introText: `五部曲終極魔王現身！請備妥紙筆迎戰！幻影魔王隨機展開了 3 道混合防護罩——依序考驗「剩餘型 GCF」、「不足型 LCM」與「終極雙核公式」！`,
+    shields: [
+      {
+        index: 1,
+        name: '第一防護罩：雙寶剩餘平分（先扣再算！）',
+        type: 'gcf',
+        storyHtml: `怪盜團把 <strong>${s1.rawA} 顆${s1.itemA}</strong>與 <strong>${s1.rawB} 枚${s1.itemB}</strong>平分給隊友，結果${s1.itemA}<span class="kw">多了 ${s1.rem} 顆</span>、${s1.itemB}也<span class="kw">多了 ${s1.rem} 枚</span>！請問<span class="kw">最多</span>分給幾位隊友？`,
+        hint: `先扣掉多出來的 ${s1.rem}！真正剛好被平分的是 ${s1.rawA}−${s1.rem}=${s1CleanA} 與 ${s1.rawB}−${s1.rem}=${s1CleanB}，再求 ${s1CleanA} 和 ${s1CleanB} 的最大公因數！`,
+        questionLabel: `最多分給幾位隊友（${s1CleanA} 與 ${s1CleanB} 的 GCF）？`,
+        unit: '位',
+        answer: s1Ans,
+        wrongTrap: val =>
+          val === s1RawGcd && val !== s1Ans
+            ? `⚡ 抓到經典陷阱！你直接算了 ${s1.rawA} 和 ${s1.rawB} 的最大公因數 ${s1RawGcd}！但題目說「多了 ${s1.rem}」，要先各減 ${s1.rem}（${s1CleanA} 與 ${s1CleanB}）再求最大公因數喔！`
+            : null
+      },
+      {
+        index: 2,
+        name: '第二防護罩：特遣隊排隊不足（先找倍數再減！）',
+        type: 'lcm',
+        storyHtml: `特遣隊人數在 <strong>${s2.minVal} ～ ${s2.maxVal} 人</strong>之間。每 <strong>${s2.a} 人</strong>排一列或每 <strong>${s2.b} 人</strong>排一列，最後竟然都<span class="kw">少 ${s2.short} 人</span>（各缺 ${s2.short} 人才能排滿）！請問特遣隊共有幾人？`,
+        hint: `「都少 ${s2.short} 人」代表「總人數＋${s2.short}」剛好是 ${s2.a} 和 ${s2.b} 的公倍數！${s2.a} 和 ${s2.b} 的最小公倍數是 ${s2Lcm}，放大到區間內為 ${s2Base}，再減 ${s2.short}＝${s2Ans} 人！`,
+        questionLabel: `特遣隊共有幾人（${s2.minVal}～${s2.maxVal} 人之間）？`,
+        unit: '人',
+        answer: s2Ans,
+        wrongTrap: val => {
+          if (val === s2Base) return `⚡ ${s2Base} 是 ${s2.a} 和 ${s2.b} 剛好排滿的公倍數！題目說「都少 ${s2.short} 人」，要再減 ${s2.short}（${s2Base} − ${s2.short}）喔！`;
+          if (val === s2Base + s2.short) return `⚡ 小心加減方向！「多 ${s2.short} 人」才是加，這題是「少 ${s2.short} 人」，所以要從 ${s2Base} 減 ${s2.short} 變成 ${s2Ans}！`;
+          return null;
+        }
+      },
+      {
+        index: 3,
+        name: `終極核心罩：${s3.a} 與 ${s3.b} 雙核全破（隱藏公式揭曉！）`,
+        type: 'dual',
+        storyHtml: `最後一擊！在紙上同時算出 <strong>${s3.a}</strong> 與 <strong>${s3.b}</strong> 的「👑 最大公因數 (GCF)」與「👑 最小公倍數 (LCM)」，啟動雙核共振光束徹底擊敗幻影魔王！`,
+        hint: `${s3.a} 與 ${s3.b} 的最大公因數是 ${s3G}；最小公倍數是 ${s3L}（驗算：${s3G} × ${s3L} ＝ ${s3.a} × ${s3.b} ＝ ${s3Prod}！）。`,
+        a: s3.a,
+        b: s3.b,
+        answerGcf: s3G,
+        answerLcm: s3L,
+        product: s3Prod
+      }
+    ],
+    clearText: `🏆 幻影總魔王擊破！本場終極核心驗證成功：【最大公因數 × 最小公倍數 ＝ 兩數相乘】（${s3G} × ${s3L} ＝ ${s3.a} × ${s3.b} ＝ ${s3Prod}）！點「↻ 再戰一次」或「🎲 隨機換題」還會抽出全新組合喔！`
+  };
+}
+
+/* ========== 24 題極速盲測大題庫（12 GCF ＋ 12 LCM） ========== */
+const BLITZ_POOL_GCF = [
+  { text: '把 24 顆蘋果和 36 顆橘子「平分裝進禮盒」，每盒蘋果一樣多、橘子一樣多，最多可以裝幾盒？', answer: 'gcf', explain: '把物品「平分裝盒」，盒數必 ≤ 24 ➔ ✂️ 最大公因數 (GCF)！' },
+  { text: '一張長 40 cm、寬 28 cm 的大卡紙，要「剪成」一樣大的最大正方形且不浪費，正方形邊長幾公分？', answer: 'gcf', explain: '大長方形「往內剪」成小正方形，邊長必 ≤ 28 ➔ ✂️ 最大公因數 (GCF)！' },
+  { text: '男生 30 人、女生 24 人要混合分組玩遊戲，每組男生一樣多、女生也一樣多，最多可分幾組？', answer: 'gcf', explain: '把全班人數「平分拆成小組」，組數必 ≤ 24 ➔ ✂️ 最大公因數 (GCF)！' },
+  { text: '長 72 公尺、寬 48 公尺的長方形操場四周要等距離插旗子（四個角落都要插），旗子間距最大幾公尺？', answer: 'gcf', explain: '把長 72 與寬 48「切分成相等的間距」，間距要能同時整除 72 和 48 ➔ ✂️ 最大公因數 (GCF)！' },
+  { text: '兩條彩帶分別長 45 公分和 60 公分，想剪成「每段一樣長」且沒有剩下，每段最長可以剪幾公分？', answer: 'gcf', explain: '把彩帶「往內剪短」成相等的小段，長度必 ≤ 45 ➔ ✂️ 最大公因數 (GCF)！' },
+  { text: '老師有 42 枝鉛筆和 56 塊橡皮擦，要平分給幾位表現優良的同學且剛好分完，最多分給幾位同學？', answer: 'gcf', explain: '平分文具給同學，人數一定 ≤ 42 且同時整除 42 與 56 ➔ ✂️ 最大公因數 (GCF)！' },
+  { text: '一間長 360 cm、寬 240 cm 的浴室地板，要鋪滿一樣大的「最大正方形磁磚」且不切割，磁磚邊長最大幾公分？', answer: 'gcf', explain: '大地板往內切滿小正方形磁磚，邊長必 ≤ 240 ➔ ✂️ 最大公因數 (GCF)！' },
+  { text: '有 50 顆糖果和 38 塊餅乾平分給小朋友，結果糖果多 2 顆、餅乾也多 2 塊，最多分給幾位小朋友？', answer: 'gcf', explain: '先扣掉多出的 2（48 與 36）再「平分給人」，人數必 ≤ 36 ➔ ✂️ 最大公因數 (GCF)！' },
+  { text: '花店有 32 朵玫瑰和 48 朵百合，要綁成花束，每束玫瑰與百合數量各自相同，最多能綁幾束？', answer: 'gcf', explain: '把現有花朵「平分綁成幾束」，束數必 ≤ 32 ➔ ✂️ 最大公因數 (GCF)！' },
+  { text: '長 54 cm、寬 36 cm 的巧克力片，沿格線切成一樣大的最大正方形小塊，每塊邊長幾公分？', answer: 'gcf', explain: '大巧克力「切」小正方形，邊長必同時整除 54 和 36 ➔ ✂️ 最大公因數 (GCF)！' },
+  { text: '五年甲班 28 人與乙班 35 人一起露營，兩班分開紮營但「每帳人數相同」，每帳最多住幾人？', answer: 'gcf', explain: '要把兩班各自平分進帳篷，每帳人數必同時整除 28 與 35 ➔ ✂️ 最大公因數 (GCF)！' },
+  { text: '有三堆書本分別為 36 本和 54 本，要裝進相同容量的紙箱且剛好裝滿，每箱最多裝幾本？', answer: 'gcf', explain: '把固定數量書本「分裝進箱」，每箱本數必 ≤ 36 ➔ ✂️ 最大公因數 (GCF)！' }
+];
+
+const BLITZ_POOL_LCM = [
+  { text: '甲公車每 10 分鐘發一班、乙公車每 15 分鐘發一班，早上 7:00 同時發車，下一次同時發車是幾點？', answer: 'lcm', explain: '不同週期「同時出發，求下一次同時相遇」，時間往外變大 ➔ ⚡ 最小公倍數 (LCM)！' },
+  { text: '拿許多長 8 cm、寬 6 cm 的小磁磚「同方向拼成」一個最小的正方形，正方形邊長幾公分？', answer: 'lcm', explain: '小磁磚「往外拼」成大正方形，邊長必 ≥ 8 ➔ ⚡ 最小公倍數 (LCM)！' },
+  { text: '有一堆糖果在 50～80 顆之間，每 6 顆裝一袋或每 8 顆裝一袋都剛好裝完，糖果可能有幾顆？', answer: 'lcm', explain: '未知總數同時是 6 和 8 的倍數（比 6 和 8 大）➔ ⚡ 最小公倍數 (LCM) 再放大！' },
+  { text: '紅燈每 18 秒閃一次、藍燈每 24 秒閃一次，剛才同時閃了一下，至少還要再等幾秒才會同時閃？', answer: 'lcm', explain: '兩種週期「同時閃爍」，等待下一次重疊的秒數必 ≥ 24 ➔ ⚡ 最小公倍數 (LCM)！' },
+  { text: '小美每 4 天去一次圖書館、小華每 6 天去一次，今天兩人在圖書館相遇，最少幾天後會再次相遇？', answer: 'lcm', explain: '兩個週期往後推算「下次同時相遇的天數」，天數必 ≥ 6 ➔ ⚡ 最小公倍數 (LCM)！' },
+  { text: '拿厚 4 cm 的藍積木和厚 9 cm 的紅積木分別往上疊成兩座高塔，兩座塔至少要疊到幾公分才會首度一樣高？', answer: 'lcm', explain: '兩座塔往上疊到「首度齊平」，高度同時是 4 和 9 的倍數 ➔ ⚡ 最小公倍數 (LCM)！' },
+  { text: '一堆彈珠在 80～110 顆之間，每 9 顆數或每 12 顆數最後都多出 4 顆，這堆彈珠原本有幾顆？', answer: 'lcm', explain: '總數比 9 和 12 的公倍數多 4，要先往外找倍數 ➔ ⚡ 最小公倍數 (LCM)！' },
+  { text: '用長 15 cm、寬 10 cm 的長方形卡片同方向排成一個最小的正方形海報，至少需要幾張卡片？', answer: 'lcm', explain: '小卡片「往外拼」大正方形，先求邊長＝15 和 10 的最小公倍數 ➔ ⚡ 最小公倍數 (LCM)！' },
+  { text: '特遣隊人數在 50～65 人之間，每 6 人排一列或每 9 人排一列都剛好少 1 人，請問共有幾人？', answer: 'lcm', explain: '人數＋1 後同時是 6 和 9 的公倍數（比 6 和 9 大）➔ ⚡ 最小公倍數 (LCM)！' },
+  { text: '大齒輪有 18 齒、小齒輪有 12 齒互相咬合轉動，標記處對齊後，至少轉過幾個齒會再次於原位對齊？', answer: 'lcm', explain: '兩齒輪各自轉滿整數圈後首度重疊，齒數必同時是 18 和 12 的倍數 ➔ ⚡ 最小公倍數 (LCM)！' },
+  { text: '甲船每 8 天靠港一次、乙船每 14 天靠港一次，3 月 1 日兩船同時靠港，下一次同時靠港是幾天後？', answer: 'lcm', explain: '不同航期「再度同時靠港」，天數往後倍增 ➔ ⚡ 最小公倍數 (LCM)！' },
+  { text: '有一批鳳梨酥每 6 個裝一盒或每 10 個裝一盒都剛好裝完沒有剩下，這批鳳梨酥最少有幾個？', answer: 'lcm', explain: '未知總數同時能被 6 和 10 整除，求「最少總數」➔ ⚡ 最小公倍數 (LCM)！' }
+];
+
+/**
+ * 每次開局從 24 題大題庫均衡抽出 8 題（4 GCF ＋ 4 LCM）並徹底洗牌！
+ */
+function drawBlitzQuestions(count = 8) {
+  const half = Math.floor(count / 2);
+  const pickedGcf = shuffle(BLITZ_POOL_GCF).slice(0, half);
+  const pickedLcm = shuffle(BLITZ_POOL_LCM).slice(0, count - half);
+  return shuffle([...pickedGcf, ...pickedLcm]);
+}
+
+/* ========== FREE VAULT V：雙核自由分析 ＋ 隨機出題 ========== */
+const FREE_DUAL_PAIRS = [
+  [12, 18], [16, 24], [18, 24], [20, 30], [15, 25],
+  [14, 21], [24, 36], [12, 20], [18, 27], [24, 32],
+  [15, 20], [28, 42], [16, 20], [30, 45], [24, 40]
+];
+let lastFreePairIdx = -1;
+
+function pickRandomDualPair() {
+  const picked = pickVariant(FREE_DUAL_PAIRS, lastFreePairIdx);
+  lastFreePairIdx = picked.idx;
+  return picked.item;
+}
+
+function createDualVaultLevel(rawA, rawB) {
+  let a = Math.max(2, Math.min(60, Math.floor(Number(rawA)) || 18));
+  let b = Math.max(2, Math.min(60, Math.floor(Number(rawB)) || 24));
+  if (a === b) b = a < 60 ? a + 4 : a - 4;
+  const g = gcd(a, b);
+  const L = lcm(a, b);
+  return {
+    id: `custom-dual-${a}-${b}`,
+    code: 'FREE VAULT V',
+    bgmTrack: 'boss6',
+    title: `自由雙核金庫：${a} 與 ${b}`,
+    subtitle: `同時破解最大公因數與最小公倍數，驗證 GCF × LCM ＝ A × B！`,
+    type: 'dual_free',
+    simMode: 'dual_free',
+    badge: '雙核自由分析',
+    hudSpec: `數字 ${a} & ${b}・雙核挑戰`,
+    a, b,
+    gcd: g,
+    lcm: L,
+    introSpeaker: 'luna',
+    introText: `自由雙核金庫已啟動！請拿好紙筆，同時算出 ${a} 與 ${b} 的「✂️ 最大公因數 (GCF)」與「⚡ 最小公倍數 (LCM)」，並驗證「GCF × LCM ＝ A × B」！`,
+    clearText: `雙核破案！${a} 與 ${b} 的最大公因數 ＝ ${g}、最小公倍數 ＝ ${L}！驗證終極隱藏公式：${g} × ${L} ＝ ${g * L}，正好等於 ${a} × ${b} ＝ ${a * b}！`,
+    isCustom: true
+  };
+}
+
+
+// === audio.js ===
+/**
+ * 《怪盜分工錄 5：終極辨識作戰》魔王總決戰 64-Step 多層次 BGM ＋ 擬真音效引擎
+ * 純 Web Audio API 合成（零外部音檔依賴、100% 離線可用、完整支援 iOS Safari 觸控解鎖）
+ */
+
+function midiToFreq(midi) {
+  return 440 * Math.pow(2, (midi - 69) / 12);
+}
+
+const BGM_TRACKS = {
+  home: {
+    id: 'home',
+    label: '終章前奏・Final Briefing',
+    bpm: 112,
+    swing: 0.14,
+    filterCutoff: 4800,
+    bass: [
+      45,0,0,48, 0,0,50,0, 52,0,0,50, 48,0,47,0,
+      41,0,0,45, 0,0,48,0, 47,0,0,44, 45,0,47,0,
+      45,0,0,48, 0,0,52,0, 50,0,0,48, 45,0,43,0,
+      41,0,43,0, 44,0,47,0, 52,0,47,0, 44,0,40,0
+    ],
+    lead: [
+      0,0,76,0, 79,0,81,0, 0,79,76,0, 74,0,72,0,
+      0,0,72,0, 76,0,79,0, 76,0,74,71, 69,0,0,0,
+      0,0,81,0, 84,0,88,0, 0,84,81,0, 79,0,76,0,
+      0,77,79,0, 81,0,79,76, 74,0,71,0, 69,0,0,0
+    ],
+    arp: [
+      57,0,60,0, 64,0,69,0, 53,0,57,0, 60,0,65,0,
+      55,0,59,0, 62,0,67,0, 52,0,56,0, 59,0,64,0,
+      57,0,60,0, 64,0,72,0, 53,0,57,0, 60,0,65,0,
+      55,0,59,0, 64,0,68,0, 59,0,64,0, 68,0,71,0
+    ],
+    chords: {
+      0: [57, 60, 64, 67],
+      8: [53, 57, 60, 64],
+      16: [55, 59, 62, 65],
+      24: [52, 56, 59, 64],
+      32: [57, 60, 64, 67],
+      40: [50, 57, 60, 64],
+      48: [53, 57, 60, 64],
+      56: [52, 56, 59, 62]
+    },
+    kick:  [1,0,0,0, 0,0,1,0, 0,0,1,0, 0,0,0,0, 1,0,0,0, 0,0,1,0, 0,0,0,0, 1,0,0,0,
+            1,0,0,0, 0,0,1,0, 0,0,1,0, 0,0,0,0, 1,0,0,0, 0,0,1,0, 0,0,1,0, 1,0,0,0],
+    snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1,
+            0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,1, 1,0,1,0],
+    hat:   [1,0,1,1, 1,0,1,1, 1,0,1,1, 1,0,1,1, 1,0,1,1, 1,0,1,1, 1,0,1,1, 1,0,1,0,
+            1,0,1,1, 1,0,1,1, 1,0,1,1, 1,0,1,1, 1,0,1,1, 1,0,1,1, 1,0,1,1, 1,1,1,0],
+    crash: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0,
+            1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    leadWave: 'triangle',
+    bassWave: 'triangle',
+    arpWave: 'sine',
+    chordWave: 'sine',
+    leadVol: 0.118,
+    bassVol: 0.185,
+    arpVol: 0.036,
+    chordVol: 0.068
+  },
+
+  boss1: {
+    id: 'boss1',
+    label: '突圍放克・Breakout Funk',
+    bpm: 122,
+    swing: 0.08,
+    filterCutoff: 5000,
+    bass: [
+      40,0,40,43, 0,45,47,0, 40,0,47,0, 45,43,40,0,
+      40,0,43,45, 0,47,50,0, 52,0,47,0, 45,0,43,0,
+      45,0,45,48, 0,50,52,0, 47,0,47,50, 0,52,47,0,
+      40,0,43,45, 0,47,45,43, 40,0,47,0, 45,43,40,0
+    ],
+    lead: [
+      76,0,79,0, 83,0,81,79, 76,0,0,74, 76,0,0,0,
+      76,0,79,83, 86,0,83,0, 81,79,76,0, 74,0,76,0,
+      81,0,79,76, 79,0,83,0, 86,0,83,81, 79,0,76,0,
+      78,0,79,81, 83,0,79,0, 76,0,74,0, 76,0,0,0
+    ],
+    arp: [
+      64,67,71,76, 64,67,71,76, 60,64,67,72, 62,66,69,74,
+      64,67,71,76, 60,64,67,72, 59,63,66,71, 64,67,71,76,
+      60,64,67,72, 62,66,69,74, 64,67,71,76, 59,63,66,71,
+      57,60,64,69, 59,63,66,71, 64,67,71,76, 76,0,0,0
+    ],
+    chords: {
+      0: [52, 55, 59, 62],
+      16: [57, 60, 64, 67],
+      32: [57, 60, 64, 67],
+      48: [52, 55, 59, 62]
+    },
+    kick:  [1,0,0,1, 0,0,1,0, 1,0,0,0, 0,0,1,0, 1,0,0,1, 0,0,1,0, 0,0,1,0, 0,1,0,0,
+            1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,0, 1,0,1,0, 0,0,1,0],
+    snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,1,0,
+            0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0, 0,0,0,1, 1,1,0,0],
+    hat:   [1,1,1,0, 1,1,1,0, 1,1,1,0, 1,1,1,1, 1,1,1,0, 1,1,1,0, 1,1,1,0, 1,0,1,1,
+            1,1,1,0, 1,1,1,0, 1,1,1,0, 1,1,1,1, 1,1,1,0, 1,1,1,0, 1,1,1,1, 1,0,1,0],
+    crash: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0,
+            1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    leadWave: 'sawtooth',
+    bassWave: 'triangle',
+    arpWave: 'sine',
+    chordWave: 'triangle',
+    leadVol: 0.082,
+    bassVol: 0.18,
+    arpVol: 0.036,
+    chordVol: 0.058
+  },
+
+  boss2: {
+    id: 'boss2',
+    label: '警戒雷達・Drone Pulse',
+    bpm: 126,
+    swing: 0,
+    filterCutoff: 5200,
+    bass: [
+      42,42,54,42, 42,42,54,42, 45,45,57,45, 47,47,59,47,
+      49,49,61,49, 47,47,59,47, 45,45,57,45, 44,44,56,44,
+      42,42,54,42, 42,42,54,42, 47,47,59,47, 49,49,61,49,
+      50,50,62,50, 49,49,61,49, 47,47,45,44, 42,0,49,0
+    ],
+    lead: [
+      78,0,81,0, 85,0,81,0, 78,76,78,0, 74,0,0,0,
+      73,0,76,0, 78,0,81,0, 83,0,81,78, 76,0,0,0,
+      78,0,81,83, 85,0,88,0, 85,0,83,81, 78,0,76,0,
+      74,0,76,78, 81,0,78,76, 73,0,76,0, 78,0,0,0
+    ],
+    arp: [
+      66,69,73,78, 66,69,73,78, 69,73,76,81, 71,74,78,83,
+      73,76,80,85, 71,74,78,83, 69,73,76,81, 68,71,76,80,
+      66,69,73,78, 66,69,73,78, 71,74,78,83, 73,76,80,85,
+      74,78,81,86, 73,76,80,85, 71,74,78,81, 78,0,0,0
+    ],
+    chords: {
+      0: [54, 57, 61],
+      16: [57, 61, 64],
+      32: [54, 57, 61],
+      48: [50, 54, 57]
+    },
+    kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,1,0,
+            1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,1,0, 1,0,0,0],
+    snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1,
+            0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0, 1,1,1,0],
+    hat:   [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,1, 0,0,1,0, 0,0,1,0, 0,0,1,0, 0,1,1,0,
+            0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,1, 0,0,1,0, 0,0,1,0, 1,0,1,0, 1,1,1,0],
+    crash: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0,
+            1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    leadWave: 'square',
+    bassWave: 'sawtooth',
+    arpWave: 'triangle',
+    chordWave: 'sine',
+    leadVol: 0.068,
+    bassVol: 0.125,
+    arpVol: 0.036,
+    chordVol: 0.058
+  },
+
+  boss3: {
+    id: 'boss3',
+    label: '裁切刃影・Laser Cut',
+    bpm: 124,
+    swing: 0.06,
+    filterCutoff: 4900,
+    bass: [
+      43,55,43,55, 43,55,41,53, 39,51,39,51, 41,53,43,55,
+      43,55,43,55, 46,58,46,58, 45,57,45,57, 38,50,42,54,
+      39,51,39,51, 41,53,41,53, 43,55,43,55, 46,58,45,57,
+      39,51,41,53, 43,55,46,58, 45,57,42,54, 43,0,55,0
+    ],
+    lead: [
+      79,0,77,74, 77,0,74,0, 70,0,72,74, 77,0,0,0,
+      79,0,82,79, 77,0,74,0, 72,74,72,69, 74,0,0,0,
+      75,0,77,79, 82,0,79,0, 77,0,74,70, 72,0,74,0,
+      75,0,74,72, 70,0,74,0, 77,0,81,0, 79,0,0,0
+    ],
+    arp: [
+      67,70,74,79, 67,70,74,79, 63,67,70,75, 65,69,72,77,
+      67,70,74,79, 58,62,65,70, 62,66,69,74, 62,66,69,74,
+      63,67,70,75, 65,69,72,77, 67,70,74,79, 70,74,77,82,
+      63,67,70,75, 65,69,72,77, 66,69,74,78, 67,0,0,0
+    ],
+    chords: {
+      0: [55, 58, 62],
+      16: [55, 58, 62],
+      32: [51, 55, 58],
+      48: [55, 58, 62]
+    },
+    kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,1,0,
+            1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,1,0, 1,0,0,0],
+    snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1,
+            0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0, 1,1,0,1],
+    hat:   [1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,0, 1,1,1,0,
+            1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,1, 1,1,1,1, 1,0,1,0],
+    crash: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0,
+            1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    leadWave: 'sawtooth',
+    bassWave: 'triangle',
+    arpWave: 'sine',
+    chordWave: 'triangle',
+    leadVol: 0.08,
+    bassVol: 0.17,
+    arpVol: 0.036,
+    chordVol: 0.06
+  },
+
+  boss4: {
+    id: 'boss4',
+    label: '金磚構築・Forge Beat',
+    bpm: 128,
+    swing: 0.04,
+    filterCutoff: 5100,
+    bass: [
+      38,38,50,38, 38,38,50,38, 41,41,53,41, 43,43,55,43,
+      45,45,57,45, 43,43,55,43, 41,41,53,41, 40,40,52,40,
+      38,38,50,38, 38,38,50,38, 43,43,55,43, 45,45,57,45,
+      46,46,58,46, 45,45,57,45, 43,43,41,40, 38,0,45,0
+    ],
+    lead: [
+      74,0,77,0, 81,0,77,0, 74,72,74,0, 70,0,0,0,
+      69,0,72,0, 74,0,77,0, 79,0,77,74, 72,0,0,0,
+      74,0,77,79, 81,0,84,0, 81,0,79,77, 74,0,72,0,
+      70,0,72,74, 77,0,74,72, 69,0,72,0, 74,0,0,0
+    ],
+    arp: [
+      62,65,69,74, 62,65,69,74, 65,69,72,77, 67,70,74,79,
+      69,72,76,81, 67,70,74,79, 65,69,72,77, 64,67,72,76,
+      62,65,69,74, 62,65,69,74, 67,70,74,79, 69,72,76,81,
+      70,74,77,82, 69,72,76,81, 67,70,74,77, 74,0,0,0
+    ],
+    chords: {
+      0: [50, 53, 57],
+      16: [53, 57, 60],
+      32: [50, 53, 57],
+      48: [46, 50, 53]
+    },
+    kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,1,0,
+            1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,1,0, 1,0,0,0],
+    snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1,
+            0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0, 1,1,1,0],
+    hat:   [1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,0, 1,1,1,0,
+            1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,1, 1,1,1,1, 1,0,1,0],
+    crash: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0,
+            1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    leadWave: 'triangle',
+    bassWave: 'sawtooth',
+    arpWave: 'triangle',
+    chordWave: 'sine',
+    leadVol: 0.115,
+    bassVol: 0.13,
+    arpVol: 0.036,
+    chordVol: 0.06
+  },
+
+  boss5: {
+    id: 'boss5',
+    label: '幽靈餘數・Phantom Trap',
+    bpm: 120,
+    swing: 0.1,
+    filterCutoff: 4700,
+    bass: [
+      47,0,0,50, 0,52,54,0, 47,0,54,0, 52,50,47,0,
+      43,0,0,47, 0,50,52,0, 46,0,49,0, 52,0,46,0,
+      47,0,0,50, 0,54,57,0, 54,0,52,0, 50,0,47,0,
+      43,0,45,0, 46,0,49,0, 54,0,50,0, 47,0,0,0
+    ],
+    lead: [
+      78,0,83,0, 81,78,74,0, 76,0,78,0, 74,0,71,0,
+      79,0,78,74, 76,0,73,0, 70,73,78,0, 83,0,0,0,
+      86,0,83,81, 83,0,78,0, 79,0,76,74, 78,0,0,0,
+      79,0,78,76, 74,0,73,0, 70,73,78,82, 83,0,0,0
+    ],
+    arp: [
+      59,66,71,74, 59,66,71,74, 62,66,69,74, 64,67,71,76,
+      55,62,67,71, 61,64,70,73, 66,70,73,78, 59,66,71,74,
+      59,66,71,74, 62,66,71,78, 55,62,67,71, 57,64,69,73,
+      55,62,67,71, 58,64,70,73, 66,70,73,78, 71,0,0,0
+    ],
+    chords: {
+      0: [59, 62, 66],
+      16: [55, 59, 62],
+      32: [59, 62, 66],
+      48: [55, 59, 62]
+    },
+    kick:  [1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0, 1,0,0,1, 0,0,0,0,
+            1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,1,0, 1,0,0,0, 1,0,0,0, 1,0,1,0, 1,0,0,0],
+    snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,1,0,
+            0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0, 0,0,1,0, 1,1,1,0],
+    hat:   [1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,1, 1,0,1,0, 1,1,0,1,
+            1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,1, 1,1,1,1, 1,0,1,0],
+    crash: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0,
+            1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    leadWave: 'triangle',
+    bassWave: 'triangle',
+    arpWave: 'triangle',
+    chordWave: 'sine',
+    leadVol: 0.115,
+    bassVol: 0.18,
+    arpVol: 0.04,
+    chordVol: 0.062
+  },
+
+  boss6: {
+    id: 'boss6',
+    label: '終極魔王・Phantom Overlord',
+    bpm: 142,
+    swing: 0,
+    filterCutoff: 6000,
+    // Blazing Persona-inspired final boss anthem in E minor!
+    bass: [
+      40,52,40,52, 43,55,43,55, 45,57,45,57, 47,59,47,45,
+      40,52,40,52, 48,60,48,60, 47,59,45,57, 47,0,52,0,
+      48,60,48,60, 50,62,50,62, 52,64,52,64, 55,67,54,66,
+      45,57,45,57, 47,59,47,59, 47,47,50,50, 52,0,47,0
+    ],
+    lead: [
+      76,0,79,83, 81,0,79,76, 74,76,79,0, 83,0,86,0,
+      88,0,86,83, 81,0,79,76, 74,71,74,76, 79,0,76,0,
+      84,0,83,81, 79,0,81,83, 88,0,86,83, 86,0,83,0,
+      81,0,79,76, 78,0,79,81, 83,0,86,0, 88,0,0,0
+    ],
+    arp: [
+      64,67,71,76, 64,67,71,76, 60,64,67,72, 62,66,69,74,
+      64,67,71,76, 60,64,67,72, 59,63,66,71, 64,67,71,76,
+      60,64,67,72, 62,66,69,74, 64,67,71,76, 67,71,74,79,
+      57,60,64,69, 59,63,66,71, 66,71,75,78, 76,0,0,0
+    ],
+    chords: {
+      0: [52, 55, 59, 64],
+      8: [57, 60, 64, 67],
+      16: [48, 52, 55, 60],
+      24: [54, 59, 63, 66],
+      32: [48, 52, 55, 60],
+      40: [50, 54, 57, 62],
+      48: [57, 60, 64, 67],
+      56: [59, 63, 66, 71]
+    },
+    kick:  [1,0,1,0, 0,0,1,0, 1,0,0,1, 0,0,1,0, 1,0,1,0, 0,0,1,0, 1,0,1,0, 1,0,0,0,
+            1,0,1,0, 0,0,1,0, 1,0,0,1, 0,0,1,0, 1,0,1,0, 0,0,1,0, 1,0,1,0, 1,0,1,0],
+    snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,1,1,
+            0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0, 0,0,1,0, 1,1,1,1],
+    hat:   [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1,
+            1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
+    crash: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0,
+            1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    leadWave: 'sawtooth',
+    bassWave: 'sawtooth',
+    arpWave: 'triangle',
+    chordWave: 'triangle',
+    leadVol: 0.088,
+    bassVol: 0.138,
+    arpVol: 0.038,
+    chordVol: 0.064
+  },
+
+  blitz: {
+    id: 'blitz',
+    label: '極速道場・Speed Blitz',
+    bpm: 136,
+    swing: 0,
+    filterCutoff: 5600,
+    bass: [
+      45,57,45,57, 48,60,48,60, 50,62,50,62, 52,64,50,62,
+      45,57,45,57, 43,55,43,55, 41,53,43,55, 45,0,52,0,
+      48,60,48,60, 50,62,50,62, 52,64,52,64, 55,67,52,64,
+      41,53,43,55, 45,57,48,60, 47,59,44,56, 45,0,57,0
+    ],
+    lead: [
+      81,0,84,81, 79,0,76,0, 79,81,84,0, 88,0,0,0,
+      86,0,84,81, 79,0,76,0, 74,76,79,81, 84,0,0,0,
+      88,0,86,84, 81,0,84,86, 88,0,91,0, 88,0,84,0,
+      81,0,79,76, 79,0,81,84, 83,0,86,0, 81,0,0,0
+    ],
+    arp: [
+      69,72,76,81, 69,72,76,81, 65,69,72,77, 67,71,74,79,
+      69,72,76,81, 64,67,71,76, 65,69,72,77, 69,72,76,81,
+      60,64,67,72, 62,66,69,74, 64,67,71,76, 67,71,74,79,
+      65,69,72,77, 67,71,74,79, 68,71,76,80, 69,0,0,0
+    ],
+    chords: {
+      0: [57, 60, 64],
+      16: [53, 57, 60],
+      32: [60, 64, 67],
+      48: [52, 56, 59]
+    },
+    kick:  [1,0,1,0, 1,0,0,0, 1,0,1,0, 1,0,0,0, 1,0,1,0, 1,0,0,0, 1,0,1,0, 1,0,1,0,
+            1,0,1,0, 1,0,0,0, 1,0,1,0, 1,0,0,0, 1,0,1,0, 1,0,0,0, 1,0,1,0, 1,0,1,0],
+    snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,1,0,
+            0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0, 0,0,1,0, 1,1,1,0],
+    hat:   [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1,
+            1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
+    crash: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0,
+            1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    leadWave: 'square',
+    bassWave: 'triangle',
+    arpWave: 'sine',
+    chordWave: 'triangle',
+    leadVol: 0.072,
+    bassVol: 0.165,
+    arpVol: 0.036,
+    chordVol: 0.056
+  }
+};
+
+class SoundEngine {
+  constructor() {
+    this.ctx = null;
+    this.sfxGain = null;
+    this.bgmGain = null;
+    this.bgmFilter = null;
+    this.noiseBuffer = null;
+    this.silentAudioEl = null;
+
+    this.sfxMuted = false;
+    this.bgmMuted = false;
+
+    this.currentTrackId = 'home';
+    this.isPlayingBgm = false;
+    this.stepIndex = 0;
+    this.nextStepTime = 0;
+    this.schedulerTimer = null;
+    this.unlocked = false;
+    this.unlockedAt = 0;
+    this.stateListeners = [];
+
+    this.bindAutoUnlock();
+  }
+
+  onStateChange(fn) { this.stateListeners.push(fn); }
+  notifyStateChange() { this.stateListeners.forEach(fn => { try { fn(); } catch {} }); }
+  isRunning() { return Boolean(this.ctx && this.ctx.state === 'running'); }
+
+  unlockAudioFromGesture() {
+    try {
+      if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+        navigator.audioSession.type = 'playback';
+      }
+    } catch {}
+    try {
+      if (!this.silentAudioEl) {
+        const a = document.createElement('audio');
+        a.setAttribute('playsinline', '');
+        a.setAttribute('webkit-playsinline', '');
+        a.preload = 'auto';
+        a.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+        a.volume = 0.01;
+        this.silentAudioEl = a;
+      }
+      const p = this.silentAudioEl.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch {}
+
+    const ctx = this.ensureContext();
+    if (!ctx) return false;
+    try {
+      const tinyBuf = ctx.createBuffer(1, 1, 22050);
+      const src = ctx.createBufferSource();
+      src.buffer = tinyBuf;
+      src.connect(ctx.destination);
+      src.start(0);
+    } catch {}
+
+    const onRunning = () => {
+      if (ctx.state === 'running') {
+        if (!this.unlocked) {
+          this.unlocked = true;
+          this.unlockedAt = performance.now();
+        }
+        if (!this.bgmMuted && !this.isPlayingBgm && this.currentTrackId) this.startBgmLoop();
+        this.notifyStateChange();
+      }
+    };
+    if (ctx.state === 'suspended') ctx.resume().then(onRunning).catch(() => {});
+    else onRunning();
+    return true;
+  }
+
+  bindAutoUnlock() {
+    const unlock = () => {
+      this.unlockAudioFromGesture();
+      if (this.isRunning()) {
+        ['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'].forEach(ev =>
+          window.removeEventListener(ev, unlock, true)
+        );
+      }
+    };
+    ['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'].forEach(ev =>
+      window.addEventListener(ev, unlock, { capture: true, passive: true })
+    );
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && this.ctx && this.ctx.state === 'suspended' && !this.bgmMuted) {
+        this.ctx.resume().then(() => this.notifyStateChange()).catch(() => {});
+      }
+    });
+  }
+
+  ensureContext() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      this.ctx = new AudioCtx();
+      this.ctx.onstatechange = () => {
+        if (this.ctx && this.ctx.state === 'running') {
+          if (!this.unlocked) {
+            this.unlocked = true;
+            this.unlockedAt = performance.now();
+          }
+          if (!this.bgmMuted && !this.isPlayingBgm && this.currentTrackId) this.startBgmLoop();
+        }
+        this.notifyStateChange();
+      };
+      this.sfxGain = this.ctx.createGain();
+      this.sfxGain.gain.value = this.sfxMuted ? 0 : 1.0;
+      this.sfxGain.connect(this.ctx.destination);
+
+      this.bgmFilter = this.ctx.createBiquadFilter();
+      this.bgmFilter.type = 'lowpass';
+      this.bgmFilter.frequency.value = 4800;
+      this.bgmFilter.Q.value = 0.8;
+
+      this.bgmGain = this.ctx.createGain();
+      this.bgmGain.gain.value = this.bgmMuted ? 0 : 0.72;
+
+      this.bgmFilter.connect(this.bgmGain);
+      this.bgmGain.connect(this.ctx.destination);
+
+      const bufSize = this.ctx.sampleRate * 0.6;
+      this.noiseBuffer = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+      const data = this.noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+    }
+    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+    return this.ctx;
+  }
+
+  toggleSfxMute() {
+    this.unlockAudioFromGesture();
+    this.sfxMuted = !this.sfxMuted;
+    const ctx = this.ensureContext();
+    if (this.sfxGain && ctx) this.sfxGain.gain.setTargetAtTime(this.sfxMuted ? 0 : 1.0, ctx.currentTime, 0.02);
+    this.notifyStateChange();
+    return this.sfxMuted;
+  }
+
+  toggleBgmMute() {
+    const justUnlocked = !this.isRunning() || (this.unlockedAt > 0 && performance.now() - this.unlockedAt < 450);
+    this.unlockAudioFromGesture();
+    if (justUnlocked && !this.bgmMuted) {
+      const ctx = this.ensureContext();
+      if (this.bgmGain && ctx) this.bgmGain.gain.setTargetAtTime(0.72, ctx.currentTime, 0.04);
+      if (!this.isPlayingBgm && this.currentTrackId) this.startBgmLoop();
+      this.notifyStateChange();
+      return false;
+    }
+    this.bgmMuted = !this.bgmMuted;
+    const ctx = this.ensureContext();
+    if (this.bgmGain && ctx) this.bgmGain.gain.setTargetAtTime(this.bgmMuted ? 0 : 0.72, ctx.currentTime, 0.05);
+    if (!this.bgmMuted && !this.isPlayingBgm && this.currentTrackId) this.startBgmLoop();
+    this.notifyStateChange();
+    return this.bgmMuted;
+  }
+
+  getTrackLabel(trackId = this.currentTrackId) {
+    return (BGM_TRACKS[trackId] || BGM_TRACKS.home).label;
+  }
+
+  playBgm(trackId) {
+    const resolved = BGM_TRACKS[trackId] ? trackId : 'home';
+    const trackChanged = this.currentTrackId !== resolved;
+    this.currentTrackId = resolved;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const track = BGM_TRACKS[resolved];
+    if (this.bgmFilter && track.filterCutoff) {
+      this.bgmFilter.frequency.setTargetAtTime(track.filterCutoff, ctx.currentTime, 0.08);
+    }
+    if (trackChanged) {
+      this.stepIndex = 0;
+      if (this.bgmGain && !this.bgmMuted) this.bgmGain.gain.setTargetAtTime(0.72, ctx.currentTime, 0.05);
+    }
+    if (!this.isPlayingBgm && !this.bgmMuted) this.startBgmLoop();
+    this.notifyStateChange();
+  }
+
+  startBgmLoop() {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    this.stopBgmLoop();
+    this.isPlayingBgm = true;
+    this.nextStepTime = ctx.currentTime + 0.05;
+    this.schedulerTimer = setInterval(() => {
+      if (!this.ctx || this.bgmMuted || !this.isPlayingBgm || this.ctx.state !== 'running') return;
+      const track = BGM_TRACKS[this.currentTrackId] || BGM_TRACKS.home;
+      const sixteenth = 60 / track.bpm / 4;
+      const totalSteps = track.bass.length;
+      if (this.nextStepTime < this.ctx.currentTime - 0.15) this.nextStepTime = this.ctx.currentTime + 0.04;
+      while (this.nextStepTime < this.ctx.currentTime + 0.14) {
+        const swingOffset = this.stepIndex % 2 === 1 ? sixteenth * (track.swing || 0) : 0;
+        this.scheduleBgmStep(track, this.stepIndex, this.nextStepTime + swingOffset, sixteenth);
+        this.nextStepTime += sixteenth;
+        this.stepIndex = (this.stepIndex + 1) % totalSteps;
+      }
+    }, 32);
+  }
+
+  stopBgmLoop() {
+    this.isPlayingBgm = false;
+    if (this.schedulerTimer) {
+      clearInterval(this.schedulerTimer);
+      this.schedulerTimer = null;
+    }
+  }
+
+  scheduleBgmStep(track, step, time, stepDur) {
+    if (track.bass[step]) this.playBgmVoice(midiToFreq(track.bass[step]), time, stepDur * 1.65, track.bassWave, track.bassVol);
+    if (track.lead[step]) {
+      const f = midiToFreq(track.lead[step]);
+      this.playBgmVoice(f, time, stepDur * 1.55, track.leadWave, track.leadVol);
+      this.playBgmVoice(f * 1.0035, time, stepDur * 1.4, 'triangle', track.leadVol * 0.42);
+    }
+    if (track.arp && track.arp[step]) this.playBgmVoice(midiToFreq(track.arp[step]), time, stepDur * 0.9, track.arpWave || 'sine', track.arpVol || 0.036);
+    const chordNotes = track.chords[step];
+    if (chordNotes) {
+      chordNotes.forEach(m => this.playBgmVoice(midiToFreq(m), time, stepDur * 5.6, track.chordWave, (track.chordVol / chordNotes.length) * 1.65));
+    }
+    if (track.kick[step]) this.playKick(time, 0.25);
+    if (track.snare[step]) this.playSnare(time, 0.115);
+    if (track.hat[step]) this.playHat(time, step % 4 === 0 ? 0.056 : 0.03);
+    if (track.crash && track.crash[step]) this.playCrash(time, 0.065);
+  }
+
+  playBgmVoice(freq, time, duration, type, volume) {
+    if (!this.ctx || !this.bgmFilter) return;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, time);
+    gain.gain.setValueAtTime(0.0008, time);
+    gain.gain.linearRampToValueAtTime(volume, time + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0008, time + duration);
+    osc.connect(gain);
+    gain.connect(this.bgmFilter);
+    osc.start(time);
+    osc.stop(time + duration + 0.02);
+  }
+
+  playKick(time, volume) {
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(144, time);
+    osc.frequency.exponentialRampToValueAtTime(40, time + 0.12);
+    gain.gain.setValueAtTime(volume, time);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.15);
+    osc.connect(gain);
+    gain.connect(this.bgmGain);
+    osc.start(time);
+    osc.stop(time + 0.16);
+  }
+
+  playSnare(time, volume) {
+    if (!this.noiseBuffer) return;
+    const bodyOsc = this.ctx.createOscillator();
+    const bodyGain = this.ctx.createGain();
+    bodyOsc.type = 'triangle';
+    bodyOsc.frequency.setValueAtTime(210, time);
+    bodyOsc.frequency.exponentialRampToValueAtTime(115, time + 0.06);
+    bodyGain.gain.setValueAtTime(volume * 0.55, time);
+    bodyGain.gain.exponentialRampToValueAtTime(0.001, time + 0.07);
+    bodyOsc.connect(bodyGain);
+    bodyGain.connect(this.bgmGain);
+    bodyOsc.start(time);
+    bodyOsc.stop(time + 0.08);
+
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noiseBuffer;
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 1950;
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(volume, time);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.095);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.bgmGain);
+    src.start(time);
+    src.stop(time + 0.11);
+  }
+
+  playHat(time, volume) {
+    if (!this.noiseBuffer) return;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noiseBuffer;
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'highpass';
+    filter.frequency.value = 7400;
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(volume, time);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.038);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.bgmGain);
+    src.start(time);
+    src.stop(time + 0.045);
+  }
+
+  playCrash(time, volume) {
+    if (!this.noiseBuffer) return;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noiseBuffer;
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'highpass';
+    filter.frequency.value = 5200;
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(volume, time);
+    gain.gain.exponentialRampToValueAtTime(0.0008, time + 0.36);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.bgmGain);
+    src.start(time);
+    src.stop(time + 0.38);
+  }
+
+  /* ========== 魔王戰專屬擬真音效 ========== */
+  playSfxTone({ freq = 440, endFreq = null, duration = 0.12, type = 'triangle', volume = 0.16, delay = 0 }) {
+    if (this.sfxMuted) return;
+    const ctx = this.ensureContext();
+    if (!ctx || !this.sfxGain) return;
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(25, endFreq), now + duration);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(volume, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+    osc.connect(gain);
+    gain.connect(this.sfxGain);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  playSfxNoise({ duration = 0.08, highpass = 2000, volume = 0.08, delay = 0 }) {
+    if (this.sfxMuted) return;
+    const ctx = this.ensureContext();
+    if (!ctx || !this.noiseBuffer || !this.sfxGain) return;
+    const now = ctx.currentTime + delay;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noiseBuffer;
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'highpass';
+    filter.frequency.value = highpass;
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(volume, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.sfxGain);
+    src.start(now);
+    src.stop(now + duration + 0.01);
+  }
+
+  click() {
+    this.playSfxTone({ freq: 600, endFreq: 920, duration: 0.055, type: 'triangle', volume: 0.12 });
+    this.playSfxNoise({ duration: 0.025, highpass: 4800, volume: 0.04 });
+  }
+
+  weaponLock() {
+    // 戰術武器鎖定成功音！
+    this.playSfxNoise({ duration: 0.06, highpass: 3400, volume: 0.055 });
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+      this.playSfxTone({ freq: f, duration: 0.2, type: 'triangle', volume: 0.14, delay: idx * 0.042 });
+    });
+  }
+
+  shieldBreak() {
+    // 魔王防護罩碎裂爆擊音！
+    this.playSfxTone({ freq: 180, endFreq: 48, duration: 0.28, type: 'sawtooth', volume: 0.18 });
+    this.playSfxNoise({ duration: 0.14, highpass: 1800, volume: 0.1 });
+    [587.33, 880, 1174.66, 1567.98].forEach((f, idx) => {
+      this.playSfxTone({ freq: f, duration: 0.28, type: 'sine', volume: 0.13, delay: 0.05 + idx * 0.045 });
+    });
+  }
+
+  combo(streak = 1) {
+    const base = 523.25 * Math.pow(1.06, Math.min(streak, 8));
+    this.playSfxTone({ freq: base, endFreq: base * 1.25, duration: 0.14, type: 'triangle', volume: 0.14 });
+    this.playSfxTone({ freq: base * 1.5, duration: 0.18, type: 'sine', volume: 0.1, delay: 0.05 });
+  }
+
+  alarm() {
+    this.playSfxTone({ freq: 230, endFreq: 165, duration: 0.16, type: 'sawtooth', volume: 0.12 });
+    this.playSfxTone({ freq: 195, endFreq: 135, duration: 0.22, type: 'sawtooth', volume: 0.12, delay: 0.17 });
+  }
+
+  hint() {
+    this.playSfxNoise({ duration: 0.045, highpass: 2800, volume: 0.05 });
+    this.playSfxTone({ freq: 740, duration: 0.07, type: 'sine', volume: 0.11, delay: 0.03 });
+    this.playSfxTone({ freq: 987.77, duration: 0.14, type: 'sine', volume: 0.12, delay: 0.11 });
+  }
+
+  coinGain() {
+    // 清脆金幣入袋雙連叮噹音！
+    this.playSfxTone({ freq: 987.77, duration: 0.07, type: 'sine', volume: 0.15, delay: 0 });
+    this.playSfxTone({ freq: 1318.51, duration: 0.22, type: 'sine', volume: 0.16, delay: 0.065 });
+    this.playSfxTone({ freq: 1975.53, duration: 0.16, type: 'triangle', volume: 0.07, delay: 0.07 });
+  }
+
+  coinSpend() {
+    // 支付金幣換取駭客情報的收銀＋加密傳輸音！
+    this.playSfxTone({ freq: 1174.66, endFreq: 880, duration: 0.09, type: 'triangle', volume: 0.13, delay: 0 });
+    this.playSfxNoise({ duration: 0.05, highpass: 3200, volume: 0.05, delay: 0.06 });
+    this.playSfxTone({ freq: 783.99, endFreq: 1046.5, duration: 0.15, type: 'sine', volume: 0.13, delay: 0.09 });
+  }
+
+  phaseCutin() {
+    this.playSfxTone({ freq: 140, endFreq: 52, duration: 0.3, type: 'sawtooth', volume: 0.16 });
+    this.playSfxNoise({ duration: 0.12, highpass: 1800, volume: 0.08, delay: 0.02 });
+    this.playSfxTone({ freq: 523.25, endFreq: 1046.5, duration: 0.26, type: 'triangle', volume: 0.14, delay: 0.07 });
+  }
+
+  victory() {
+    const melody = [
+      { f: 523.25, d: 0.12, t: 0 },
+      { f: 659.25, d: 0.12, t: 0.1 },
+      { f: 783.99, d: 0.12, t: 0.2 },
+      { f: 1046.5, d: 0.34, t: 0.31 },
+      { f: 987.77, d: 0.12, t: 0.5 },
+      { f: 1046.5, d: 0.58, t: 0.63 }
+    ];
+    melody.forEach(m => {
+      this.playSfxTone({ freq: m.f, duration: m.d, type: 'triangle', volume: 0.16, delay: m.t });
+      this.playSfxTone({ freq: m.f * 0.5, duration: m.d, type: 'sine', volume: 0.1, delay: m.t });
+    });
+    [1318.5, 1567.98, 1975.53].forEach((f, idx) => {
+      this.playSfxTone({ freq: f, duration: 0.55, type: 'sine', volume: 0.08, delay: 0.64 + idx * 0.03 });
+    });
+  }
+}
+
+const sound = new SoundEngine();
+window.__phantomBossSound = sound;
+
+
+// === avatars.js ===
+/**
+ * 高精細日系漫畫風角色頭像（200×200 向量插畫，Retina 螢幕無損銳利）
+ */
+
+const AVATARS = {
+  luna: {
+    name: '情報駭客・露娜',
+    role: 'CYBER INTEL // LIVE FEED',
+    svg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="情報駭客・露娜">
+      <defs>
+        <radialGradient id="lunaBg" cx="50%" cy="42%" r="65%">
+          <stop offset="0%" stop-color="#223059"/>
+          <stop offset="100%" stop-color="#0D1020"/>
+        </radialGradient>
+        <linearGradient id="lunaHair" x1="0" y1="0" x2="0.4" y2="1">
+          <stop offset="0%" stop-color="#283668"/>
+          <stop offset="55%" stop-color="#171E3E"/>
+          <stop offset="100%" stop-color="#0D1126"/>
+        </linearGradient>
+        <linearGradient id="lunaJacket" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#252A3F"/>
+          <stop offset="100%" stop-color="#11131E"/>
+        </linearGradient>
+        <linearGradient id="visorGlass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#7AF7FF" stop-opacity="0.72"/>
+          <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.42"/>
+          <stop offset="100%" stop-color="#0094FF" stop-opacity="0.58"/>
+        </linearGradient>
+        <linearGradient id="skinLuna" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFE8D6"/>
+          <stop offset="100%" stop-color="#F7CEB5"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 背景與全息雷達環 -->
+      <rect width="200" height="200" fill="url(#lunaBg)"/>
+      <polygon points="0,152 200,110 200,200 0,200" fill="#E62E3D" opacity="0.2"/>
+      <circle cx="100" cy="96" r="76" fill="none" stroke="#00E5FF" stroke-width="1.5" stroke-dasharray="10 7" opacity="0.35"/>
+      <circle cx="100" cy="96" r="58" fill="none" stroke="#00E5FF" stroke-width="1" opacity="0.22"/>
+      <line x1="16" y1="30" x2="54" y2="30" stroke="#00E5FF" stroke-width="2" opacity="0.5"/>
+      <line x1="16" y1="37" x2="38" y2="37" stroke="#00E5FF" stroke-width="2" opacity="0.35"/>
+      <circle cx="176" cy="28" r="4" fill="#00E5FF" opacity="0.75"/>
+      <circle cx="162" cy="28" r="2.5" fill="#FFD23F" opacity="0.75"/>
+
+      <!-- 後層長瀏海與髮尾 -->
+      <path d="M40,94 C36,128 42,156 54,170 L146,170 C158,156 164,128 160,94 C156,42 132,20 100,20 C68,20 44,42 40,94 Z"
+            fill="#10152B" stroke="#0B0B10" stroke-width="4" stroke-linejoin="round"/>
+
+      <!-- 怪盜高領外套與肩膀 -->
+      <path d="M24,204 C28,162 52,144 76,138 L124,138 C148,144 172,162 176,204 Z"
+            fill="url(#lunaJacket)" stroke="#0B0B10" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- 外套紅色立領與金色滾邊 -->
+      <path d="M58,143 L74,186 L100,166 L126,186 L142,143 L126,134 L100,152 L74,134 Z"
+            fill="#E62E3D" stroke="#0B0B10" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M62,146 L76,182 M138,146 L124,182" stroke="#FFD23F" stroke-width="3" stroke-linecap="round"/>
+      <!-- 內搭高領與核心扣 -->
+      <path d="M82,134 L118,134 L114,166 L100,174 L86,166 Z" fill="#141827" stroke="#0B0B10" stroke-width="3"/>
+      <polygon points="100,152 108,160 100,168 92,160" fill="#00E5FF" stroke="#0B0B10" stroke-width="2.2"/>
+
+      <!-- 脖子與下巴陰影 -->
+      <path d="M87,122 L113,122 L113,144 C106,150 94,150 87,144 Z" fill="url(#skinLuna)" stroke="#0B0B10" stroke-width="3.2"/>
+      <path d="M88,125 C94,134 106,134 112,125 L112,134 C104,139 96,139 88,134 Z" fill="#DDA98E" opacity="0.7"/>
+
+      <!-- 戰術耳機（左右） -->
+      <rect x="44" y="84" width="14" height="32" rx="6" fill="#181C2E" stroke="#0B0B10" stroke-width="3.2"/>
+      <rect x="47" y="91" width="5" height="18" rx="2.5" fill="#00E5FF"/>
+      <rect x="142" y="84" width="14" height="32" rx="6" fill="#181C2E" stroke="#0B0B10" stroke-width="3.2"/>
+      <rect x="148" y="91" width="5" height="18" rx="2.5" fill="#00E5FF"/>
+
+      <!-- 動漫俐落臉型 -->
+      <path d="M58,82 C58,52 76,38 100,38 C124,38 142,52 142,82 C142,108 131,122 114,131 C106,135 94,135 86,131 C69,122 58,108 58,82 Z"
+            fill="url(#skinLuna)" stroke="#0B0B10" stroke-width="3.8" stroke-linejoin="round"/>
+      <!-- 臉頰淡紅暈 -->
+      <ellipse cx="73" cy="107" rx="7" ry="3.5" fill="#FF7B93" opacity="0.35"/>
+      <ellipse cx="127" cy="107" rx="7" ry="3.5" fill="#FF7B93" opacity="0.35"/>
+
+      <!-- 精緻動漫雙眼 -->
+      <!-- 左眼 -->
+      <path d="M70,86 C75,80 86,80 91,86" fill="none" stroke="#0B0B10" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="81" cy="91" rx="6.5" ry="7.2" fill="#FFFFFF" stroke="#0B0B10" stroke-width="1.8"/>
+      <circle cx="81.5" cy="91.5" r="4.6" fill="#1D4ED8"/>
+      <circle cx="81.5" cy="91.5" r="2.4" fill="#0B0B10"/>
+      <circle cx="79.5" cy="89" r="1.8" fill="#FFFFFF"/>
+      <circle cx="83.5" cy="94" r="1" fill="#80F2FF"/>
+
+      <!-- 右眼 -->
+      <path d="M109,86 C114,80 125,80 130,86" fill="none" stroke="#0B0B10" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="119" cy="91" rx="6.5" ry="7.2" fill="#FFFFFF" stroke="#0B0B10" stroke-width="1.8"/>
+      <circle cx="118.5" cy="91.5" r="4.6" fill="#1D4ED8"/>
+      <circle cx="118.5" cy="91.5" r="2.4" fill="#0B0B10"/>
+      <circle cx="116.5" cy="89" r="1.8" fill="#FFFFFF"/>
+      <circle cx="120.5" cy="94" r="1" fill="#80F2FF"/>
+
+      <!-- 鼻子與自信微笑 -->
+      <path d="M99,99 L97,104 L101,105" fill="none" stroke="#C99278" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M90,115 C97,120 106,119 112,113" fill="none" stroke="#0B0B10" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- 透光高科技駭客護目鏡 -->
+      <polygon points="62,80 94,82 91,101 66,99" fill="url(#visorGlass)" stroke="#00E5FF" stroke-width="2.6" stroke-linejoin="round"/>
+      <polygon points="106,82 138,80 134,99 109,101" fill="url(#visorGlass)" stroke="#00E5FF" stroke-width="2.6" stroke-linejoin="round"/>
+      <line x1="94" y1="86" x2="106" y2="86" stroke="#00E5FF" stroke-width="3"/>
+      <line x1="56" y1="84" x2="62" y2="82" stroke="#0B0B10" stroke-width="3"/>
+      <line x1="138" y1="82" x2="144" y2="84" stroke="#0B0B10" stroke-width="3"/>
+      <!-- 鏡片高光反光線 -->
+      <line x1="68" y1="95" x2="77" y2="83" stroke="#FFFFFF" stroke-width="2.2" opacity="0.7" stroke-linecap="round"/>
+      <line x1="114" y1="95" x2="123" y2="83" stroke="#FFFFFF" stroke-width="2.2" opacity="0.7" stroke-linecap="round"/>
+
+      <!-- 細長通訊麥克風 -->
+      <path d="M144,108 Q134,121 114,120" fill="none" stroke="#181C2E" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="113" cy="120" r="3.4" fill="#00E5FF" stroke="#0B0B10" stroke-width="1.8"/>
+
+      <!-- 前層分束動漫瀏海 -->
+      <path d="M46,84 C46,42 70,22 102,22 C134,22 156,42 154,84
+               C150,70 144,61 136,56 L140,78 C132,68 125,60 118,54
+               L116,78 C108,68 102,59 96,52 L89,80 C84,68 79,60 74,55
+               L67,79 C62,70 57,65 52,70 Z"
+            fill="url(#lunaHair)" stroke="#0B0B10" stroke-width="3.8" stroke-linejoin="round"/>
+      <!-- 頭髮動漫天使光環反光 -->
+      <path d="M68,46 Q86,37 104,43 Q122,38 136,48" fill="none" stroke="#4CC9F0" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+      <!-- 發光菱形髮夾 -->
+      <polygon points="131,56 141,51 146,61 136,66" fill="#00E5FF" stroke="#0B0B10" stroke-width="2.2" stroke-linejoin="round"/>
+      <polygon points="122,63 128,60 131,66 125,69" fill="#FFD23F" stroke="#0B0B10" stroke-width="1.8" stroke-linejoin="round"/>
+    </svg>`
+  },
+
+  bolt: {
+    name: '爆破搬運手・鐵齒',
+    role: 'LOOT SPECIALIST // LIVE FEED',
+    svg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="爆破搬運手・鐵齒">
+      <defs>
+        <radialGradient id="boltBg" cx="50%" cy="42%" r="65%">
+          <stop offset="0%" stop-color="#3D2234"/>
+          <stop offset="100%" stop-color="#140E18"/>
+        </radialGradient>
+        <linearGradient id="boltHair" x1="0" y1="0" x2="0.6" y2="1">
+          <stop offset="0%" stop-color="#FF4757"/>
+          <stop offset="55%" stop-color="#E62E3D"/>
+          <stop offset="100%" stop-color="#991522"/>
+        </linearGradient>
+        <linearGradient id="skinBolt" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FAD8BA"/>
+          <stop offset="100%" stop-color="#EAB68F"/>
+        </linearGradient>
+        <linearGradient id="goggleLens" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF29C"/>
+          <stop offset="60%" stop-color="#FFB800"/>
+          <stop offset="100%" stop-color="#E67E00"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 背景與漫畫速度線 -->
+      <rect width="200" height="200" fill="url(#boltBg)"/>
+      <polygon points="0,0 75,0 32,200 0,200" fill="#FFD23F" opacity="0.1"/>
+      <line x1="15" y1="20" x2="55" y2="52" stroke="#FFD23F" stroke-width="2.5" opacity="0.4"/>
+      <line x1="185" y1="22" x2="148" y2="54" stroke="#FFD23F" stroke-width="2.5" opacity="0.4"/>
+      <line x1="188" y1="120" x2="154" y2="132" stroke="#E62E3D" stroke-width="2.5" opacity="0.45"/>
+
+      <!-- 怪盜金黃戰術背心與肩膀 -->
+      <path d="M20,204 C25,158 50,140 76,136 L124,136 C150,140 175,158 180,204 Z"
+            fill="#FFD23F" stroke="#0B0B10" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M62,138 L78,204 L122,204 L138,138 L120,134 L100,154 L80,134 Z"
+            fill="#1D2030" stroke="#0B0B10" stroke-width="3.8" stroke-linejoin="round"/>
+      <!-- 紅色領巾與閃電胸章 -->
+      <path d="M74,138 Q100,162 126,138 L118,162 Q100,174 82,162 Z" fill="#E62E3D" stroke="#0B0B10" stroke-width="3"/>
+      <polygon points="145,158 136,174 144,174 139,188 154,170 146,170" fill="#00E5FF" stroke="#0B0B10" stroke-width="2.2" stroke-linejoin="round"/>
+
+      <!-- 脖子與陰影 -->
+      <path d="M86,122 L114,122 L114,145 C106,151 94,151 86,145 Z" fill="url(#skinBolt)" stroke="#0B0B10" stroke-width="3.4"/>
+      <path d="M87,125 C94,134 106,134 113,125 L113,134 C104,139 96,139 87,134 Z" fill="#C98D68" opacity="0.7"/>
+
+      <!-- 耳朵 -->
+      <ellipse cx="56" cy="96" rx="7" ry="11" fill="url(#skinBolt)" stroke="#0B0B10" stroke-width="3.2"/>
+      <ellipse cx="144" cy="96" rx="7" ry="11" fill="url(#skinBolt)" stroke="#0B0B10" stroke-width="3.2"/>
+
+      <!-- 陽光少年臉型 -->
+      <path d="M58,82 C58,52 76,38 100,38 C124,38 142,52 142,82 C142,107 132,122 115,131 C106,135 94,135 85,131 C68,122 58,107 58,82 Z"
+            fill="url(#skinBolt)" stroke="#0B0B10" stroke-width="3.8"/>
+
+      <!-- 濃眉與熱血眼神 -->
+      <path d="M68,81 L90,85" stroke="#0B0B10" stroke-width="4" stroke-linecap="round"/>
+      <path d="M132,81 L110,85" stroke="#0B0B10" stroke-width="4" stroke-linecap="round"/>
+
+      <ellipse cx="81" cy="93" rx="6.5" ry="6.8" fill="#FFFFFF" stroke="#0B0B10" stroke-width="2"/>
+      <circle cx="82" cy="93.5" r="4.4" fill="#D97706"/>
+      <circle cx="82" cy="93.5" r="2.2" fill="#0B0B10"/>
+      <circle cx="80" cy="91" r="1.8" fill="#FFFFFF"/>
+
+      <ellipse cx="119" cy="93" rx="6.5" ry="6.8" fill="#FFFFFF" stroke="#0B0B10" stroke-width="2"/>
+      <circle cx="118" cy="93.5" r="4.4" fill="#D97706"/>
+      <circle cx="118" cy="93.5" r="2.2" fill="#0B0B10"/>
+      <circle cx="116" cy="91" r="1.8" fill="#FFFFFF"/>
+
+      <!-- 鼻樑 OK 繃 -->
+      <rect x="91" y="99" width="18" height="7" rx="3" transform="rotate(-6 100 102)" fill="#FFF2D6" stroke="#0B0B10" stroke-width="2"/>
+      <line x1="97" y1="100" x2="97" y2="105" stroke="#D9A87E" stroke-width="1.5"/>
+      <line x1="103" y1="99.5" x2="103" y2="104.5" stroke="#D9A87E" stroke-width="1.5"/>
+
+      <!-- 熱血大笑 -->
+      <path d="M84,113 Q100,126 116,113 Q100,117 84,113 Z" fill="#FFFFFF" stroke="#0B0B10" stroke-width="3" stroke-linejoin="round"/>
+
+      <!-- 刺刺熱血紅髮 -->
+      <path d="M46,88 L42,60 L58,64 L54,32 L76,44 L86,16 L104,36 L124,18 L128,44 L152,34 L144,62 L160,64 L152,88
+               C146,72 138,65 128,62 L124,74 C116,65 108,60 100,58 L93,74 C86,65 78,61 70,63 L64,75 C58,68 52,72 46,88 Z"
+            fill="url(#boltHair)" stroke="#0B0B10" stroke-width="3.8" stroke-linejoin="round"/>
+      <!-- 紅髮高光 -->
+      <path d="M68,46 L86,32 L98,46 M116,38 L128,46" fill="none" stroke="#FF9AA2" stroke-width="3.2" stroke-linecap="round" opacity="0.7"/>
+
+      <!-- 額頭蒸氣龐克工程護目鏡 -->
+      <path d="M54,60 Q100,52 146,60" fill="none" stroke="#181C2E" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="79" cy="58" r="14" fill="#3B3F54" stroke="#0B0B10" stroke-width="3.2"/>
+      <circle cx="79" cy="58" r="9.5" fill="url(#goggleLens)" stroke="#0B0B10" stroke-width="2"/>
+      <path d="M73,54 Q76,51 81,52" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+
+      <circle cx="121" cy="58" r="14" fill="#3B3F54" stroke="#0B0B10" stroke-width="3.2"/>
+      <circle cx="121" cy="58" r="9.5" fill="url(#goggleLens)" stroke="#0B0B10" stroke-width="2"/>
+      <path d="M115,54 Q118,51 123,52" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="93" y="54" width="14" height="7" rx="2" fill="#FFD23F" stroke="#0B0B10" stroke-width="2.2"/>
+    </svg>`
+  }
+};
+
+
+// === game.js ===
+/**
+ * 《怪盜分工錄 5：終極辨識作戰》（GCF vs LCM 魔王總決戰）核心引擎（隨機出題升級版）
+ * - 支援 6 大魔王關卡「🎲 隨機換題」與重玩自動換新題，所有具象藍圖與經典陷阱全自動聯動！
+ * - SPEED BLITZ 24 題大題庫每次洗牌均衡抽 8 題（4 GCF ＋ 4 LCM）
+ * - FREE VAULT V 支援「🎲 隨機雙核題」與「GCF × LCM ＝ A × B」驗證
+ */
+const STORAGE_KEY = 'phantom_boss_progress_v1';
+
+/* ========== 遊戲狀態 ========== */
+const state = {
+  progress: loadProgress(),
+  level: null,
+  mistakes: 0,
+  diagnosed: false,
+  unlockedIntels: [],
+  step1IntelBought: false,
+  step2IntelCount: 0,
+  shieldIntelCount: 0,
+  freeIntelCount: 0,
+  notebookEntries: [],
+  // Simulator states
+  simVal: null,
+  simCols: 0,
+  simRows: 0,
+  // Final Boss Rush state
+  shieldIndex: 0,
+  bossSelectedWeapon: null,
+  // Speed Blitz state
+  blitzList: [],
+  blitzIndex: 0,
+  blitzScore: 0,
+  blitzCoinsEarned: 0,
+  blitzCombo: 0,
+  blitzBestCombo: 0,
+  blitzAnswered: false,
+  inBlitzVictory: false,
+  cutinTimer: null,
+  resetArmed: false,
+  resetTimer: null
+};
+
+/* ========== DOM 參照 ========== */
+const el = {
+  fxCanvas: document.getElementById('fx-canvas'),
+  cutinOverlay: document.getElementById('cutin-overlay'),
+  cutinRibbon: document.querySelector('.cutin-ribbon'),
+  cutinPortrait: document.getElementById('cutin-portrait'),
+  cutinKicker: document.getElementById('cutin-kicker'),
+  cutinHeadline: document.getElementById('cutin-headline'),
+
+  screenHome: document.getElementById('screen-home'),
+  screenGame: document.getElementById('screen-game'),
+  screenBlitz: document.getElementById('screen-blitz'),
+
+  homeProgressBadge: document.getElementById('home-progress-badge'),
+  homeCoinCount: document.getElementById('home-coin-count'),
+  homeBlitzBest: document.getElementById('home-blitz-best'),
+  btnOpenBlitz: document.getElementById('btn-open-blitz'),
+  missionGrid: document.getElementById('mission-grid'),
+  btnHomeBgm: document.getElementById('btn-home-bgm'),
+  homeBgmText: document.getElementById('home-bgm-text'),
+  btnHomeMute: document.getElementById('btn-home-mute'),
+  btnResetProgress: document.getElementById('btn-reset-progress'),
+  sandboxNumA: document.getElementById('sandbox-num-a'),
+  sandboxNumB: document.getElementById('sandbox-num-b'),
+  btnStartSandbox: document.getElementById('btn-start-sandbox'),
+  btnRandomSandbox: document.getElementById('btn-random-sandbox'),
+
+  btnBackHome: document.getElementById('btn-back-home'),
+  hudCoinPill: document.getElementById('hud-coin-pill'),
+  hudCoinCount: document.getElementById('hud-coin-count'),
+  btnRerollBoss: document.getElementById('btn-reroll-boss'),
+  hudCaseCode: document.getElementById('hud-case-code'),
+  hudCaseTitle: document.getElementById('hud-case-title'),
+  hudMissionSpec: document.getElementById('hud-mission-spec'),
+  hudStars: document.getElementById('hud-stars'),
+  btnGameBgm: document.getElementById('btn-game-bgm'),
+  hudBgmLabel: document.getElementById('hud-bgm-label'),
+  btnGameMute: document.getElementById('btn-game-mute'),
+
+  intelDossierCard: document.getElementById('intel-dossier-card'),
+  intelTierBadge: document.getElementById('intel-tier-badge'),
+  intelDossierList: document.getElementById('intel-dossier-list'),
+
+  panelDiagnosis: document.getElementById('panel-diagnosis'),
+  diagStoryBox: document.getElementById('diag-story-box'),
+  btnChooseGcf: document.getElementById('btn-choose-gcf'),
+  btnChooseLcm: document.getElementById('btn-choose-lcm'),
+  diagFeedback: document.getElementById('diag-feedback'),
+
+  panelSolve: document.getElementById('panel-solve'),
+  solveHeading: document.getElementById('solve-heading'),
+  solveWeaponBadge: document.getElementById('solve-weapon-badge'),
+  visualProofStage: document.getElementById('visual-proof-stage'),
+  solveQuestionsBox: document.getElementById('solve-questions-box'),
+  solveFeedback: document.getElementById('solve-feedback'),
+  btnSubmitSolve: document.getElementById('btn-submit-solve'),
+
+  panelBossRush: document.getElementById('panel-boss-rush'),
+  bossShieldTitle: document.getElementById('boss-shield-title'),
+  bossHpPips: document.getElementById('boss-hp-pips'),
+  bossStoryBox: document.getElementById('boss-story-box'),
+  bossWeaponRow: document.getElementById('boss-weapon-row'),
+  btnBossGcf: document.getElementById('btn-boss-gcf'),
+  btnBossLcm: document.getElementById('btn-boss-lcm'),
+  bossInputArea: document.getElementById('boss-input-area'),
+  bossFeedback: document.getElementById('boss-feedback'),
+  btnBossSubmit: document.getElementById('btn-boss-submit'),
+
+  panelDualFree: document.getElementById('panel-dual-free'),
+  dualFreeTitle: document.getElementById('dual-free-title'),
+  dualFreeVisual: document.getElementById('dual-free-visual'),
+  inputFreeGcf: document.getElementById('input-free-gcf'),
+  inputFreeLcm: document.getElementById('input-free-lcm'),
+  btnSubmitDualFree: document.getElementById('btn-submit-dual-free'),
+  dualFreeFeedback: document.getElementById('dual-free-feedback'),
+
+  radioAvatar: document.getElementById('radio-avatar'),
+  radioSpeaker: document.getElementById('radio-speaker'),
+  radioText: document.getElementById('radio-text'),
+  btnHint: document.getElementById('btn-hint'),
+  btnRadioEarnCoins: document.getElementById('btn-radio-earn-coins'),
+  notebookBadge: document.getElementById('notebook-badge'),
+  notebookList: document.getElementById('notebook-list'),
+
+  btnBlitzBack: document.getElementById('btn-blitz-back'),
+  blitzCoinPill: document.getElementById('blitz-coin-pill'),
+  blitzCoinCount: document.getElementById('blitz-coin-count'),
+  blitzComboPill: document.getElementById('blitz-combo-pill'),
+  blitzScorePill: document.getElementById('blitz-score-pill'),
+  blitzQCounter: document.getElementById('blitz-q-counter'),
+  blitzBarFill: document.getElementById('blitz-bar-fill'),
+  blitzQuestionText: document.getElementById('blitz-question-text'),
+  blitzBtnRow: document.getElementById('blitz-btn-row'),
+  btnBlitzGcf: document.getElementById('btn-blitz-gcf'),
+  btnBlitzLcm: document.getElementById('btn-blitz-lcm'),
+  blitzResultCard: document.getElementById('blitz-result-card'),
+  blitzResultTitle: document.getElementById('blitz-result-title'),
+  blitzResultExplain: document.getElementById('blitz-result-explain'),
+  btnBlitzNext: document.getElementById('btn-blitz-next'),
+
+  modalVictory: document.getElementById('modal-victory'),
+  victoryTag: document.getElementById('victory-tag'),
+  victoryStars: document.getElementById('victory-stars'),
+  victoryTitle: document.getElementById('victory-title'),
+  victorySummaryBar: document.getElementById('victory-summary-bar'),
+  victoryTakeaway: document.getElementById('victory-takeaway'),
+  btnVictoryHome: document.getElementById('btn-victory-home'),
+  btnVictoryReplay: document.getElementById('btn-victory-replay'),
+  btnVictoryNext: document.getElementById('btn-victory-next')
+};
+
+/* ========== 60fps Canvas 彩紙粒子 ========== */
+const particles = [];
+let fxCtx = null;
+let fxRafId = null;
+
+function initFxCanvas() {
+  if (!el.fxCanvas) return;
+  fxCtx = el.fxCanvas.getContext('2d');
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    el.fxCanvas.width = Math.floor(window.innerWidth * dpr);
+    el.fxCanvas.height = Math.floor(window.innerHeight * dpr);
+    if (fxCtx) fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  window.addEventListener('resize', resize);
+}
+
+function burstParticles(x, y, count = 28, palette = ['#E62E3D', '#FFD23F', '#00E5FF', '#10E88A', '#A855F7']) {
+  if (!fxCtx) return;
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+    const speed = 2.6 + Math.random() * 6.6;
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 2.3,
+      gravity: 0.16 + Math.random() * 0.08,
+      size: 5 + Math.random() * 5,
+      color: palette[i % palette.length],
+      alpha: 1,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.25,
+      shape: i % 3 === 0 ? 'diamond' : 'rect'
+    });
+  }
+  if (!fxRafId) runFxLoop();
+}
+
+function runFxLoop() {
+  if (!fxCtx) return;
+  fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += p.gravity;
+    p.vx *= 0.985;
+    p.rot += p.vrot;
+    p.alpha -= 0.017;
+    if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+    fxCtx.save();
+    fxCtx.globalAlpha = Math.max(0, p.alpha);
+    fxCtx.translate(p.x, p.y);
+    fxCtx.rotate(p.rot);
+    fxCtx.fillStyle = p.color;
+    fxCtx.strokeStyle = '#0B0B10';
+    fxCtx.lineWidth = 1.3;
+    if (p.shape === 'diamond') {
+      fxCtx.beginPath();
+      fxCtx.moveTo(0, -p.size);
+      fxCtx.lineTo(p.size * 0.72, 0);
+      fxCtx.lineTo(0, p.size);
+      fxCtx.lineTo(-p.size * 0.72, 0);
+      fxCtx.closePath();
+      fxCtx.fill();
+      fxCtx.stroke();
+    } else {
+      fxCtx.fillRect(-p.size * 0.5, -p.size * 0.35, p.size, p.size * 0.7);
+      fxCtx.strokeRect(-p.size * 0.5, -p.size * 0.35, p.size, p.size * 0.7);
+    }
+    fxCtx.restore();
+  }
+  if (particles.length > 0) fxRafId = requestAnimationFrame(runFxLoop);
+  else fxRafId = null;
+}
+
+/* ========== Cut-in（含獨立 SVG ID 命名空間防頭像衝突） ========== */
+function scopeSvgIds(svgMarkup, prefix) {
+  return svgMarkup
+    .replace(/\bid="([^"]+)"/g, `id="${prefix}_$1"`)
+    .replace(/url\(#([^)]+)\)/g, `url(#${prefix}_$1)`);
+}
+
+function triggerCutin({ speaker = 'luna', kicker = 'TACTICAL LOCK', headline = '戰術鑑定命中！', gold = false, duration = 1050 } = {}) {
+  if (state.cutinTimer) clearTimeout(state.cutinTimer);
+  const avatar = AVATARS[speaker] || AVATARS.luna;
+  el.cutinPortrait.innerHTML = scopeSvgIds(avatar.svg, 'cutin');
+  el.cutinKicker.textContent = kicker;
+  el.cutinHeadline.textContent = headline;
+  el.cutinRibbon.classList.toggle('gold-cutin', Boolean(gold));
+  el.cutinOverlay.classList.remove('hidden');
+  state.cutinTimer = setTimeout(() => {
+    el.cutinOverlay.classList.add('hidden');
+    el.cutinPortrait.innerHTML = '';
+  }, duration);
+}
+
+/* ========== 進度存取 ========== */
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return {
+      bosses: parsed.bosses || {},
+      blitzBest: parsed.blitzBest ?? null,
+      coins: Number.isFinite(parsed.coins) ? Math.max(0, Math.floor(parsed.coins)) : 0
+    };
+  } catch {
+    return { bosses: {}, blitzBest: null, coins: 0 };
+  }
+}
+
+function getCoins() {
+  return state.progress.coins || 0;
+}
+
+function addCoins(delta) {
+  state.progress.coins = Math.max(0, getCoins() + delta);
+  saveProgress();
+  syncCoinUI(delta > 0);
+}
+
+function canBuyMoreIntel() {
+  const lv = state.level;
+  if (!lv) return { allowed: true, reasonLabel: '' };
+  if (lv.type === 'boss_rush') {
+    if (state.shieldIntelCount >= 2) return { allowed: false, reasonLabel: '✅ 本罩情報已全買' };
+    return { allowed: true, reasonLabel: '' };
+  }
+  if (lv.type === 'dual_free') {
+    if (state.freeIntelCount >= 2) return { allowed: false, reasonLabel: '✅ 本題情報已全買' };
+    return { allowed: true, reasonLabel: '' };
+  }
+  if (!state.diagnosed) {
+    if (state.step1IntelBought) return { allowed: false, reasonLabel: '✅ STEP 1 情報已買' };
+    return { allowed: true, reasonLabel: '' };
+  }
+  if (state.step2IntelCount >= 2) {
+    return { allowed: false, reasonLabel: '✅ 本關情報已全買' };
+  }
+  return { allowed: true, reasonLabel: '' };
+}
+
+function syncCoinUI(pop = false) {
+  const c = getCoins();
+  if (el.homeCoinCount) el.homeCoinCount.textContent = String(c);
+  if (el.hudCoinCount) el.hudCoinCount.textContent = String(c);
+  if (el.blitzCoinCount) el.blitzCoinCount.textContent = String(c);
+  if (el.btnHint) {
+    const intelStatus = canBuyMoreIntel();
+    if (!intelStatus.allowed) {
+      el.btnHint.disabled = true;
+      el.btnHint.classList.remove('no-coin');
+      el.btnHint.textContent = intelStatus.reasonLabel;
+    } else {
+      el.btnHint.disabled = false;
+      el.btnHint.classList.toggle('no-coin', c < 1);
+      el.btnHint.textContent = c >= 1 ? `💡 換情報 (1🪙)` : `🔒 換情報 (需1🪙)`;
+    }
+  }
+  if (pop) {
+    [el.hudCoinPill, el.blitzCoinPill].forEach(node => {
+      if (!node) return;
+      node.classList.remove('coin-pop');
+      void node.offsetWidth;
+      node.classList.add('coin-pop');
+      setTimeout(() => node.classList.remove('coin-pop'), 260);
+    });
+  }
+}
+
+function saveProgress() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress)); } catch {}
+}
+
+function handleResetProgressClick() {
+  if (!el.btnResetProgress) return;
+  if (!state.resetArmed) {
+    sound.click();
+    state.resetArmed = true;
+    el.btnResetProgress.classList.remove('done');
+    el.btnResetProgress.classList.add('confirming');
+    el.btnResetProgress.textContent = '⚠ 再點一次確認歸零？';
+    if (state.resetTimer) clearTimeout(state.resetTimer);
+    state.resetTimer = setTimeout(() => {
+      state.resetArmed = false;
+      el.btnResetProgress.classList.remove('confirming');
+      el.btnResetProgress.textContent = '🔄 重置進度與金幣';
+    }, 4000);
+    return;
+  }
+
+  // 第二次點擊：正式歸零所有進度與金幣！
+  if (state.resetTimer) clearTimeout(state.resetTimer);
+  state.resetArmed = false;
+  try { localStorage.removeItem(STORAGE_KEY); } catch {}
+  state.progress = { bosses: {}, blitzBest: null, coins: 0 };
+  sound.coinSpend();
+  renderHome();
+  el.btnResetProgress.classList.remove('confirming');
+  el.btnResetProgress.classList.add('done');
+  el.btnResetProgress.textContent = '✅ 已全部歸零！';
+  state.resetTimer = setTimeout(() => {
+    el.btnResetProgress.classList.remove('done');
+    el.btnResetProgress.textContent = '🔄 重置進度與金幣';
+  }, 1800);
+}
+
+function getCurrentStars() {
+  if (state.mistakes === 0) return 3;
+  if (state.mistakes <= 2) return 2;
+  return 1;
+}
+
+function starsString(count) {
+  return '★'.repeat(count) + '☆'.repeat(3 - count);
+}
+
+/* ========== 音訊同步 ========== */
+function syncAudioButtons() {
+  const running = sound.isRunning();
+  const trackShort = sound.getTrackLabel().split('・')[0];
+  const bgmOn = running && !sound.bgmMuted && sound.isPlayingBgm;
+
+  el.btnHomeBgm.classList.toggle('playing', bgmOn);
+  el.btnGameBgm.classList.toggle('playing', bgmOn);
+
+  if (sound.bgmMuted) {
+    el.homeBgmText.textContent = 'BGM 關';
+    el.hudBgmLabel.textContent = 'BGM 關';
+  } else if (!running) {
+    el.homeBgmText.textContent = `點此開啟 BGM・${trackShort}`;
+    el.hudBgmLabel.textContent = '點開 BGM';
+  } else {
+    el.homeBgmText.textContent = `BGM 開・${trackShort}`;
+    el.hudBgmLabel.textContent = `BGM・${trackShort}`;
+  }
+
+  el.btnHomeMute.textContent = sound.sfxMuted ? '🔇 音效關' : '🔊 音效開';
+  el.btnGameMute.textContent = sound.sfxMuted ? '🔇' : '🔊';
+}
+
+/* ========== 大廳 ========== */
+function renderHome() {
+  const bosses = state.progress.bosses || {};
+  const clearedCount = BOSS_META.filter(lv => bosses[lv.id]).length;
+  el.homeProgressBadge.textContent = `已擊破魔王：${clearedCount} / ${BOSS_META.length}`;
+  el.homeBlitzBest.textContent =
+    state.progress.blitzBest !== null && state.progress.blitzBest !== undefined
+      ? `最高紀錄：${state.progress.blitzBest} / 8 題`
+      : '最高紀錄：尚未挑戰';
+
+  el.missionGrid.innerHTML = '';
+  BOSS_META.forEach(lv => {
+    const savedStars = bosses[lv.id] || 0;
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = `mission-card${lv.id === 6 ? ' is-final' : ''}${savedStars > 0 ? ' cleared' : ''}`;
+    card.innerHTML = `
+      <div class="mc-top">
+        <span class="mc-code">${lv.code}</span>
+        <span class="mc-badge">${lv.badge}</span>
+      </div>
+      <div class="mc-title">${lv.title}</div>
+      <div class="mc-sub">${lv.subtitle}</div>
+      <div class="mc-meta-row">
+        <span>🎲 ${lv.hudSpec}</span>
+        <span class="mc-stars${savedStars === 0 ? ' empty' : ''}">${savedStars > 0 ? starsString(savedStars) : '☆☆☆'}</span>
+      </div>
+    `;
+    card.addEventListener('click', () => {
+      sound.click();
+      startBossLevel(generateBossInstance(lv.id, false));
+    });
+    el.missionGrid.appendChild(card);
+  });
+
+  sound.playBgm('home');
+  syncAudioButtons();
+  syncCoinUI();
+}
+
+function showHome() {
+  state.inBlitzVictory = false;
+  el.modalVictory.classList.add('hidden');
+  el.screenGame.classList.remove('active');
+  el.screenBlitz.classList.remove('active');
+  el.screenHome.classList.add('active');
+  renderHome();
+}
+
+/* ========== 進入魔王關卡 ========== */
+function startBossLevel(level) {
+  state.inBlitzVictory = false;
+  state.level = level;
+  state.mistakes = 0;
+  state.diagnosed = false;
+  state.unlockedIntels = [];
+  state.step1IntelBought = false;
+  state.step2IntelCount = 0;
+  state.shieldIntelCount = 0;
+  state.freeIntelCount = 0;
+  state.notebookEntries = [];
+  state.simVal = null;
+  state.simCols = 0;
+  state.simRows = 0;
+  state.shieldIndex = 0;
+  state.bossSelectedWeapon = null;
+
+  el.modalVictory.classList.add('hidden');
+  el.screenHome.classList.remove('active');
+  el.screenBlitz.classList.remove('active');
+  el.screenGame.classList.add('active');
+
+  el.hudCaseCode.textContent = level.code;
+  el.hudCaseTitle.textContent = level.title;
+  el.hudMissionSpec.textContent = level.hudSpec;
+  updateStarsHud();
+
+  setRadio(level.introSpeaker || 'luna', level.introText);
+  el.btnRadioEarnCoins.classList.add('hidden');
+  renderIntelDossier(false);
+  renderNotebook();
+  syncCoinUI();
+
+  el.panelDiagnosis.classList.add('hidden');
+  el.panelSolve.classList.add('hidden');
+  el.panelBossRush.classList.add('hidden');
+  el.panelDualFree.classList.add('hidden');
+
+  if (level.type === 'boss_rush') {
+    el.panelBossRush.classList.remove('hidden');
+    renderCurrentBossShield();
+  } else if (level.type === 'dual_free') {
+    el.panelDualFree.classList.remove('hidden');
+    setupDualFreeVault();
+  } else {
+    el.panelDiagnosis.classList.remove('hidden');
+    setupDiagnosisPanel();
+  }
+
+  sound.playBgm(level.bgmTrack || 'boss1');
+  syncAudioButtons();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function rerollCurrentLevel() {
+  if (!state.level) return;
+  sound.click();
+  if (state.level.isCustom) {
+    const [a, b] = pickRandomDualPair();
+    el.sandboxNumA.value = String(a);
+    el.sandboxNumB.value = String(b);
+    startBossLevel(createDualVaultLevel(a, b));
+  } else {
+    startBossLevel(generateBossInstance(state.level.id, false));
+  }
+}
+
+function updateStarsHud() {
+  el.hudStars.textContent = starsString(getCurrentStars());
+}
+
+function setRadio(speakerKey, text) {
+  const av = AVATARS[speakerKey] || AVATARS.luna;
+  el.radioAvatar.innerHTML = av.svg;
+  el.radioSpeaker.textContent = av.name;
+  el.radioText.textContent = text;
+}
+
+function addNotebookNote(text) {
+  if (!state.notebookEntries.includes(text)) {
+    state.notebookEntries.push(text);
+    renderNotebook();
+  }
+}
+
+function renderNotebook() {
+  el.notebookBadge.textContent = state.notebookEntries.length > 0 ? `已記錄 ${state.notebookEntries.length} 項` : '備戰中';
+  if (state.notebookEntries.length === 0) {
+    el.notebookList.innerHTML = `<div class="nb-empty">完成戰術鑑定與具象驗證後，重點解題算式會自動記錄在這裡！</div>`;
+  } else {
+    el.notebookList.innerHTML = state.notebookEntries.map(t => `<div class="nb-row">${t}</div>`).join('');
+  }
+}
+
+/* ========================================================
+   STEP 1：戰術鑑定台（BOSS 01~05）
+   ======================================================== */
+function setupDiagnosisPanel() {
+  const lv = state.level;
+  el.diagStoryBox.innerHTML = lv.storyHtml;
+  el.diagStoryBox.classList.remove('kw-on');
+
+  el.btnChooseGcf.className = 'weapon-card weapon-gcf';
+  el.btnChooseLcm.className = 'weapon-card weapon-lcm';
+  el.btnChooseGcf.disabled = false;
+  el.btnChooseLcm.disabled = false;
+
+  el.diagFeedback.className = 'diag-feedback';
+  el.diagFeedback.textContent = '⚔️ 細讀題目並拿紙筆思考，選出正確武器！卡關時可花 1 🪙 點右上角「💡 換情報」向駭客露娜購買機密線索。';
+}
+
+function handleWeaponChoice(chosenType) {
+  if (state.diagnosed) return;
+  const lv = state.level;
+
+  if (chosenType === lv.type) {
+    state.diagnosed = true;
+    sound.weaponLock();
+    const winBtn = chosenType === 'gcf' ? el.btnChooseGcf : el.btnChooseLcm;
+    const otherBtn = chosenType === 'gcf' ? el.btnChooseLcm : el.btnChooseGcf;
+    winBtn.classList.add('locked-win');
+    otherBtn.classList.add('dimmed');
+    winBtn.disabled = true;
+    otherBtn.disabled = true;
+
+    const rect = winBtn.getBoundingClientRect();
+    burstParticles(rect.left + rect.width * 0.5, rect.top + 30, 30);
+
+    el.diagFeedback.className = 'diag-feedback ok';
+    el.diagFeedback.textContent = lv.correctTypeMsg;
+    setRadio('luna', lv.correctTypeMsg);
+    addNotebookNote(`✅ 戰術鑑定：${lv.type === 'gcf' ? '✂️ 最大公因數 (GCF)' : '⚡ 最小公倍數 (LCM)'}`);
+
+    triggerCutin({
+      speaker: lv.type === 'gcf' ? 'luna' : 'bolt',
+      kicker: lv.type === 'gcf' ? 'WEAPON LOCKED // GCF' : 'WEAPON LOCKED // LCM',
+      headline: lv.type === 'gcf' ? '鎖定武器：最大公因數！' : '鎖定武器：最小公倍數！',
+      gold: lv.type === 'lcm',
+      duration: 950
+    });
+
+    setupSolvePanel();
+    syncCoinUI();
+  } else {
+    state.mistakes += 1;
+    updateStarsHud();
+    sound.alarm();
+    el.diagFeedback.className = 'diag-feedback err';
+    el.diagFeedback.textContent = lv.wrongTypeMsg;
+    setRadio('bolt', lv.wrongTypeMsg);
+  }
+}
+
+/* ========================================================
+   STEP 2：動態具象驗證器 ＋ 實戰解鎖台
+   ======================================================== */
+function setupSolvePanel() {
+  const lv = state.level;
+  el.panelSolve.classList.remove('hidden');
+  el.solveWeaponBadge.textContent =
+    lv.type === 'gcf' ? '✂️ 已鎖定：最大公因數 (GCF)' : '⚡ 已鎖定：最小公倍數 (LCM)';
+  el.solveFeedback.classList.add('hidden');
+
+  el.solveQuestionsBox.innerHTML = '';
+  lv.questions.forEach(q => {
+    const row = document.createElement('div');
+    row.className = 'solve-q-row';
+    row.innerHTML = `
+      <label class="solve-q-label" for="solve-q-${q.id}">${q.label}</label>
+      <div class="solve-q-right">
+        <input id="solve-q-${q.id}" type="number" min="0" max="500" class="exam-num-input" placeholder="?" />
+        <span>${q.unit}</span>
+      </div>
+    `;
+    el.solveQuestionsBox.appendChild(row);
+  });
+
+  renderVisualProofStage();
+}
+
+function buildTrialChipsAround(a, b, target, maxLimit) {
+  const set = new Set([target]);
+  for (let d = 2; d <= maxLimit; d++) {
+    if (a % d === 0 || b % d === 0) set.add(d);
+  }
+  const sorted = Array.from(set).sort((x, y) => x - y);
+  // 挑選最多 6 個（必含 target、較小公因數、單邊干擾項與大於 target 的項）
+  const result = new Set([target]);
+  sorted.forEach(v => {
+    if (result.size < 6 && (v < target || v === target || (v > target && v <= Math.min(a, b)))) {
+      result.add(v);
+    }
+  });
+  if (result.size < 6) {
+    [Math.max(2, target - 2), target + 2, target + 4].forEach(v => {
+      if (v <= maxLimit && result.size < 6) result.add(v);
+    });
+  }
+  return Array.from(result).sort((x, y) => x - y).slice(0, 6);
+}
+
+function renderVisualProofStage() {
+  const lv = state.level;
+  const stage = el.visualProofStage;
+
+  if (lv.simMode === 'dual_pack') {
+    const g = gcd(lv.a, lv.b);
+    const chips = buildTrialChipsAround(lv.a, lv.b, g, Math.min(lv.a, lv.b));
+    const k = state.simVal;
+    const okA = k && lv.a % k === 0;
+    const okB = k && lv.b % k === 0;
+    const both = okA && okB;
+    const isMax = k === g;
+    stage.innerHTML = `
+      <div class="vp-head">
+        <span class="vp-title">📦 具象驗證台：試分 ${lv.a} ${lv.unitA}${lv.nameA} &amp; ${lv.b} ${lv.unitB}${lv.nameB}（自由試探不扣星）</span>
+        <span class="vp-pill ${k ? (both ? 'ok' : 'err') : ''}">${
+          !k ? '點選箱數試試看' : isMax ? `👑 最大公因數 ${g} 箱！` : both ? '✅ 可平分，還能分更多箱！' : '❌ 單邊或雙邊有餘數！'
+        }</span>
+      </div>
+      <div class="vp-chips">
+        <span style="font-size:0.78rem;color:#94A3B8;font-weight:800;">試分箱數：</span>
+        ${chips.map(c => `<button type="button" class="vp-chip${k === c ? ' active' : ''}" data-val="${c}">${c} 箱</button>`).join('')}
+      </div>
+      <div class="vp-note">${
+        !k
+          ? '點選上方任一箱數，立即測試兩種秘寶是否都能剛好平分！'
+          : `${lv.nameA}：${lv.a} ÷ ${k} = ${Math.floor(lv.a / k)}${okA ? '（剛好 ✅）' : `…餘 ${lv.a % k} ❌`} ｜ ${lv.nameB}：${lv.b} ÷ ${k} = ${Math.floor(lv.b / k)}${okB ? '（剛好 ✅）' : `…餘 ${lv.b % k} ❌`}`
+      }</div>
+    `;
+    stage.querySelectorAll('.vp-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sound.click();
+        state.simVal = Number(btn.dataset.val);
+        renderVisualProofStage();
+      });
+    });
+    return;
+  }
+
+  if (lv.simMode === 'dual_timeline') {
+    const L = lcm(lv.a, lv.b);
+    const chipSet = new Set([lv.a, lv.b, L]);
+    for (let m = lv.a * 2; m < L && chipSet.size < 6; m += lv.a) chipSet.add(m);
+    for (let m = lv.b * 2; m < L && chipSet.size < 6; m += lv.b) chipSet.add(m);
+    const chips = Array.from(chipSet).sort((x, y) => x - y).slice(0, 6);
+
+    const t = state.simVal;
+    const hitA = t && t % lv.a === 0;
+    const hitB = t && t % lv.b === 0;
+    const both = hitA && hitB;
+    const xOf = v => 66 + (v / L) * 510;
+
+    let svgDots = '';
+    for (let v = lv.a; v <= L; v += lv.a) {
+      const on = t && v <= t;
+      svgDots += `<circle cx="${xOf(v)}" cy="38" r="${v === t ? 8 : 5.5}" fill="${on ? (v === L ? '#FFD23F' : '#00E5FF') : '#334155'}" stroke="#0B0B10" stroke-width="2" />
+        <text x="${xOf(v)}" y="22" text-anchor="middle" fill="${on ? '#7DD3FC' : '#64748B'}" font-size="11" font-weight="900">${v}</text>`;
+    }
+    for (let v = lv.b; v <= L; v += lv.b) {
+      const on = t && v <= t;
+      svgDots += `<circle cx="${xOf(v)}" cy="92" r="${v === t ? 8 : 5.5}" fill="${on ? (v === L ? '#FFD23F' : '#F59E0B') : '#334155'}" stroke="#0B0B10" stroke-width="2" />
+        <text x="${xOf(v)}" y="114" text-anchor="middle" fill="${on ? '#FDE68A' : '#64748B'}" font-size="11" font-weight="900">${v}</text>`;
+    }
+    const beam = t === L
+      ? `<line x1="${xOf(L)}" y1="26" x2="${xOf(L)}" y2="104" stroke="#10E88A" stroke-width="4" />
+         <rect x="${xOf(L) - 26}" y="53" width="52" height="22" rx="6" fill="#FFD23F" stroke="#0B0B10" stroke-width="2" />
+         <text x="${xOf(L)}" y="68" text-anchor="middle" fill="#0B0B10" font-size="11" font-weight="900">👑${L}分</text>`
+      : '';
+
+    const endStr = `${lv.endH}:${String(lv.endM).padStart(2, '0')}`;
+    stage.innerHTML = `
+      <div class="vp-head">
+        <span class="vp-title">🛸 雙線共振軸：${lv.labelA}(+${lv.a}分) vs ${lv.labelB}(+${lv.b}分)</span>
+        <span class="vp-pill ${t ? (both ? 'ok' : 'err') : ''}">${
+          !t ? '點選時刻掃描' : both ? `👑 ${L} 分同時相遇（上午 ${endStr}）！` : hitA ? `僅 ${lv.labelA} 經過` : `僅 ${lv.labelB} 經過`
+        }</span>
+      </div>
+      <div class="vp-svg-box">
+        <svg viewBox="0 0 610 124" xmlns="http://www.w3.org/2000/svg">
+          <text x="8" y="42" fill="#00E5FF" font-size="12" font-weight="900">A +${lv.a}</text>
+          <text x="8" y="96" fill="#FFD23F" font-size="12" font-weight="900">B +${lv.b}</text>
+          <line x1="66" y1="38" x2="576" y2="38" stroke="#475569" stroke-width="3.5" />
+          <line x1="66" y1="92" x2="576" y2="92" stroke="#475569" stroke-width="3.5" />
+          ${beam}
+          ${svgDots}
+        </svg>
+      </div>
+      <div class="vp-chips">
+        <span style="font-size:0.78rem;color:#94A3B8;font-weight:800;">掃描經過分鐘：</span>
+        ${chips.map(c => `<button type="button" class="vp-chip${t === c ? ' active' : ''}" data-val="${c}">${c} 分</button>`).join('')}
+      </div>
+    `;
+    stage.querySelectorAll('.vp-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sound.click();
+        state.simVal = Number(btn.dataset.val);
+        renderVisualProofStage();
+      });
+    });
+    return;
+  }
+
+  if (lv.simMode === 'cut_square') {
+    const g = gcd(lv.a, lv.b);
+    const chips = buildTrialChipsAround(lv.a, lv.b, g, lv.b);
+    const side = state.simVal;
+    const remW = side ? lv.a % side : 0;
+    const remH = side ? lv.b % side : 0;
+    const perfect = side && remW === 0 && remH === 0;
+    const cols = side ? Math.floor(lv.a / side) : 0;
+    const rows = side ? Math.floor(lv.b / side) : 0;
+
+    let svgHtml = '';
+    if (side) {
+      const scale = 300 / lv.a;
+      const drawW = lv.a * scale;
+      const drawH = lv.b * scale;
+      const tPx = side * scale;
+      let tiles = '';
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          tiles += `<rect x="${44 + c * tPx + 1}" y="${28 + r * tPx + 1}" width="${Math.max(2, tPx - 2)}" height="${Math.max(2, tPx - 2)}" fill="${perfect ? (side === g ? '#FFD23F' : '#10E88A') : '#38BDF8'}" stroke="#0B0B10" stroke-width="1.2" />`;
+        }
+      }
+      const leakRight = remW > 0 ? `<rect x="${44 + cols * tPx}" y="28" width="${drawW - cols * tPx}" height="${drawH}" fill="rgba(230,46,61,0.45)" stroke="#E62E3D" stroke-width="2" />` : '';
+      const leakBottom = remH > 0 ? `<rect x="44" y="${28 + rows * tPx}" width="${drawW}" height="${drawH - rows * tPx}" fill="rgba(230,46,61,0.45)" stroke="#E62E3D" stroke-width="2" />` : '';
+      svgHtml = `
+        <div class="vp-svg-box">
+          <svg viewBox="0 0 400 ${Math.round(drawH + 54)}" style="max-width:410px;" xmlns="http://www.w3.org/2000/svg">
+            <rect x="44" y="28" width="${drawW}" height="${drawH}" fill="#1E293B" stroke="#FFFFFF" stroke-width="2.5" />
+            ${tiles}${leakRight}${leakBottom}
+            <text x="${44 + drawW / 2}" y="19" text-anchor="middle" fill="#00E5FF" font-size="11.5" font-weight="900">牆長 ${lv.a} cm（排 ${cols} 塊${remW ? `・餘 ${remW}cm ❌` : ' ✅'}）</text>
+            <text x="38" y="${28 + drawH / 2 + 4}" text-anchor="end" fill="#FFD23F" font-size="11" font-weight="900">${lv.b}cm</text>
+            <text x="${44 + drawW / 2}" y="${28 + drawH + 18}" text-anchor="middle" fill="${perfect ? '#86EFAC' : '#FDA4AF'}" font-size="11" font-weight="900">
+              ${perfect ? `✅ 完美切割！共 ${cols} × ${rows} = ${cols * rows} 塊正方形` : `❌ 寬邊 ${lv.b} ÷ ${side} = ${rows}${remH ? `…餘 ${remH}cm` : '（整除）'}・無法完美鋪滿`}
+            </text>
+          </svg>
+        </div>
+      `;
+    }
+
+    stage.innerHTML = `
+      <div class="vp-head">
+        <span class="vp-title">✂️ 大牆切割藍圖（${lv.a} × ${lv.b} cm 往內切正方形）</span>
+        <span class="vp-pill ${side ? (perfect ? 'ok' : 'err') : ''}">${
+          !side ? '選擇邊長試切' : side === g ? `👑 最大正方形 ${g}cm（${lv.colsAns * lv.rowsAns}塊）` : perfect ? `✅ 可切（邊長 ${side}cm）` : '❌ 會有紅框剩餘縫隙！'
+        }</span>
+      </div>
+      ${svgHtml}
+      <div class="vp-chips">
+        <span style="font-size:0.78rem;color:#94A3B8;font-weight:800;">試切正方形邊長：</span>
+        ${chips.map(c => `<button type="button" class="vp-chip${side === c ? ' active' : ''}" data-val="${c}">${c} cm</button>`).join('')}
+      </div>
+    `;
+    stage.querySelectorAll('.vp-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sound.click();
+        state.simVal = Number(btn.dataset.val);
+        renderVisualProofStage();
+      });
+    });
+    return;
+  }
+
+  if (lv.simMode === 'build_square') {
+    const L = lcm(lv.a, lv.b);
+    const presets = [[1, 1], [2, 2], [lv.colsAns, lv.rowsAns], [lv.colsAns * 2, lv.rowsAns * 2]];
+    const c = state.simCols;
+    const r = state.simRows;
+    const w = c * lv.a;
+    const h = r * lv.b;
+    const isSq = w > 0 && w === h;
+
+    let svgHtml = '';
+    if (c > 0 && r > 0) {
+      const refSide = Math.max(w, h);
+      const scale = 190 / refSide;
+      const bw = lv.a * scale;
+      const bh = lv.b * scale;
+      let bricks = '';
+      for (let rr = 0; rr < r; rr++) {
+        for (let cc = 0; cc < c; cc++) {
+          bricks += `<rect x="${52 + cc * bw + 1.5}" y="${28 + rr * bh + 1.5}" width="${Math.max(3, bw - 3)}" height="${Math.max(3, bh - 3)}" rx="3" fill="${isSq ? '#FFD23F' : '#F59E0B'}" stroke="#0B0B10" stroke-width="1.8" />`;
+        }
+      }
+      const refBox = !isSq
+        ? `<rect x="52" y="28" width="${refSide * scale}" height="${refSide * scale}" fill="none" stroke="#FF5C6C" stroke-width="2.5" stroke-dasharray="6 4" />`
+        : `<rect x="50" y="26" width="${w * scale + 4}" height="${h * scale + 4}" fill="none" stroke="#10E88A" stroke-width="3.5" rx="4" />`;
+      svgHtml = `
+        <div class="vp-svg-box">
+          <svg viewBox="0 0 320 250" style="max-width:330px;" xmlns="http://www.w3.org/2000/svg">
+            ${refBox}${bricks}
+            <text x="${52 + (w * scale) / 2}" y="19" text-anchor="middle" fill="#00E5FF" font-size="11.5" font-weight="900">橫邊 ${w} cm（${c}塊）</text>
+            <text x="46" y="${28 + (h * scale) / 2 + 4}" text-anchor="end" fill="#FFD23F" font-size="11" font-weight="900">${h}cm</text>
+            <text x="${52 + (refSide * scale) / 2}" y="${28 + refSide * scale + 20}" text-anchor="middle" fill="${isSq ? '#86EFAC' : '#FDA4AF'}" font-size="11" font-weight="900">
+              ${isSq ? `✅ 黃金正方形 ${w}×${h} cm（${c}×${r} = ${c * r} 塊）` : `❌ 長 ${w} ≠ 寬 ${h}（還是長方形）`}
+            </text>
+          </svg>
+        </div>
+      `;
+    }
+
+    stage.innerHTML = `
+      <div class="vp-head">
+        <span class="vp-title">🧱 小金磚拼接藍圖（${lv.a} × ${lv.b} cm 往外拼正方形）</span>
+        <span class="vp-pill ${c ? (isSq ? 'ok' : 'err') : ''}">${
+          !c ? '點選拼法試試看' : w === L && isSq ? `👑 最小正方形 ${L}cm（${lv.colsAns * lv.rowsAns}塊）` : isSq ? `✅ 正方形 ${w}cm` : `❌ 長方形 ${w}×${h}`
+        }</span>
+      </div>
+      ${svgHtml}
+      <div class="vp-chips">
+        <span style="font-size:0.78rem;color:#94A3B8;font-weight:800;">快選拼法：</span>
+        ${presets.map(([pc, pr]) => `<button type="button" class="vp-chip${c === pc && r === pr ? ' active' : ''}" data-c="${pc}" data-r="${pr}">橫${pc}×直${pr}</button>`).join('')}
+        <button type="button" class="vp-chip" id="btn-vp-chase" style="background:#FFD23F;color:#0B0B10;">⚡ 幫短邊補 1 排</button>
+      </div>
+    `;
+    stage.querySelectorAll('.vp-chip[data-c]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sound.click();
+        state.simCols = Number(btn.dataset.c);
+        state.simRows = Number(btn.dataset.r);
+        renderVisualProofStage();
+      });
+    });
+    const chaseBtn = stage.querySelector('#btn-vp-chase');
+    if (chaseBtn) {
+      chaseBtn.addEventListener('click', () => {
+        sound.click();
+        if (state.simCols === 0 || state.simRows === 0) {
+          state.simCols = 1; state.simRows = 1;
+        } else if (state.simCols * lv.a <= state.simRows * lv.b) {
+          state.simCols = Math.min(10, state.simCols + 1);
+        } else {
+          state.simRows = Math.min(12, state.simRows + 1);
+        }
+        renderVisualProofStage();
+      });
+    }
+    return;
+  }
+
+  if (lv.simMode === 'range_rem') {
+    const L = lcm(lv.a, lv.b);
+    const maxK = Math.max(4, Math.ceil((lv.maxVal + L) / L));
+    const k = state.simVal;
+    const baseMul = k ? L * k : null;
+    const withRem = baseMul ? baseMul + lv.remainder : null;
+    const inRange = withRem && withRem >= lv.minVal && withRem <= lv.maxVal;
+    stage.innerHTML = `
+      <div class="vp-head">
+        <span class="vp-title">📡 公倍數放大 ＋ 餘數驗證台（區間 ${lv.minVal}～${lv.maxVal}・多 ${lv.remainder} 顆）</span>
+        <span class="vp-pill ${k ? (inRange ? 'ok' : 'err') : ''}">${
+          !k ? '選取公倍數倍數' : inRange ? `👑 命中區間！${baseMul} + ${lv.remainder} = ${withRem} 顆` : `❌ ${withRem} 不在 ${lv.minVal}～${lv.maxVal} 區間內`
+        }</span>
+      </div>
+      <div class="vp-chips">
+        <span style="font-size:0.78rem;color:#94A3B8;font-weight:800;">${lv.a} 與 ${lv.b} 的公倍數（${L} 的倍數）：</span>
+        ${Array.from({ length: Math.min(5, maxK) }, (_, i) => i + 1).map(m => `<button type="button" class="vp-chip${k === m ? ' active' : ''}" data-val="${m}">${L}×${m} = ${L * m}</button>`).join('')}
+      </div>
+      <div class="vp-note">${
+        !k
+          ? `先選出落在 ${lv.minVal}～${lv.maxVal} 之間的公倍數，再看看加上「多出的 ${lv.remainder} 顆」後是多少！`
+          : `公倍數 ${baseMul} ＋ 多出 ${lv.remainder} 顆 ＝ <strong style="color:#FFD23F;">${withRem} 顆</strong>（驗算：${withRem}÷${lv.a}=${Math.floor(withRem / lv.a)}…${withRem % lv.a}，${withRem}÷${lv.b}=${Math.floor(withRem / lv.b)}…${withRem % lv.b}）`
+      }</div>
+    `;
+    stage.querySelectorAll('.vp-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sound.click();
+        state.simVal = Number(btn.dataset.val);
+        renderVisualProofStage();
+      });
+    });
+  }
+}
+
+function submitSolveAnswers() {
+  const lv = state.level;
+  const vals = {};
+  for (const q of lv.questions) {
+    const inp = document.getElementById(`solve-q-${q.id}`);
+    const raw = inp ? inp.value.trim() : '';
+    if (raw === '' || !/^\d+$/.test(raw)) {
+      sound.alarm();
+      showSolveFeedback('⚠ 請先填完上方所有答案空格喔！');
+      return;
+    }
+    vals[q.id] = parseInt(raw, 10);
+  }
+
+  // 全自動動態陷阱偵測
+  if (lv.id === 1) {
+    const g = lv.questions[0].answer;
+    const pA = lv.questions[1].answer;
+    const pB = lv.questions[2].answer;
+    if (vals.core === g && vals.perA === pB && vals.perB === pA) {
+      state.mistakes += 1; updateStarsHud(); sound.alarm();
+      showSolveFeedback(`⚡ 兩種秘寶寫反囉！${lv.nameA}有 ${lv.a} ${lv.unitA}（${lv.a}÷${g}=${pA}）、${lv.nameB}有 ${lv.b} ${lv.unitB}（${lv.b}÷${g}=${pB}）！`);
+      return;
+    }
+  }
+  if (lv.id === 2) {
+    const L = lv.questions[0].answer;
+    if (vals.core === lv.a * lv.b && vals.core > L) {
+      state.mistakes += 1; updateStarsHud(); sound.alarm();
+      showSolveFeedback(`⚡ ${lv.a * lv.b} 是 ${lv.a} × ${lv.b}，雖然是公倍數但不是「最小」的！最小公倍數是 ${L} 分鐘喔！`);
+      return;
+    }
+    if (vals.core === L && vals.min >= 60) {
+      state.mistakes += 1; updateStarsHud(); sound.alarm();
+      showSolveFeedback(`⚡ 超過 60 分鐘要進位成 1 小時喔！（60 分鐘 ＝ 1 小時）`);
+      return;
+    }
+  }
+  if ((lv.id === 3 || lv.id === 4) && vals.core === lv.questions[0].answer && vals.total === lv.trapAdd) {
+    state.mistakes += 1; updateStarsHud(); sound.alarm();
+    showSolveFeedback(`⚡ 抓到經典陷阱！橫排 ${lv.colsAns} 塊、直排 ${lv.rowsAns} 塊，總塊數要用乘法（${lv.colsAns} × ${lv.rowsAns}），不是加法（${lv.colsAns} + ${lv.rowsAns}）喔！`);
+    return;
+  }
+  if (lv.id === 4 && vals.core === lv.a * lv.b && vals.core > lv.questions[0].answer) {
+    state.mistakes += 1; updateStarsHud(); sound.alarm();
+    showSolveFeedback(`⚡ ${lv.a * lv.b} 是 ${lv.a} × ${lv.b}，不是「最小」正方形邊長喔！${lv.a} 和 ${lv.b} 的最小公倍數是 ${lv.questions[0].answer} cm！`);
+    return;
+  }
+  if (lv.id === 5 && vals.core === lv.questions[0].answer && vals.final === lv.baseMul) {
+    state.mistakes += 1; updateStarsHud(); sound.alarm();
+    showSolveFeedback(`⚡ 抓到經典餘數陷阱！${lv.baseMul} 是剛好裝完的公倍數，別忘了題目說最後都「多出 ${lv.remainder} 顆」，要再加 ${lv.remainder}（${lv.baseMul} + ${lv.remainder}）喔！`);
+    return;
+  }
+
+  for (const q of lv.questions) {
+    if (vals[q.id] !== q.answer) {
+      state.mistakes += 1;
+      updateStarsHud();
+      sound.alarm();
+      showSolveFeedback(`⚡「${q.label}」再拿計算紙核對一次喔！也可以點上方的具象驗證台確認！`);
+      return;
+    }
+  }
+
+  showVictoryModal({
+    tag: `${lv.code} DEFEATED!`,
+    title: `${lv.title}・魔王擊破！`,
+    chips: [
+      { text: lv.type === 'gcf' ? '✂️ GCF 最大公因數' : '⚡ LCM 最小公倍數', cls: 'cyan' },
+      ...lv.questions.map(q => ({ text: `${q.answer}${q.unit}`, cls: 'emerald' }))
+    ],
+    takeaway: lv.clearText
+  });
+}
+
+function showSolveFeedback(msg) {
+  el.solveFeedback.textContent = msg;
+  el.solveFeedback.className = 'solve-feedback';
+  el.solveFeedback.classList.remove('hidden');
+}
+
+/* ========================================================
+   FINAL BOSS：三防護罩隨機連戰
+   ======================================================== */
+function renderCurrentBossShield() {
+  const lv = state.level;
+  const shield = lv.shields[state.shieldIndex];
+  const remainingHp = lv.shields.length - state.shieldIndex;
+
+  el.bossShieldTitle.textContent = shield.name;
+  el.bossStoryBox.innerHTML = shield.storyHtml;
+  el.bossStoryBox.classList.remove('kw-on');
+  state.bossSelectedWeapon = shield.type === 'dual' ? 'dual' : null;
+  state.shieldIntelCount = 0;
+  syncCoinUI();
+
+  el.bossHpPips.innerHTML = lv.shields
+    .map((_, idx) => `<span class="hp-pip${idx < remainingHp ? ' active' : ''}"></span>`)
+    .join('');
+
+  el.bossFeedback.className = 'diag-feedback';
+  el.bossFeedback.textContent =
+    shield.type === 'dual'
+      ? `👑 終極核心罩！在紙上同時算出 ${shield.a} 與 ${shield.b} 的最大公因數與最小公倍數，給予幻影魔王最後一擊！`
+      : '⚔️ 先選擇正確武器（✂️ GCF 或 ⚡ LCM），再在計算紙上算出答案擊碎防護罩！';
+
+  if (shield.type === 'dual') {
+    el.bossWeaponRow.classList.add('hidden');
+    el.bossInputArea.innerHTML = `
+      <label>✂️ ${shield.a} 與 ${shield.b} 的最大公因數 (GCF) ＝ <input id="boss-inp-gcf" type="number" min="1" max="100" class="exam-num-input" placeholder="?" /></label>
+      <label>⚡ ${shield.a} 與 ${shield.b} 的最小公倍數 (LCM) ＝ <input id="boss-inp-lcm" type="number" min="1" max="500" class="exam-num-input" placeholder="?" /></label>
+    `;
+  } else {
+    el.bossWeaponRow.classList.remove('hidden');
+    el.btnBossGcf.classList.remove('selected');
+    el.btnBossLcm.classList.remove('selected');
+    el.bossInputArea.innerHTML = `
+      <label>${shield.questionLabel} <input id="boss-inp-single" type="number" min="1" max="500" class="exam-num-input" placeholder="?" /> ${shield.unit}</label>
+    `;
+  }
+}
+
+function submitBossShield() {
+  const lv = state.level;
+  const shield = lv.shields[state.shieldIndex];
+
+  if (shield.type !== 'dual') {
+    if (!state.bossSelectedWeapon) {
+      sound.alarm();
+      el.bossFeedback.className = 'diag-feedback err';
+      el.bossFeedback.textContent = '⚠ 請先點擊上方「✂️ 最大公因數」或「⚡ 最小公倍數」選擇武器！';
+      return;
+    }
+    if (state.bossSelectedWeapon !== shield.type) {
+      state.mistakes += 1; updateStarsHud(); sound.alarm();
+      el.bossFeedback.className = 'diag-feedback err';
+      el.bossFeedback.textContent =
+        shield.type === 'gcf'
+          ? '⚡ 武器選錯了！這題是把秘寶平分給隊友（往內切分），要用【✂️ 最大公因數 (GCF)】！'
+          : '⚡ 武器選錯了！這題是找區間內排隊總人數（往外找公倍數），要用【⚡ 最小公倍數 (LCM)】！';
+      return;
+    }
+    const raw = document.getElementById('boss-inp-single').value.trim();
+    if (!/^\d+$/.test(raw)) {
+      sound.alarm();
+      el.bossFeedback.className = 'diag-feedback err';
+      el.bossFeedback.textContent = '⚠ 請輸入正整數答案喔！';
+      return;
+    }
+    const val = parseInt(raw, 10);
+    if (val !== shield.answer) {
+      state.mistakes += 1; updateStarsHud(); sound.alarm();
+      const trapMsg = shield.wrongTrap ? shield.wrongTrap(val) : null;
+      el.bossFeedback.className = 'diag-feedback err';
+      el.bossFeedback.textContent = trapMsg || '⚡ 答案差一點！拿紙筆再算算看，或點右上方「💡 換情報 (1🪙)」！';
+      return;
+    }
+
+    sound.shieldBreak();
+    burstParticles(window.innerWidth * 0.45, window.innerHeight * 0.36, 40);
+    addNotebookNote(`💥 第 ${shield.index} 罩擊破：答案 ${shield.answer}${shield.unit}`);
+    triggerCutin({
+      speaker: shield.index === 1 ? 'luna' : 'bolt',
+      kicker: `SHIELD ${shield.index} SHATTERED!`,
+      headline: `第 ${shield.index} 道魔王防護罩擊碎！`,
+      gold: true,
+      duration: 1000
+    });
+    state.shieldIndex += 1;
+    setTimeout(() => renderCurrentBossShield(), 900);
+    return;
+  }
+
+  const rawG = document.getElementById('boss-inp-gcf').value.trim();
+  const rawL = document.getElementById('boss-inp-lcm').value.trim();
+  if (!/^\d+$/.test(rawG) || !/^\d+$/.test(rawL)) {
+    sound.alarm();
+    el.bossFeedback.className = 'diag-feedback err';
+    el.bossFeedback.textContent = '⚠ 請同時輸入最大公因數與最小公倍數喔！';
+    return;
+  }
+  const gVal = parseInt(rawG, 10);
+  const lVal = parseInt(rawL, 10);
+  if (gVal === shield.answerLcm && lVal === shield.answerGcf) {
+    state.mistakes += 1; updateStarsHud(); sound.alarm();
+    el.bossFeedback.className = 'diag-feedback err';
+    el.bossFeedback.textContent = `⚡ 兩格寫反了！最大公因數比較小（${shield.answerGcf}），最小公倍數比較大（${shield.answerLcm}）喔！`;
+    return;
+  }
+  if (gVal !== shield.answerGcf || lVal !== shield.answerLcm) {
+    state.mistakes += 1; updateStarsHud(); sound.alarm();
+    el.bossFeedback.className = 'diag-feedback err';
+    el.bossFeedback.textContent = `⚡ 再核對一次 ${shield.a} 與 ${shield.b}：最大公因數 × 最小公倍數 ＝ ${shield.a} × ${shield.b} ＝ ${shield.product}！`;
+    return;
+  }
+
+  sound.shieldBreak();
+  addNotebookNote(`👑 終極核心全破：${shield.answerGcf} × ${shield.answerLcm} = ${shield.a} × ${shield.b} = ${shield.product}！`);
+  showVictoryModal({
+    tag: 'GRAND FINALE BOSS MASTER!',
+    title: '🏆 幻影總魔王徹底擊破！',
+    chips: [
+      { text: `第1罩：${lv.shields[0].answer}${lv.shields[0].unit}`, cls: 'cyan' },
+      { text: `第2罩：${lv.shields[1].answer}${lv.shields[1].unit}`, cls: 'emerald' },
+      { text: `👑 ${shield.answerGcf}×${shield.answerLcm} = ${shield.a}×${shield.b} = ${shield.product}`, cls: '' }
+    ],
+    takeaway: lv.clearText
+  });
+}
+
+/* ========================================================
+   FREE VAULT V：雙核自由分析
+   ======================================================== */
+function setupDualFreeVault() {
+  const lv = state.level;
+  el.dualFreeTitle.textContent = `雙核自由分析：${lv.a} 與 ${lv.b}`;
+  el.inputFreeGcf.value = '';
+  el.inputFreeLcm.value = '';
+  el.dualFreeFeedback.classList.add('hidden');
+  el.dualFreeVisual.innerHTML = `
+    <div class="vp-head">
+      <span class="vp-title">🔬 雙核共振公式實驗室：${lv.a} 與 ${lv.b}</span>
+      <span class="vp-pill">A × B = ${lv.a * lv.b}</span>
+    </div>
+    <div class="vp-note">在紙上算出 <strong>${lv.a}</strong> 與 <strong>${lv.b}</strong> 的「✂️ 最大公因數 (GCF)」與「⚡ 最小公倍數 (LCM)」，看看它們相乘是不是正好等於 <strong>${lv.a} × ${lv.b} = ${lv.a * lv.b}</strong>！</div>
+  `;
+}
+
+function submitDualFree() {
+  const lv = state.level;
+  const rawG = el.inputFreeGcf.value.trim();
+  const rawL = el.inputFreeLcm.value.trim();
+  if (!/^\d+$/.test(rawG) || !/^\d+$/.test(rawL)) {
+    sound.alarm();
+    el.dualFreeFeedback.textContent = '⚠ 請同時輸入最大公因數與最小公倍數！';
+    el.dualFreeFeedback.className = 'solve-feedback';
+    el.dualFreeFeedback.classList.remove('hidden');
+    return;
+  }
+  const gVal = parseInt(rawG, 10);
+  const lVal = parseInt(rawL, 10);
+  if (gVal !== lv.gcd || lVal !== lv.lcm) {
+    state.mistakes += 1; updateStarsHud(); sound.alarm();
+    el.dualFreeFeedback.textContent =
+      gVal === lv.lcm && lVal === lv.gcd
+        ? '⚡ 寫反囉！最大公因數 ≤ 較小數，最小公倍數 ≥ 較大數！'
+        : `⚡ 還差一點！小提示：兩數乘積是 ${lv.a * lv.b}，而且 GCF × LCM 一定等於 ${lv.a * lv.b}（目前你填的乘積是 ${gVal * lVal}）！`;
+    el.dualFreeFeedback.className = 'solve-feedback';
+    el.dualFreeFeedback.classList.remove('hidden');
+    return;
+  }
+
+  el.dualFreeFeedback.textContent = `👑 驗證成功！${lv.gcd} × ${lv.lcm} = ${lv.gcd * lv.lcm} ＝ ${lv.a} × ${lv.b}！`;
+  el.dualFreeFeedback.className = 'solve-feedback ok';
+  el.dualFreeFeedback.classList.remove('hidden');
+  showVictoryModal({
+    tag: 'FREE VAULT V CLEAR!',
+    title: `${lv.a} 與 ${lv.b}・雙核全破！`,
+    chips: [
+      { text: `✂️ GCF = ${lv.gcd}`, cls: 'cyan' },
+      { text: `⚡ LCM = ${lv.lcm}`, cls: 'emerald' },
+      { text: `${lv.gcd}×${lv.lcm} = ${lv.a}×${lv.b} = ${lv.a * lv.b}`, cls: '' }
+    ],
+    takeaway: lv.clearText
+  });
+}
+
+/* ========================================================
+   SPEED BLITZ：24 題大題庫隨機洗牌抽 8 題
+   ======================================================== */
+function startSpeedBlitz() {
+  state.inBlitzVictory = false;
+  state.blitzList = drawBlitzQuestions(8);
+  state.blitzIndex = 0;
+  state.blitzScore = 0;
+  state.blitzCoinsEarned = 0;
+  state.blitzCombo = 0;
+  state.blitzBestCombo = 0;
+  state.blitzAnswered = false;
+
+  el.modalVictory.classList.add('hidden');
+  el.screenHome.classList.remove('active');
+  el.screenGame.classList.remove('active');
+  el.screenBlitz.classList.add('active');
+
+  syncCoinUI();
+  sound.playBgm('blitz');
+  renderBlitzQuestion();
+}
+
+function renderBlitzQuestion() {
+  const q = state.blitzList[state.blitzIndex];
+  const total = state.blitzList.length;
+  state.blitzAnswered = false;
+
+  el.blitzComboPill.textContent = `🔥 COMBO ${state.blitzCombo}`;
+  el.blitzScorePill.textContent = `答對 ${state.blitzScore} / ${total}`;
+  el.blitzQCounter.textContent = `第 ${state.blitzIndex + 1} / ${total} 題`;
+  el.blitzBarFill.style.width = `${((state.blitzIndex + 1) / total) * 100}%`;
+  el.blitzQuestionText.textContent = q.text;
+  el.blitzResultCard.classList.add('hidden');
+  el.btnBlitzGcf.disabled = false;
+  el.btnBlitzLcm.disabled = false;
+}
+
+function answerBlitz(choice) {
+  if (state.blitzAnswered) return;
+  state.blitzAnswered = true;
+  el.btnBlitzGcf.disabled = true;
+  el.btnBlitzLcm.disabled = true;
+
+  const q = state.blitzList[state.blitzIndex];
+  const isRight = choice === q.answer;
+
+  if (isRight) {
+    state.blitzScore += 1;
+    state.blitzCoinsEarned += 1;
+    state.blitzCombo += 1;
+    state.blitzBestCombo = Math.max(state.blitzBestCombo, state.blitzCombo);
+    addCoins(1);
+    sound.coinGain();
+    burstParticles(window.innerWidth * 0.5, window.innerHeight * 0.45, 24, ['#FFD23F', '#F59E0B', '#FFF59D', '#10E88A']);
+    el.blitzResultCard.className = 'blitz-result-card ok';
+    el.blitzResultTitle.textContent = `✅ 秒殺命中！（COMBO ${state.blitzCombo}・獲得 ＋1 🪙 怪盜金幣！）`;
+  } else {
+    state.blitzCombo = 0;
+    sound.alarm();
+    el.blitzResultCard.className = 'blitz-result-card err';
+    el.blitzResultTitle.textContent = `❌ 差一點！這題應該用【${q.answer === 'gcf' ? '✂️ 最大公因數 (GCF)' : '⚡ 最小公倍數 (LCM)'}】！`;
+  }
+
+  el.blitzComboPill.textContent = `🔥 COMBO ${state.blitzCombo}`;
+  el.blitzScorePill.textContent = `答對 ${state.blitzScore} / ${state.blitzList.length}`;
+  el.blitzResultExplain.textContent = q.explain;
+  el.btnBlitzNext.textContent =
+    state.blitzIndex + 1 < state.blitzList.length ? '⚡ 下一題' : '🏆 查看道場總成績';
+  el.blitzResultCard.classList.remove('hidden');
+}
+
+function nextBlitzStep() {
+  sound.click();
+  if (state.blitzIndex + 1 < state.blitzList.length) {
+    state.blitzIndex += 1;
+    renderBlitzQuestion();
+    return;
+  }
+
+  state.inBlitzVictory = true;
+  if (state.progress.blitzBest === null || state.progress.blitzBest === undefined || state.blitzScore > state.progress.blitzBest) {
+    state.progress.blitzBest = state.blitzScore;
+    saveProgress();
+  }
+  const stars = state.blitzScore === 8 ? 3 : state.blitzScore >= 6 ? 2 : 1;
+  sound.victory();
+  burstParticles(window.innerWidth * 0.3, window.innerHeight * 0.35, 34);
+  burstParticles(window.innerWidth * 0.7, window.innerHeight * 0.35, 34);
+
+  el.victoryTag.textContent = 'SPEED BLITZ COMPLETE!';
+  el.victoryStars.textContent = starsString(stars);
+  el.victoryTitle.textContent = `極速盲測道場：答對 ${state.blitzScore} / 8 題！`;
+  el.victorySummaryBar.innerHTML = `
+    <span class="v-chip cyan">答對率 ${Math.round((state.blitzScore / 8) * 100)}%</span>
+    <span class="v-chip emerald">最高連擊 🔥 ${state.blitzBestCombo} COMBO</span>
+    <span class="v-chip">🪙 賺取 ＋${state.blitzCoinsEarned} 枚（共 ${getCoins()} 枚）</span>
+  `;
+  el.victoryTakeaway.textContent =
+    state.blitzScore === 8
+      ? `🏆 全對滿分・滿載 ＋${state.blitzCoinsEarned} 枚怪盜金幣！現在口袋裡共有 ${getCoins()} 枚金幣，去魔王關卡隨時都能向駭客露娜購買機密情報囉！`
+      : `漂亮完賽！本場賺進 ＋${state.blitzCoinsEarned} 枚怪盜金幣（目前共有 ${getCoins()} 枚），1 枚金幣就能向駭客露娜換 1 次機密情報！再抽一輪新題繼續刷金幣吧！`;
+
+  el.btnVictoryNext.classList.add('hidden');
+  el.modalVictory.classList.remove('hidden');
+}
+
+/* ========== 駭客露娜機密情報解密卡 ＋ 階梯式不重複付費情報（1🪙＝1則） ========== */
+function listFactors(n) {
+  const res = [];
+  for (let i = 1; i <= n; i++) {
+    if (n % i === 0) res.push(i);
+  }
+  return res;
+}
+
+function listMultiplesUpTo(step, limit) {
+  const res = [];
+  for (let v = step; v <= limit; v += step) res.push(v);
+  return res;
+}
+
+function buildStep2Blueprint(lv) {
+  const g = gcd(lv.a, lv.b);
+  const L = lcm(lv.a, lv.b);
+  if (lv.simMode === 'dual_pack') {
+    return `先在紙上列出 ${lv.a} 的因數（${listFactors(lv.a).join('、')}）與 ${lv.b} 的因數（${listFactors(lv.b).join('、')}），最大公因數＝【${g}】箱！接著算「${lv.a} ÷ ${g}」和「${lv.b} ÷ ${g}」就是每箱裝的數量！`;
+  }
+  if (lv.simMode === 'dual_timeline') {
+    const big = Math.max(lv.a, lv.b);
+    const small = Math.min(lv.a, lv.b);
+    const startStr = `${lv.startH}:${String(lv.startM).padStart(2, '0')}`;
+    return `在紙上列出較大數 ${big} 的倍數（${listMultiplesUpTo(big, L).join('、')}），第一個能被 ${small} 整除的最小公倍數＝【${L}】分鐘！再把上午 ${startStr} 往後加 ${L} 分（滿 60 分進位 1 小時）！`;
+  }
+  if (lv.simMode === 'cut_square') {
+    return `在紙上求 ${lv.a} 與 ${lv.b} 的最大公因數＝【${g}】cm（最大正方形邊長）！長邊切「${lv.a} ÷ ${g}＝${lv.colsAns} 塊」、寬邊切「${lv.b} ÷ ${g}＝${lv.rowsAns} 塊」，總塊數用乘法算（${lv.colsAns} × ${lv.rowsAns}）！`;
+  }
+  if (lv.simMode === 'build_square') {
+    return `在紙上求 ${lv.a} 與 ${lv.b} 的最小公倍數＝【${L}】cm（最小正方形邊長）！橫排要「${L} ÷ ${lv.a}＝${lv.colsAns} 塊」、直排要「${L} ÷ ${lv.b}＝${lv.rowsAns} 塊」，總塊數用乘法算（${lv.colsAns} × ${lv.rowsAns}）！`;
+  }
+  if (lv.simMode === 'range_rem') {
+    return `先求 ${lv.a} 與 ${lv.b} 的最小公倍數＝【${L}】，接著把 ${L} 依序倍增落進 ${lv.minVal}～${lv.maxVal} 之間得到【${lv.baseMul}】，最後再加上「多出的 ${lv.remainder} 顆」（${lv.baseMul} ＋ ${lv.remainder}）！`;
+  }
+  return `本關核心數字是【${lv.questions[0].answer}】，請配合上方具象驗證台與計算紙列式核對！`;
+}
+
+function renderIntelDossier(flash = false) {
+  if (!el.intelDossierCard) return;
+  if (state.unlockedIntels.length === 0) {
+    el.intelDossierCard.classList.add('hidden');
+    el.intelDossierList.innerHTML = '';
+    return;
+  }
+  el.intelDossierCard.classList.remove('hidden');
+  el.intelTierBadge.textContent = `已解密 ${state.unlockedIntels.length} 則`;
+  el.intelDossierList.innerHTML = state.unlockedIntels
+    .map(
+      item => `
+      <div class="intel-item">
+        <span class="intel-item-tag">${item.tag}</span>
+        <div>${item.text}</div>
+      </div>
+    `
+    )
+    .join('');
+  if (flash) {
+    el.intelDossierCard.classList.remove('flash-new');
+    void el.intelDossierCard.offsetWidth;
+    el.intelDossierCard.classList.add('flash-new');
+    el.intelDossierCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+function giveHint() {
+  const lv = state.level;
+  if (!lv) return;
+
+  const intelStatus = canBuyMoreIntel();
+  if (!intelStatus.allowed) {
+    syncCoinUI();
+    return;
+  }
+
+  if (getCoins() < 1) {
+    sound.alarm();
+    setRadio(
+      'luna',
+      '🪙 怪盜金幣不足（目前 0 枚）！想要情報駭客的機密情資，必須支付 1 枚「怪盜金幣」才行喔！快去「🔥 極速盲測道場」闖關賺金幣（每答對 1 題 ＝ ＋1 🪙）！'
+    );
+    el.btnRadioEarnCoins.classList.remove('hidden');
+    return;
+  }
+
+  let tag = '';
+  let text = '';
+  let notebookLine = '';
+
+  if (lv.type === 'boss_rush') {
+    const shield = lv.shields[state.shieldIndex];
+    state.shieldIntelCount += 1;
+    if (state.shieldIntelCount === 1) {
+      el.bossStoryBox.classList.add('kw-on');
+      tag = `第 ${shield.index} 罩・列式攻略`;
+      if (shield.type === 'dual') {
+        text = `在紙上先求 ${shield.a} 與 ${shield.b} 的最大公因數＝【${shield.answerGcf}】，再用神級公式「${shield.a} × ${shield.b} ÷ ${shield.answerGcf}」秒算最小公倍數！`;
+      } else {
+        const wLabel = shield.type === 'gcf' ? '✂️ 最大公因數 (GCF)' : '⚡ 最小公倍數 (LCM)';
+        text = `武器請選【${wLabel}】！${shield.hint}`;
+      }
+      notebookLine = `📂 ${tag}：${text}`;
+    } else {
+      tag = `第 ${shield.index} 罩・完整解答`;
+      if (shield.type === 'dual') {
+        text = `終極核心破譯：最大公因數 GCF ＝【${shield.answerGcf}】、最小公倍數 LCM ＝【${shield.answerLcm}】（驗算 ${shield.answerGcf} × ${shield.answerLcm} ＝ ${shield.product}）！`;
+      } else {
+        const wLabel = shield.type === 'gcf' ? '✂️ 最大公因數' : '⚡ 最小公倍數';
+        text = `破罩解答：武器選【${wLabel}】，答案填入【${shield.answer}】${shield.unit}！`;
+      }
+      notebookLine = `🔓 ${tag}：${shield.type === 'dual' ? `GCF=${shield.answerGcf}, LCM=${shield.answerLcm}` : `${shield.answer}${shield.unit}`}`;
+    }
+  } else if (lv.type === 'dual_free') {
+    state.freeIntelCount += 1;
+    if (state.freeIntelCount === 1) {
+      tag = '雙核列式攻略';
+      text = `${lv.a} 與 ${lv.b} 的最大公因數 GCF ＝【${lv.gcd}】！在紙上用「${lv.a} × ${lv.b} ÷ ${lv.gcd}」就能立刻算出最小公倍數 LCM！`;
+      notebookLine = `📂 ${tag}：GCF=${lv.gcd}，再用 ${lv.a}×${lv.b}÷${lv.gcd} 算 LCM`;
+    } else {
+      tag = '雙核完整解答';
+      text = `完整破譯：最大公因數 GCF ＝【${lv.gcd}】、最小公倍數 LCM ＝【${lv.lcm}】（驗算：${lv.gcd} × ${lv.lcm} ＝ ${lv.a * lv.b}）！`;
+      notebookLine = `🔓 ${tag}：GCF=${lv.gcd}、LCM=${lv.lcm}`;
+    }
+  } else if (!state.diagnosed) {
+    state.step1IntelBought = true;
+    // 付費後才啟動關鍵字透視高亮，讓學生一眼看見線索！
+    el.diagStoryBox.classList.add('kw-on');
+
+    tag = 'STEP 1 武器解密';
+    if (lv.type === 'gcf') {
+      text = `露娜已幫你點亮關鍵字「${lv.keywords.join('、')}」！本題要把 ${lv.a} 和 ${lv.b}「往內切分／平分」，答案一定比原數字小或相等 ➔ 請直接鎖定【✂️ 最大公因數 (GCF)】！`;
+      notebookLine = `📂 STEP 1 情報：鎖定【✂️ 最大公因數 (GCF)】（往內切分）`;
+    } else {
+      text = `露娜已幫你點亮關鍵字「${lv.keywords.join('、')}」！本題要把 ${lv.a} 和 ${lv.b}「往外同步／拼接／找公倍數」，答案一定比原數字大或相等 ➔ 請直接鎖定【⚡ 最小公倍數 (LCM)】！`;
+      notebookLine = `📂 STEP 1 情報：鎖定【⚡ 最小公倍數 (LCM)】（往外同步／拼接）`;
+    }
+  } else {
+    state.step2IntelCount += 1;
+    if (state.step2IntelCount === 1) {
+      tag = 'STEP 2 紙筆攻略';
+      text = buildStep2Blueprint(lv);
+      notebookLine = `📂 ${tag}：核心數＝${lv.questions[0].answer}${lv.questions[0].unit}（詳見左側金色機密情報卡）`;
+    } else {
+      tag = '終極完整解答';
+      text = `本關完整破譯：${lv.questions.map(q => `${q.label} ＝【${q.answer}${q.unit}】`).join(' ｜ ')}！對照計算紙後即可填入破鎖！`;
+      notebookLine = `🔓 ${tag}：${lv.questions.map(q => `${q.answer}${q.unit}`).join(' / ')}`;
+    }
+  }
+
+  // 扣 1 枚金幣並立刻在主作戰區彈出金色機密情報卡！
+  addCoins(-1);
+  sound.coinSpend();
+  el.btnRadioEarnCoins.classList.add('hidden');
+  const rect = el.btnHint.getBoundingClientRect();
+  burstParticles(rect.left + rect.width * 0.5, rect.top + 14, 22, ['#FFD23F', '#00E5FF', '#FFFFFF']);
+
+  state.unlockedIntels.push({ tag, text });
+  renderIntelDossier(true);
+  setRadio('luna', `📂【已解密「${tag}」・餘 ${getCoins()} 🪙】機密檔案已傳送到左側金色「🕵️ 駭客露娜機密情報卡」！`);
+  addNotebookNote(notebookLine);
+  syncCoinUI();
+}
+
+/* ========== 破案彈窗 ========== */
+function showVictoryModal({ tag, title, chips, takeaway }) {
+  const lv = state.level;
+  const stars = getCurrentStars();
+  if (lv && !lv.isCustom) {
+    if (!state.progress.bosses) state.progress.bosses = {};
+    state.progress.bosses[lv.id] = Math.max(state.progress.bosses[lv.id] || 0, stars);
+    saveProgress();
+  }
+
+  sound.victory();
+  burstParticles(window.innerWidth * 0.3, window.innerHeight * 0.35, 38);
+  burstParticles(window.innerWidth * 0.7, window.innerHeight * 0.35, 38);
+
+  el.victoryTag.textContent = tag;
+  el.victoryStars.textContent = starsString(stars);
+  el.victoryTitle.textContent = title;
+  el.victorySummaryBar.innerHTML = chips
+    .map(c => `<span class="v-chip${c.cls ? ' ' + c.cls : ''}">${c.text}</span>`)
+    .join('');
+  el.victoryTakeaway.textContent = takeaway;
+
+  const nextMeta = lv && !lv.isCustom ? BOSS_META.find(item => item.id === lv.id + 1) : null;
+  if (nextMeta) {
+    el.btnVictoryNext.classList.remove('hidden');
+    el.btnVictoryNext.textContent = `⚡ 挑戰 ${nextMeta.code}：${nextMeta.title}`;
+  } else {
+    el.btnVictoryNext.classList.add('hidden');
+  }
+
+  el.modalVictory.classList.remove('hidden');
+}
+
+/* ========== 事件綁定 ========== */
+function bindEvents() {
+  sound.onStateChange(syncAudioButtons);
+
+  el.btnHomeBgm.addEventListener('click', () => { sound.toggleBgmMute(); syncAudioButtons(); });
+  el.btnGameBgm.addEventListener('click', () => { sound.toggleBgmMute(); syncAudioButtons(); });
+  el.btnHomeMute.addEventListener('click', () => { sound.toggleSfxMute(); syncAudioButtons(); });
+  el.btnGameMute.addEventListener('click', () => { sound.toggleSfxMute(); syncAudioButtons(); });
+  if (el.btnResetProgress) {
+    el.btnResetProgress.addEventListener('click', handleResetProgressClick);
+  }
+
+  el.btnOpenBlitz.addEventListener('click', () => { sound.click(); startSpeedBlitz(); });
+  el.btnBlitzBack.addEventListener('click', () => { sound.click(); showHome(); });
+  el.btnBlitzGcf.addEventListener('click', () => answerBlitz('gcf'));
+  el.btnBlitzLcm.addEventListener('click', () => answerBlitz('lcm'));
+  el.btnBlitzNext.addEventListener('click', nextBlitzStep);
+
+  el.btnStartSandbox.addEventListener('click', () => {
+    sound.click();
+    startBossLevel(createDualVaultLevel(el.sandboxNumA.value, el.sandboxNumB.value));
+  });
+  el.btnRandomSandbox.addEventListener('click', () => {
+    sound.click();
+    const [a, b] = pickRandomDualPair();
+    el.sandboxNumA.value = String(a);
+    el.sandboxNumB.value = String(b);
+    startBossLevel(createDualVaultLevel(a, b));
+  });
+
+  el.btnBackHome.addEventListener('click', () => { sound.click(); showHome(); });
+  el.btnRerollBoss.addEventListener('click', rerollCurrentLevel);
+
+  el.btnChooseGcf.addEventListener('click', () => handleWeaponChoice('gcf'));
+  el.btnChooseLcm.addEventListener('click', () => handleWeaponChoice('lcm'));
+  el.btnSubmitSolve.addEventListener('click', submitSolveAnswers);
+
+  el.btnBossGcf.addEventListener('click', () => {
+    sound.click();
+    state.bossSelectedWeapon = 'gcf';
+    el.btnBossGcf.classList.add('selected');
+    el.btnBossLcm.classList.remove('selected');
+  });
+  el.btnBossLcm.addEventListener('click', () => {
+    sound.click();
+    state.bossSelectedWeapon = 'lcm';
+    el.btnBossLcm.classList.add('selected');
+    el.btnBossGcf.classList.remove('selected');
+  });
+  el.btnBossSubmit.addEventListener('click', submitBossShield);
+
+  el.btnSubmitDualFree.addEventListener('click', submitDualFree);
+
+  el.btnHint.addEventListener('click', giveHint);
+  el.btnRadioEarnCoins.addEventListener('click', () => {
+    sound.click();
+    startSpeedBlitz();
+  });
+
+  el.btnVictoryHome.addEventListener('click', () => { sound.click(); showHome(); });
+  el.btnVictoryReplay.addEventListener('click', () => {
+    sound.click();
+    if (state.inBlitzVictory) startSpeedBlitz();
+    else rerollCurrentLevel();
+  });
+  el.btnVictoryNext.addEventListener('click', () => {
+    sound.click();
+    const nextMeta = BOSS_META.find(item => item.id === state.level.id + 1);
+    if (nextMeta) startBossLevel(generateBossInstance(nextMeta.id, false));
+  });
+}
+
+/* ========== 啟動 ========== */
+initFxCanvas();
+bindEvents();
+renderHome();
+
+</script>
+</body>
+</html>
