@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>追擊者｜速率追趕大冒險</title>
+<meta name="claude:search" content="一款給國小高年級的數學冒險小遊戲，主題是速率的追趕問題（追及問題）。玩家駕駛飛行器在星際、沙漠、深海三個世界追捕逃跑的海盜，算出追上的時間、地點、速度或先出發時間後發射，看動畫驗證答案，過關後顯示距離時間圖。也可稱為追及問題闖關遊戲、速度應用題遊戲。">
+<style>
+:root{--cy:#38e8ff;--pk:#ff4d6d;--gd:#ffd166;--gr:#5cff9d;--line:rgba(255,255,255,.16);--card:rgba(255,255,255,.07)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;color:#eef2ff;background:radial-gradient(1100px 520px at 50% -8%,#3a1580 0,transparent 70%),radial-gradient(800px 500px at 100% 100%,#0a3a5c 0,transparent 70%),#070b1d;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 14px 40px}
+h1.logo{margin:8px 0 4px;text-align:center;font-size:clamp(34px,7vw,64px);font-weight:900;letter-spacing:.08em;background:linear-gradient(90deg,var(--cy),#b388ff 50%,var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(120,100,255,.55))}
+.sub{text-align:center;color:#b9c3f2;font-size:clamp(14px,2.4vw,18px);margin-bottom:22px;letter-spacing:.12em}
+.world{border:1px solid var(--line);border-radius:20px;padding:16px;margin:16px 0;background:var(--card);backdrop-filter:blur(6px);position:relative;overflow:hidden}
+.world::before{content:"";position:absolute;inset:0;background:var(--wg);opacity:.22;pointer-events:none}
+.world h2{margin:0 0 4px;font-size:22px;position:relative}
+.world .tag{font-size:12px;letter-spacing:.2em;color:var(--wc);font-weight:700;position:relative}
+.nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px;position:relative}
+.node{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:rgba(8,12,34,.7);border-radius:14px;padding:12px;transition:.18s}
+.node:hover:not(:disabled){transform:translateY(-3px);border-color:var(--wc);box-shadow:0 0 22px -4px var(--wc)}
+.node:disabled{opacity:.42;cursor:not-allowed}
+.node .no{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;color:#071;background:var(--wc);box-shadow:0 0 14px var(--wc)}
+.node .nm{font-weight:800;font-size:16px}
+.node .st{color:var(--gd);letter-spacing:2px;font-size:15px}
+.node .ty{font-size:12px;color:#aab4e6}
+.endless{display:flex;justify-content:center}
+.btn-big{border:0;border-radius:14px;padding:14px 26px;font-size:20px;font-weight:900;color:#06122a;background:linear-gradient(90deg,var(--cy),#7df9ff);box-shadow:0 0 24px rgba(56,232,255,.5);transition:.15s}
+.btn-big:hover:not(:disabled){transform:translateY(-2px) scale(1.02)}
+.btn-big:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn-ghost{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.bar .mn{flex:1;text-align:center;font-weight:900;font-size:clamp(16px,3vw,22px)}
+.bar .ms{color:var(--gd);letter-spacing:3px}
+canvas#cv{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:0 0 40px -8px rgba(80,100,255,.55);background:#000}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--card);backdrop-filter:blur(6px)}
+.story{color:#c8d1ff;font-size:15px;margin-bottom:10px;line-height:1.6}
+.q{font-size:clamp(17px,2.6vw,21px);line-height:1.75;font-weight:600}
+.q b{color:var(--gd);background:rgba(255,209,102,.12);padding:0 6px;border-radius:6px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;background:rgba(0,0,0,.25)}
+.chip i{font-style:normal;color:var(--wc)}
+.row{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+.row label{flex:1 1 100%;font-size:15px;color:#cfd7ff}
+input.num{width:130px;font:inherit;font-size:22px;font-weight:800;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:rgba(0,0,0,.4);color:#fff;outline:0;text-align:center}
+input.num:focus{border-color:var(--cy);box-shadow:0 0 14px rgba(56,232,255,.5)}
+input.num.ok{border-color:var(--gr);background:rgba(92,255,157,.14)}
+input.num.bad{border-color:var(--pk);animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.unit{font-weight:700;color:#cfd7ff}
+.fb{min-height:30px;margin-top:10px;font-size:16px;line-height:1.6}
+.fb.good{color:var(--gr)}.fb.warn{color:#ffb4c0}
+.hintbox{margin-top:10px;border-left:4px solid var(--gd);padding:8px 12px;background:rgba(255,209,102,.1);border-radius:0 10px 10px 0;font-size:15px;line-height:1.7}
+.acts{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+#modal{position:fixed;inset:0;z-index:9;background:rgba(3,5,18,.82);backdrop-filter:blur(4px);display:grid;place-items:center;padding:14px;overflow:auto}
+#modal[hidden],#home[hidden],#play[hidden],#village[hidden]{display:none}
+.mbox{max-width:620px;width:100%;border:1px solid var(--line);border-radius:22px;padding:20px;background:linear-gradient(160deg,#141a45,#0b0f2c);box-shadow:0 0 60px rgba(100,80,255,.45);animation:pop .35s}
+@keyframes pop{from{transform:scale(.88);opacity:0}}
+.mbox h3{margin:0;font-size:28px;text-align:center}
+.mbox .big{font-size:42px;text-align:center;color:var(--gd);letter-spacing:8px;margin:2px 0 8px}
+.steps{margin:10px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding:8px 10px 8px 42px;position:relative;font-size:15.5px;line-height:1.6;border-bottom:1px dashed var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:6px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--cy);color:#012;display:grid;place-items:center;font-weight:900;font-size:14px}
+.steps b{color:var(--gd)}
+canvas#gr{width:100%;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.cap{font-size:13px;color:#aab4e6;text-align:center;margin:4px 0 8px}
+
+.village-card{border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 6px;background:linear-gradient(135deg,rgba(92,255,157,.14),rgba(56,232,255,.1));text-align:center}
+.village-card p{margin:6px 0 12px;color:#cfd7ff;font-size:15px}
+.ms{cursor:pointer;font-size:20px;letter-spacing:3px;padding:6px 12px}.ms.spent{animation:pop .4s}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tab{border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px}
+.tab.on{background:var(--cy);color:#012;border-color:var(--cy);box-shadow:0 0 16px rgba(56,232,255,.5)}
+.vsvg{width:100%;height:auto;display:block;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.vtext{margin-top:12px;font-size:clamp(16px,2.5vw,20px);line-height:1.85;min-height:84px}
+.vtext b{color:var(--gd)}
+.vq{border-left:4px solid var(--cy);background:rgba(56,232,255,.08);padding:10px 14px;border-radius:0 12px 12px 0;line-height:1.8;font-size:17px;margin:10px 0}
+.vq b{color:var(--gd)}
+.vdots{display:flex;gap:6px;align-items:center}
+.vdots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}.vdots i.on{background:var(--cy)}
+.formula{margin-top:12px;border:2px dashed var(--gd);border-radius:14px;padding:10px 14px;background:rgba(255,209,102,.08);line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- 地圖 -->
+  <section id="home">
+    <h1 class="logo">追擊者</h1>
+    <div class="sub">速率追趕大冒險 ｜ 算準時間，鎖定海盜！</div>
+    <div class="village-card"><h2 style="margin:0">🏕️ 新手村</h2><p>第一次玩？先用「線段圖」搞懂追及問題的解法，再出發闖關！</p><button class="btn-big" id="goVillage">進入新手村</button></div>
+    <div id="worlds"></div>
+    <div class="endless"><button class="btn-big" id="endless">♾️ 無盡特訓（通關後開啟）</button></div>
+    <p style="text-align:center;color:#8c97cf;font-size:13px;margin-top:18px">小提醒：每關有 3 顆 ⭐，卡關時可以花星星換提示（最多 2 次）；答錯太多次也會扣星。關卡數字每次都會重新出題，可反覆挑戰拿三星。</p>
+  </section>
+
+  <!-- 新手村 -->
+  <section id="village" hidden>
+    <div class="bar"><button class="btn-ghost" id="vback">← 地圖</button><div class="mn">🏕️ 新手村：線段圖教室</div><span></span></div>
+    <div class="card">
+      <div class="q" style="font-size:17px">什麼是「追及問題」？兩個東西<b>同方向</b>前進，一前一後，後面的比較快，就能慢慢追上。要記住三個關鍵詞：<br>
+      ① <b>領先距離</b>＝前面的先跑了多遠（速度 × 先出發的時間）<br>② <b>速度差</b>＝後面的每單位時間多跑多少（快的－慢的）<br>③ <b>追上時間</b>＝領先距離 ÷ 速度差</div>
+      <div class="tabs" id="vtabs"></div>
+      <div id="vq" class="vq"></div>
+      <div class="cap" style="font-size:15px;color:#ffd166;margin:10px 0 4px">🎬 先看真的追上去：按播放，或拖動時間軸自己控制</div>
+      <canvas id="vcv" class="vsvg" width="900" height="250"></canvas>
+      <div class="row" style="flex-wrap:nowrap;margin:8px 0 14px"><button class="btn-big" id="vplay" style="padding:8px 18px;font-size:17px;white-space:nowrap">▶ 播放追擊</button><input type="range" id="vscrub" style="flex:1;accent-color:#38e8ff" min="0" max="1" step="0.005" value="0"></div>
+      <div class="cap" style="font-size:15px;color:#ffd166;margin:4px 0">📏 再用線段圖拆解（按「下一步」逐步畫出來）</div>
+      <div id="vsvg"></div>
+      <div class="vtext" id="vtext"></div>
+      <div class="acts" style="align-items:center;justify-content:space-between">
+        <button class="btn-ghost" id="vprev">◀ 上一步</button><div class="vdots" id="vdots"></div><button class="btn-big" id="vnext" style="padding:10px 22px;font-size:18px">下一步 ▶</button>
+      </div>
+      <div id="vformula"></div>
+    </div>
+  </section>
+
+  <!-- 關卡 -->
+  <section id="play" hidden>
+    <div class="bar">
+      <button class="btn-ghost" id="back">← 地圖</button>
+      <div class="mn" id="mname"></div>
+      <button class="btn-ghost ms" id="mstars" title="用一顆星換提示"></button>
+      <button class="btn-ghost" id="mute" title="音效">🔊</button>
+    </div>
+    <canvas id="cv" width="960" height="360"></canvas>
+    <div class="grid">
+      <div class="card" id="brief"></div>
+      <div class="card" id="ctrl"></div>
+    </div>
+  </section>
+</div>
+
+<button id="bgmBtn" class="btn-ghost" style="position:fixed;right:14px;bottom:14px;z-index:20;width:48px;height:48px;border-radius:50%;font-size:22px;padding:0;background:rgba(20,26,69,.85)">🎵</button>
+<div id="modal" hidden><div class="mbox" id="mbox"></div></div>
+
+<script>
+"use strict";
+/* ===== 工具 ===== */
+const $=s=>document.querySelector(s);
+const ri=(a,b,s=1)=>a+s*Math.floor(Math.random()*((b-a)/s+1));
+const fmt=x=>String(Math.round(x*100)/100);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+let AC=null,muted=false;
+function tone(f,d=.15,type='sine',v=.07,f2){
+  if(muted)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();
+    const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
+    o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+    g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g);g.connect(AC.destination);o.start();o.stop(t+d);}catch(e){}
+}
+const sfx={
+  go(){tone(180,.7,'sawtooth',.06,900)},
+  ok(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.18,'triangle',.08),i*110))},
+  no(){tone(300,.35,'square',.05,120)},
+  tick(){tone(880,.07,'square',.04)},
+  boom(){tone(120,.5,'sawtooth',.09,30)}
+};
+
+/* ===== 世界與關卡 ===== */
+const WORLDS=[
+ {name:'熔金沙漠',tag:'CHAPTER 1',bg:'desert',c:'#ffd166',grad:'linear-gradient(135deg,#ff7b00,#d00000)',du:'公里',tu:'小時',sp:'公里／小時',me:'沙鷹號',foe:'沙蠍號',pilot:'🤠',villain:'🦹',hull:'#ffd166',fhull:'#8338ec'},
+ {name:'星際海盜帶',tag:'CHAPTER 2',bg:'space',c:'#38e8ff',grad:'linear-gradient(135deg,#4b2bd6,#00b4d8)',du:'公里',tu:'秒',sp:'公里／秒',me:'追風號',foe:'黑鬍子號',pilot:'🧑‍🚀',villain:'🏴‍☠️',hull:'#38e8ff',fhull:'#ff4d6d'},
+ {name:'深淵海域',tag:'CHAPTER 3',bg:'ocean',c:'#5cff9d',grad:'linear-gradient(135deg,#0077b6,#023e8a)',du:'海里',tu:'小時',sp:'節（海里／小時）',me:'蒼鯨號',foe:'幽靈船',pilot:'🧜',villain:'☠️',hull:'#5cff9d',fhull:'#ff5d8f'}
+];
+// r: 各參數範圍 [最小,最大,間隔]；t: 追上時間允許範圍
+const LV=[
+ {n:'沙蠍幫逃亡',type:'time',guided:1,story:'沙蠍幫搶走了商隊的水源，駕著沙地飛車往沙漠深處逃去！',r:{v1:[20,40,10],d:[10,20,10],h:[2,4,1],t:[2,12]}},
+ {n:'流沙峽谷',type:'time',guided:1,story:'盜賊鑽進流沙峽谷想甩掉你，必須算準追上的時機。',r:{v1:[30,80,10],d:[5,25,5],h:[2,6,1],t:[3,15]}},
+ {n:'綠洲伏擊',type:'time',story:'這次沒有導航提示了！靠你自己的腦袋鎖定目標。',r:{v1:[40,90,5],d:[5,30,5],h:[3,8,1],t:[4,20]}},
+ {n:'能源核心失竊',type:'dist',story:'星際海盜偷走母星的能源核心，正逃往小行星帶。要在哪裡攔截才對？',r:{v1:[20,60,5],d:[5,20,5],h:[2,6,1],t:[3,12]}},
+ {n:'小行星帶',type:'dist',story:'海盜鑽進小行星帶想甩掉雷達！算出攔截地點，別讓他躲進隕石群。',r:{v1:[30,90,5],d:[5,25,5],h:[2,8,1],t:[4,16]}},
+ {n:'蟲洞口攔截',type:'dist',story:'海盜逃向蟲洞口！指揮官要你算出攔截地點，別讓他鑽進蟲洞。',r:{v1:[30,80,5],d:[5,20,5],h:[2,6,1],t:[3,10]}},
+ {n:'暗礁走私船',type:'speed',story:'走私船混入暗礁區。調整引擎輸出，剛好追上就好。',r:{v1:[12,40,2],d:[2,10,1],h:[2,8,1],t:[3,12]}},
+ {n:'深海迷霧',type:'head',story:'迷霧中只剩雷達回波：幽靈船到底比你早出發多久？反推出來！',r:{v1:[10,40,5],d:[5,15,5],h:[2,8,1],t:[3,12]}},
+ {n:'海盜王決戰',type:'time',k:60,tu:'分鐘',sp:'節',boss:1,story:'最終決戰！海盜王的速度用「節」（海里／小時），時間卻是分鐘——單位要換算才算得準。',r:{v1:[24,60,6],d:[6,18,6],h:[10,45,5],t:[10,90]}}
+];
+LV.forEach((l,i)=>l.w=Math.floor(i/3));
+
+function gen(L,w){
+  const r=L.r;
+  for(let i=0;i<8000;i++){
+    const v1=ri(...r.v1),d=ri(...r.d),h=ri(...r.h),g=v1*h;
+    if(g%d)continue;const t=g/d;
+    if(t<r.t[0]||t>r.t[1])continue;
+    const k=L.k||1;
+    return {type:L.type,guided:L.guided,boss:L.boss,k,w,n:L.n,story:L.story,
+      tu:L.tu||WORLDS[w].tu,sp:L.sp||WORLDS[w].sp,du:WORLDS[w].du,v1,v2:v1+d,d,h,t,g,D:(v1+d)*t};
+  }
+}
+const target=m=>m.type==='time'?m.t:m.type==='dist'?m.D:m.type==='speed'?m.v2:m.h;
+const ansUnit=m=>m.type==='time'||m.type==='head'?m.tu:m.type==='dist'?m.du:m.sp;
+
+function qHTML(m){
+  const W=WORLDS[m.w],b=x=>`<b>${x}</b>`,s1=`${b(m.v1+' '+m.sp)}`,s2=`${b(m.v2+' '+m.sp)}`,hh=b(m.h+' '+m.tu),tt=b(m.t+' '+m.tu);
+  switch(m.type){
+   case 'time':return `${W.foe}以 ${s1} 的速度逃跑，${hh}後，你駕駛${W.me}以 ${s2} 的速度從同一地點出發追擊。<br>你出發後，<b>要過幾${m.tu}</b>才能追上？`;
+   case 'dist':return `${W.foe}以 ${s1} 的速度逃跑，${hh}後，你駕駛${W.me}以 ${s2} 的速度從同一地點出發追擊。<br>你會在<b>離出發點幾${m.du}</b>的地方追上他？`;
+   case 'speed':return `${W.foe}以 ${s1} 的速度逃跑，${hh}後你才出發追擊，結果你出發後 ${tt} 剛好追上。<br>你的${W.me}<b>速度是多少${m.sp}</b>？`;
+   case 'head':return `${W.foe}以 ${s1} 的速度逃跑，你駕駛${W.me}以 ${s2} 追擊，你出發後 ${tt} 剛好追上。<br>海盜比你<b>早出發幾${m.tu}</b>？`;
+  }
+}
+function hintHTML(m){
+  const e={
+   time:'🔑 ①領先距離 ＝ 海盜速度 × 先出發的時間<br>🔑 ②速度差 ＝ 我方速度 － 海盜速度<br>🔑 ③追上時間 ＝ 領先距離 ÷ 速度差',
+   dist:'🔑 先求「追上時間」（領先距離 ÷ 速度差），再用 我方速度 × 追上時間 就是追上的地點。',
+   speed:'🔑 領先距離 ÷ 追上時間 ＝ 每{tu}要多追的距離（速度差）<br>🔑 我方速度 ＝ 海盜速度 ＋ 速度差',
+   head:'🔑 速度差 × 追上時間 ＝ 領先距離<br>🔑 領先距離 ÷ 海盜速度 ＝ 先出發的時間'
+  }[m.type].replace('{tu}',m.tu);
+  return e+(m.boss?'<br>⚠️ 速度是「每小時」，先出發的分鐘要先換成小時（÷60）。':'');
+}
+function solution(m){
+  const k=m.k,u=m.du,sp=m.sp,tu=m.tu,B=x=>`<b>${x}</b>`,gD=m.g/k;
+  if(m.type==='time'||m.type==='dist'){
+    const s=[];
+    if(m.boss){
+      s.push(`先把先出發的時間換成小時：${m.h}分鐘 ÷ 60 ＝ ${B(fmt(m.h/60)+' 小時')}`);
+      s.push(`領先距離 ＝ ${m.v1} × ${fmt(m.h/60)} ＝ ${B(fmt(gD)+' '+u)}`);
+      s.push(`速度差 ＝ ${m.v2} － ${m.v1} ＝ ${B(m.d+' '+sp)}`);
+      s.push(`追上時間 ＝ ${fmt(gD)} ÷ ${m.d} ＝ ${fmt(gD/m.d)} 小時 ＝ ${B(m.t+' 分鐘')}`);
+      return s;
+    }
+    s.push(`領先距離 ＝ ${m.v1} × ${m.h} ＝ ${B(m.g+' '+u)}`);
+    s.push(`速度差 ＝ ${m.v2} － ${m.v1} ＝ ${B(m.d+' '+sp)}`);
+    s.push(`追上時間 ＝ ${m.g} ÷ ${m.d} ＝ ${B(m.t+' '+tu)}`);
+    if(m.type==='dist'){
+      s.push(`追上地點 ＝ 我方速度 × 追上時間 ＝ ${m.v2} × ${m.t} ＝ ${B(m.D+' '+u)}`);
+      s.push(`驗算：海盜共跑 ${m.t+m.h} ${tu}，${m.v1} × ${m.t+m.h} ＝ ${m.D} ${u} ✔ 兩邊一樣！`);
+    }
+    return s;
+  }
+  if(m.type==='speed')return [
+    `領先距離 ＝ ${m.v1} × ${m.h} ＝ ${B(m.g+' '+u)}`,
+    `每${tu}要多追的距離（速度差）＝ ${m.g} ÷ ${m.t} ＝ ${B(m.d+' '+sp)}`,
+    `我方速度 ＝ ${m.v1} ＋ ${m.d} ＝ ${B(m.v2+' '+sp)}`];
+  return [
+    `速度差 ＝ ${m.v2} － ${m.v1} ＝ ${B(m.d+' '+m.sp)}`,
+    `領先距離 ＝ ${m.d} × ${m.t} ＝ ${B(m.g+' '+u)}`,
+    `先出發的時間 ＝ ${m.g} ÷ ${m.v1} ＝ ${B(m.h+' '+tu)}`];
+}
+
+/* ===== 存檔 ===== */
+const KEY='chaser-rate-v1';
+let save={stars:Array(9).fill(0)};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.stars)save=s}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
+const openAll=location.search.includes('open');
+const unlocked=i=>openAll||i===0||save.stars[i-1]>0;
+const starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+
+/* ===== 地圖 ===== */
+const TYPE_NAME={time:'求追上時間',dist:'求追上地點',speed:'求我方速度',head:'求先出發時間'};
+function buildHome(){
+  const box=$('#worlds');box.innerHTML='';
+  WORLDS.forEach((W,wi)=>{
+    const d=document.createElement('div');d.className='world';
+    d.style.setProperty('--wc',W.c);d.style.setProperty('--wg',W.grad);
+    d.innerHTML=`<div class="tag">${W.tag}</div><h2>${W.name}</h2><div class="nodes"></div>`;
+    const nodes=d.querySelector('.nodes');
+    for(let i=wi*3;i<wi*3+3;i++){
+      const b=document.createElement('button');b.className='node';b.disabled=!unlocked(i);
+      b.innerHTML=`<div class="no">${b.disabled?'🔒':i+1}</div><div><div class="nm">${LV[i].n}</div><div class="st">${starTxt(save.stars[i])}</div><div class="ty">${LV[i].boss?'👑 BOSS ・ ':''}${TYPE_NAME[LV[i].type]}</div></div>`;
+      b.onclick=()=>start(i);nodes.appendChild(b);
+    }
+    box.appendChild(d);
+  });
+  const done=save.stars.every(s=>s>0)||openAll;
+  const e=$('#endless');e.disabled=!done;
+  e.textContent=done?'♾️ 無盡特訓（隨機出題）':'♾️ 無盡特訓（通關 9 關後開啟）';
+}
+
+/* ===== 場景繪製 ===== */
+const cv=$('#cv'),ctx=cv.getContext('2d'),CW=cv.width,CH=cv.height;
+const stars=Array.from({length:130},()=>({x:Math.random()*CW,y:Math.random()*CH*.8,z:Math.random()*.9+.1}));
+const bubbles=Array.from({length:30},()=>({x:Math.random()*CW,y:Math.random()*CH,r:Math.random()*4+1,z:Math.random()*.6+.2}));
+let parts=[];
+function bgSpace(sc){
+  let g=ctx.createLinearGradient(0,0,0,CH);g.addColorStop(0,'#04061a');g.addColorStop(1,'#22084d');ctx.fillStyle=g;ctx.fillRect(0,0,CW,CH);
+  let n=ctx.createRadialGradient(CW*.7,CH*.3,10,CW*.7,CH*.3,260);n.addColorStop(0,'rgba(255,80,160,.35)');n.addColorStop(1,'transparent');ctx.fillStyle=n;ctx.fillRect(0,0,CW,CH);
+  stars.forEach(s=>{const x=((s.x-sc*s.z*.5)%CW+CW)%CW;ctx.globalAlpha=.4+s.z*.6;ctx.fillStyle='#fff';ctx.fillRect(x,s.y,s.z*2.4,s.z*2.4)});ctx.globalAlpha=1;
+  const px=((700-sc*.08)%1400+1400)%1400-200;
+  let p=ctx.createRadialGradient(px-20,70,5,px,90,70);p.addColorStop(0,'#ffb26b');p.addColorStop(1,'#7b2cbf');ctx.fillStyle=p;ctx.beginPath();ctx.arc(px,90,62,0,7);ctx.fill();
+  ctx.strokeStyle='rgba(255,220,180,.5)';ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(px,90,100,18,-.3,0,7);ctx.stroke();
+}
+function dunes(sc,base,amp,col,sp,ph){
+  ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,CH);
+  for(let x=0;x<=CW;x+=12){ctx.lineTo(x,base+Math.sin((x+sc*sp)/ (90+ph*20)+ph)*amp+Math.sin((x+sc*sp)/45+ph*2)*amp*.3)}
+  ctx.lineTo(CW,CH);ctx.fill();
+}
+function bgDesert(sc){
+  let g=ctx.createLinearGradient(0,0,0,CH);g.addColorStop(0,'#2b1055');g.addColorStop(.5,'#ff6b6b');g.addColorStop(1,'#ffc371');ctx.fillStyle=g;ctx.fillRect(0,0,CW,CH);
+  let s=ctx.createRadialGradient(CW*.75,CH*.5,10,CW*.75,CH*.5,120);s.addColorStop(0,'#fff6c9');s.addColorStop(.35,'#ffd166');s.addColorStop(1,'transparent');ctx.fillStyle=s;ctx.fillRect(0,0,CW,CH);
+  dunes(sc,CH*.55,22,'#c9534a',.12,1);dunes(sc,CH*.64,26,'#9c3b3f',.3,2);dunes(sc,CH*.78,20,'#5a1f33',.7,3);
+}
+function bgOcean(sc){
+  let g=ctx.createLinearGradient(0,0,0,CH);g.addColorStop(0,'#012a4a');g.addColorStop(1,'#001219');ctx.fillStyle=g;ctx.fillRect(0,0,CW,CH);
+  ctx.save();ctx.globalAlpha=.09;ctx.fillStyle='#8be9ff';for(let i=0;i<5;i++){const x=i*230+((-sc*.03)%230);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+60,0);ctx.lineTo(x-120,CH);ctx.lineTo(x-200,CH);ctx.fill()}ctx.restore();
+  bubbles.forEach(b=>{const x=((b.x-sc*b.z)%CW+CW)%CW,y=((b.y-sc*.02*b.z*20)%CH+CH)%CH;ctx.strokeStyle='rgba(180,240,255,.5)';ctx.beginPath();ctx.arc(x,y,b.r,0,7);ctx.stroke()});
+  dunes(sc,CH*.78,10,'rgba(0,80,120,.7)',.4,1);dunes(sc,CH*.86,14,'rgba(0,40,70,.9)',.8,2);
+}
+function drawShip(x,y,hull,emoji,bob,flip){
+  ctx.save();ctx.translate(x,y+bob);
+  ctx.shadowColor=hull;ctx.shadowBlur=22;ctx.fillStyle=hull;
+  ctx.beginPath();ctx.moveTo(38,0);ctx.lineTo(0,-15);ctx.lineTo(-28,-11);ctx.lineTo(-20,0);ctx.lineTo(-28,11);ctx.lineTo(0,15);ctx.closePath();ctx.fill();
+  ctx.shadowBlur=0;ctx.fillStyle='rgba(255,255,255,.88)';ctx.beginPath();ctx.ellipse(6,0,12,5.5,0,0,7);ctx.fill();
+  ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.moveTo(-6,-13);ctx.lineTo(-24,-9);ctx.lineTo(-17,0);ctx.lineTo(-6,-2);ctx.fill();
+  ctx.font='28px serif';ctx.textAlign='center';ctx.fillText(emoji,2,-24);
+  ctx.restore();
+}
+function spawnFlame(x,y,col,n=2){for(let i=0;i<n;i++)parts.push({x:x-28,y:y+(Math.random()-.5)*10,vx:-2-Math.random()*3,vy:(Math.random()-.5)*.8,l:1,c:col,r:3+Math.random()*3,d:.05})}
+function boom(x,y,cols){for(let i=0;i<90;i++){const a=Math.random()*6.28,s=Math.random()*7+1;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:cols[i%cols.length],r:3+Math.random()*4,d:.014+Math.random()*.012})}}
+function drawParts(){
+  parts=parts.filter(p=>p.l>0);
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.l-=p.d;ctx.globalAlpha=Math.max(p.l,0);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r*Math.max(p.l,.2),0,7);ctx.fill()});
+  ctx.globalAlpha=1;
+}
+function text(s,x,y,size,col,align='left',weight=800){ctx.font=`${weight} ${size}px "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif`;ctx.fillStyle=col;ctx.textAlign=align;ctx.fillText(s,x,y)}
+
+/* 狀態 */
+let M=null,P=null,S={mode:'idle',e:0,fx:null},wrongs=0,hints=0,lvIdx=0,t0=performance.now();
+const X0=90,SPAN=CW-X0-170,YP=CH*.55,YC=CH*.55+46;
+function idleP(m){
+  const h=m.type==='head'?4:m.h;
+  return {v1:m.v1/m.k,v2:m.type==='speed'?m.v1/m.k*1.4:m.v2/m.k,h,Tf:0,maxPos:Math.max(m.v1/m.k*h,1)*1.7,idle:true};
+}
+function simP(m,ans){
+  let v1=m.v1/m.k,v2=m.v2/m.k,h=m.h,Tf;
+  if(m.type==='time')Tf=ans;
+  else if(m.type==='dist')Tf=ans/v2;
+  else if(m.type==='speed'){v2=ans/m.k;Tf=m.t}
+  else{h=ans;Tf=m.t}
+  if(m.type==='time'||m.type==='dist')Tf=Math.min(Tf,m.t*2);
+  const pf=v1*(Tf+h),cf=v2*Tf;
+  return {v1,v2,h,Tf,gap:pf-cf,maxPos:Math.max(pf,cf,.1)*1.04,idle:false};
+}
+const PRE=1.5,PAUSE=.7,RUN=5.5;
+function stateT(e,p){ // 回傳 {T,phase}
+  if(p.idle)return {T:0,phase:'idle'};
+  if(e<PRE)return {T:-p.h*(1-e/PRE),phase:'pre'};
+  if(e<PRE+PAUSE)return {T:0,phase:'wait'};
+  const r=Math.min((e-PRE-PAUSE)/RUN,1);
+  return {T:p.Tf*r,phase:r>=1?'end':'run'};
+}
+function frame(now){
+  requestAnimationFrame(frame);
+  if($('#play').hidden||!M)return;
+  const W=WORLDS[M.w],sec=(now-t0)/1000;
+  const dt=Math.min((now-(frame.last||now))/1000,.1);frame.last=now;
+  if(S.mode==='anim'){
+    if(S.hold>0){S.hold-=dt}
+    else{
+      const ne=Math.min(S.e+dt,PRE+PAUSE+RUN+.01),pp=S.pts&&S.pi<S.pts.length?PRE+PAUSE+RUN*S.pts[S.pi]/P.Tf:null;
+      if(pp!==null&&S.e<pp&&ne>=pp){S.e=pp;S.hold=2;S.pi++;S.holdT=S.pts[S.pi-1];sfx.tick()}
+      else S.e=ne;
+    }
+  }
+  const p=P,{T,phase}=stateT(S.e,p);
+  const sc=(S.mode==='idle'?sec*40:S.e*260)+ (p.idle?0:Math.max(T,0)*0);
+  ({space:bgSpace,desert:bgDesert,ocean:bgOcean})[W.bg](sc);
+  const px=v=>X0+clamp(v/p.maxPos,0,1.05)*SPAN;
+  const pir=T>=-p.h?p.v1*(T+p.h):0,cha=T>0?p.v2*T:0;
+  const xp=px(pir),xc=px(cha),bobP=Math.sin(sec*3)*3,bobC=Math.sin(sec*3+1.5)*3;
+  // 軌道
+  ctx.strokeStyle='rgba(255,255,255,.18)';ctx.setLineDash([10,10]);ctx.lineWidth=2;
+  [YP,YC].forEach(y=>{ctx.beginPath();ctx.moveTo(X0-30,y+4);ctx.lineTo(CW-40,y+4);ctx.stroke()});ctx.setLineDash([]);
+  // 起點旗
+  ctx.fillStyle='#fff';ctx.fillRect(X0-34,YP-28,3,YC-YP+54);text('🚩',X0-26,YP-28,22);text('起點',X0-32,YC+40,14,'#fff','center',700);
+  // 領先距離標尺
+  if(p.idle||phase==='pre'||phase==='wait'){
+    const a=px(0),b=px(pir);
+    ctx.strokeStyle=W.c;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(a,YP-50);ctx.lineTo(b,YP-50);ctx.moveTo(a,YP-58);ctx.lineTo(a,YP-42);ctx.moveTo(b,YP-58);ctx.lineTo(b,YP-42);ctx.stroke();
+    text(p.idle?'海盜領先的距離 ＝ ？':`領先 ${fmt(pir)} ${M.du}`,(a+b)/2,YP-62,18,W.c,'center');
+  }
+  // 引擎噴焰
+  if(phase==='pre'||phase==='run'||phase==='idle'||phase==='wait'){
+    if(phase!=='wait'||true){spawnFlame(xp,YP+bobP,W.fhull,phase==='idle'?1:2)}
+    if(phase==='run'||phase==='wait'||phase==='idle')spawnFlame(xc,YC+bobC,W.hull,phase==='run'?3:1);
+  }
+  drawParts();
+  drawShip(xp,YP,W.fhull,W.villain,bobP);drawShip(xc,YC,W.hull,W.pilot,bobC);
+  text(W.foe,xp,YP-70+ (p.idle?0:0),0.1,'transparent');
+  text(W.foe,xp,YP+36,13,'#ffd0d8','center',700);text(W.me,xc,YC+36,13,'#d6fbff','center',700);
+  // HUD
+  ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(12,12,260,66);
+  ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=1;ctx.strokeRect(12,12,260,66);
+  if(p.idle){text('📡 雷達待機中',24,40,20,'#fff');text('讀題 → 計算 → 發射！',24,66,15,'#aab4e6',undefined,600)}
+  else{
+    const gp=pir-cha;
+    text(phase==='pre'?'海盜先行中…':phase==='wait'?'追擊倒數 … GO!':`⏱ 我方出發 ${fmt(Math.max(T,0)*1)} ${M.tu}`,24,40,20,'#fff');
+    text(`📏 雙方距離 ${fmt(Math.abs(gp))} ${M.du}${gp<-0.005?'（已超前）':''}`,24,66,16,gp<=.005&&gp>=-.005?'#5cff9d':'#ffd166');
+  }
+  // 每追一個時間單位的停頓
+  if(S.mode==='anim'&&S.hold>0){
+    const gp=pir-cha,dd=(P.v2-P.v1)*S.step,pulse=.5+.5*Math.sin(now/160),ym=(YP+YC)/2+4;
+    if(gp>0){ctx.strokeStyle='#ffd166';ctx.lineWidth=3+pulse*3;ctx.beginPath();ctx.moveTo(xc,ym);ctx.lineTo(xp,ym);ctx.stroke()}
+    if(gp>0)text(`距離 ${fmt(gp)} ${M.du}`,(xc+xp)/2,ym-14,20,'#ffd166','center',900);
+  }
+  // 結局特效
+  if(S.mode==='anim'&&phase==='end'&&!S.fx){
+    S.mode='done';S.fx=S.hit?'hit':'miss';
+    if(S.hit){boom(xp,YP,['#ffd166','#ff4d6d','#fff','#38e8ff','#5cff9d']);sfx.boom();setTimeout(S.cb,1500)}
+    else{sfx.no();S.beam=1;setTimeout(S.cb,1100)}
+    S.fxPos=[xc,YC,xp,YP];
+  }
+  if(S.mode==='done'){
+    if(S.fx==='hit'){text('🎯 鎖定成功！',CW/2,CH*.2,40,'#5cff9d','center',900);
+      const by=CH-44,x1=px(0),x2=xp;
+      ctx.strokeStyle='#5cff9d';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x1,by);ctx.lineTo(x2,by);ctx.moveTo(x1,by-10);ctx.lineTo(x1,by+10);ctx.moveTo(x2,by-10);ctx.lineTo(x2,by+10);ctx.stroke();
+      ctx.setLineDash([6,6]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x2,YP+16);ctx.lineTo(x2,by-10);ctx.stroke();ctx.setLineDash([]);
+      text(`追上的地點：離起點 ${fmt(pir)} ${M.du}`,(x1+x2)/2,by-14,22,'#5cff9d','center',900)}
+    else{
+      const [a,b,c,d]=S.fxPos;if(S.beam>0){ctx.strokeStyle=`rgba(255,77,109,${S.beam})`;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(a+36,b);ctx.lineTo(c,d);ctx.stroke();S.beam-=.015}
+      text('💨 沒有命中…',CW/2,CH*.2,38,'#ff8fa3','center',900)}
+  }
+}
+requestAnimationFrame(frame);
+
+/* ===== 關卡流程 ===== */
+let endlessMode=false;
+function start(i,endless){
+  endlessMode=!!endless;lvIdx=i;
+  let L,w;
+  if(endless){L=LV[ri(2,8)];w=ri(0,2)}else{L=LV[i];w=L.w}
+  M=gen(L,w);if(endless){M.guided=0;M.n='無盡特訓：'+L.n}
+  wrongs=0;hints=0;P=idleP(M);S={mode:'idle',e:0,fx:null};parts=[];
+  $('#home').hidden=true;$('#play').hidden=false;$('#modal').hidden=true;
+  $('#mname').textContent=(endless?'♾️ ':`第 ${i+1} 關 ・ `)+M.n+(M.boss?' 👑':'');
+  bgmTheme(['desert','space','ocean'][M.w]);
+  const W=WORLDS[M.w];
+  $('#brief').style.setProperty('--wc',W.c);
+  $('#brief').innerHTML=`<div class="story">📜 ${M.story}</div><div class="q">${qHTML(M)}</div>
+    <div class="chips"><span class="chip"><i>●</i> 海盜速度 ${M.v1} ${M.sp}</span><span class="chip"><i>●</i> 先出發 ${M.type==='head'?'？':M.h} ${M.tu}</span>${M.type==='speed'?'':`<span class="chip"><i>●</i> 我方速度 ${M.v2} ${M.sp}</span>`}${(M.type==='speed'||M.type==='head')?`<span class="chip"><i>●</i> 追上要 ${M.t} ${M.tu}</span>`:''}</div>`;
+  buildCtrl();starUI();window.scrollTo({top:0});
+}
+function buildCtrl(){
+  const c=$('#ctrl');
+  if(M.guided){
+    c.innerHTML=`<div class="q" style="font-size:17px;margin-bottom:4px">🧭 導航三步驟（先算再發射）</div>
+      <div class="row"><label>① 海盜先出發，領先我方多少距離？</label><input class="num" id="s1" type="number" inputmode="decimal" step="any"><span class="unit">${M.du}</span><button class="btn-ghost" data-s="1">確認</button></div>
+      <div class="row"><label>② 我方每${M.tu}比海盜多跑多少？（速度差）</label><input class="num" id="s2" type="number" inputmode="decimal" step="any" disabled><span class="unit">${M.sp}</span><button class="btn-ghost" data-s="2" disabled>確認</button></div>
+      <div class="row"><label>③ 要多久才能追上？</label><input class="num" id="s3" type="number" inputmode="decimal" step="any" disabled><span class="unit">${M.tu}</span><button class="btn-big" id="fire" style="padding:8px 18px;font-size:18px" disabled>🚀 發射</button></div>
+      <div class="acts" style="margin-top:6px"><button class="btn-ghost" id="hint">💡 用 1 顆 ⭐ 換提示</button></div><div id="hbox"></div><div class="fb" id="fb"></div>`;
+    $('#hint').onclick=useHint;
+    c.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>guided(+b.dataset.s));
+    $('#fire').onclick=()=>guided(3);
+    ['s1','s2','s3'].forEach(id=>$('#'+id).addEventListener('keydown',e=>{if(e.key==='Enter')guided(+id[1])}));
+    setTimeout(()=>$('#s1').focus(),50);
+  }else{
+    c.innerHTML=`<div class="q" style="font-size:17px;margin-bottom:6px">🎯 你的答案</div>
+      <div class="row"><input class="num" id="ans" type="number" inputmode="decimal" step="any" placeholder="?"><span class="unit">${ansUnit(M)}</span></div>
+      <div class="acts"><button class="btn-big" id="fire">🚀 發射追擊！</button><button class="btn-ghost" id="hint">💡 用 1 顆 ⭐ 換提示</button></div>
+      <div id="hbox"></div><div class="fb" id="fb"></div>`;
+    $('#fire').onclick=fireFree;$('#hint').onclick=useHint;
+    $('#ans').addEventListener('keydown',e=>{if(e.key==='Enter')fireFree()});
+    setTimeout(()=>$('#ans').focus(),50);
+  }
+}
+const liveStars=()=>Math.max(1,3-hints-(wrongs>=3?1:0));
+function starUI(){
+  const n=liveStars(),b=$('#mstars');
+  b.innerHTML=`<span style="color:var(--gd)">${'★'.repeat(n)}</span><span style="opacity:.35">${'☆'.repeat(3-n)}</span>`;
+  const hb=$('#hint');if(hb){hb.disabled=hints>=2;hb.textContent=hints>=2?'提示用完了':`💡 用 1 顆 ⭐ 換提示（${hints===0?'觀念':'代入數字'}）`}
+}
+function hint2HTML(m){
+  const t={time:`🔢 ①領先距離 ＝ ${m.v1} × ${m.boss?`（${m.h}÷60）`:m.h} ＝ ？<br>🔢 ②速度差 ＝ ${m.v2} － ${m.v1} ＝ ？<br>🔢 ③追上時間 ＝ ① ÷ ②`,
+   dist:`🔢 追上時間 ＝（${m.v1} × ${m.h}）÷（${m.v2} － ${m.v1}）＝ ？<br>🔢 追上地點 ＝ ${m.v2} × 追上時間`,
+   speed:`🔢 速度差 ＝（${m.v1} × ${m.h}）÷ ${m.t} ＝ ？<br>🔢 我方速度 ＝ ${m.v1} ＋ 速度差`,
+   head:`🔢 領先距離 ＝（${m.v2} － ${m.v1}）× ${m.t} ＝ ？<br>🔢 先出發時間 ＝ 領先距離 ÷ ${m.v1}`}[m.type];
+  return t+(m.boss?'<br>⚠️ 算出來是小時，記得換成分鐘（× 60）':'');
+}
+function useHint(){
+  if(hints>=2||S.mode==='anim')return;
+  hints++;sfx.tick();
+  let h=`<div class="hintbox">${hintHTML(M)}</div>`;
+  if(hints>=2)h+=`<div class="hintbox" style="border-color:var(--cy);background:rgba(56,232,255,.08)">${hint2HTML(M)}</div>`;
+  $('#hbox').innerHTML=h;
+  const b=$('#mstars');b.classList.remove('spent');void b.offsetWidth;b.classList.add('spent');starUI();
+}
+$('#mstars').onclick=useHint;
+const fb=(t,cls)=>{const e=$('#fb');e.className='fb '+(cls||'');e.innerHTML=t};
+function guided(step){
+  const el=$('#s'+step),v=parseFloat(el.value);
+  if(isNaN(v)){fb('先填入數字喔！','warn');return}
+  const gD=M.g, tg=[M.g,M.d,M.t][step-1];
+  if(Math.abs(v-tg)<.011){
+    el.classList.remove('bad');el.classList.add('ok');el.disabled=true;sfx.tick();
+    const btn=document.querySelector(`[data-s="${step}"]`);if(btn)btn.disabled=true;
+    if(step===1){fb(`✅ 對！${M.v1} × ${M.h} ＝ ${M.g} ${M.du}。這就是海盜領先的距離。`,'good');$('#s2').disabled=false;document.querySelector('[data-s="2"]').disabled=false;$('#s2').focus();P.hintGap=M.g}
+    else if(step===2){fb(`✅ 對！${M.v2} － ${M.v1} ＝ ${M.d}。每${M.tu}可以拉近 ${M.d} ${M.du}。`,'good');$('#s3').disabled=false;$('#fire').disabled=false;$('#s3').focus()}
+    else launch(v);
+  }else{
+    wrongs++;starUI();el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad');sfx.no();
+    const tips=['想一想：領先距離 ＝ 海盜速度 × 先出發的時間','想一想：速度差 ＝ 我方速度 － 海盜速度（誰快就減誰）','想一想：追上時間 ＝ 領先距離 ÷ 速度差（看看前兩步的答案）'];
+    fb('❌ 還不對。'+tips[step-1],'warn');
+  }
+}
+function fireFree(){
+  const v=parseFloat($('#ans').value);
+  if(isNaN(v)||v<=0){fb('請輸入大於 0 的數字喔！','warn');return}
+  launch(v);
+}
+function lockUI(on){document.querySelectorAll('#ctrl input,#ctrl button').forEach(b=>{if(on){b.dataset.was=b.disabled?1:0;b.disabled=true}else if(b.dataset.was!==undefined){b.disabled=b.dataset.was==='1'}})}
+function launch(ans){
+  const hit=Math.abs(ans-target(M))<.011;
+  P=simP(M,ans);S={mode:'anim',e:0,fx:null,hit,cb:()=>afterRun(hit,ans),hold:0,pi:0,pts:[],step:1};parts=[];
+  {const step=M.k===60?30:1;S.step=step;for(let v=step;v<P.Tf-1e-9;v+=step)S.pts.push(v)}
+  lockUI(true);sfx.go();
+  fb('🛰️ 追擊中…','');
+}
+function afterRun(hit,ans){
+  if(hit){win();return}
+  wrongs++;lockUI(false);starUI();
+  const p=P,g=p.gap,u=M.du;
+  let why;
+  if(g>0.005)why=`發射的瞬間，你離海盜<b>還差 ${fmt(g)} ${u}</b> —— `+({time:'你算的時間太短了，還沒追上。',dist:'你算的地點太近了，還沒追上。',speed:'你的速度太慢，追不上。',head:'你以為海盜領先得比實際更多。'}[M.type]);
+  else why=`你已經<b>衝過頭 ${fmt(-g)} ${u}</b> —— `+({time:'你算的時間太長了。',dist:'你算的地點太遠了。',speed:'你的速度太快，早就超過他了。',head:'你以為海盜領先得比實際更少。'}[M.type]);
+  fb(`❌ ${why}<br>再想想，修正答案後重新發射！`,'warn');
+  if(wrongs>=3&&!M.guided){const a=document.createElement('button');a.className='btn-ghost';a.textContent='📖 看解析';a.onclick=()=>result(1,true);const ac=$('#ctrl .acts');if(ac&&!ac.querySelector('.rv'))a.classList.add('rv'),ac.appendChild(a)}
+  P=idleP(M);S={mode:'idle',e:0,fx:null};
+  if($('#ans')){$('#ans').select();$('#ans').focus()}
+}
+function win(){
+  const s=liveStars();
+  if(!endlessMode&&s>save.stars[lvIdx]){save.stars[lvIdx]=s;persist()}
+  sfx.ok();result(s,false);
+}
+function result(s,gaveUp){
+  const m=M,steps=solution(m).map(x=>`<li>${x}</li>`).join('');
+  const last=!endlessMode&&lvIdx===8;
+  const msg=gaveUp?'看懂解法，再挑戰一次！':s===3?'完美！毫無失誤！':s===2?'很棒！差一點就滿星':'過關！下次試試少錯一點';
+  $('#mbox').innerHTML=`<h3>${gaveUp?'📖 解析':'🎯 任務完成！'}</h3>
+    <div class="big">${endlessMode?'':starTxt(s)}</div><div class="cap" style="font-size:15px;margin-top:-4px">${msg}</div>
+    <ol class="steps">${steps}</ol>
+    <div class="cap">📈 距離—時間圖：兩條線的交會點，就是追上的那一刻</div>
+    <canvas id="gr" width="560" height="270"></canvas>
+    <div class="acts" style="justify-content:center;margin-top:14px">
+     ${gaveUp?'<button class="btn-big" id="mClose">繼續挑戰</button>':''}
+     ${!gaveUp&&!endlessMode&&!last&&(lvIdx+1)%3!==0?'<button class="btn-big" id="mNext">下一關 ➜</button>':''}
+     ${!gaveUp?'<button class="btn-ghost" id="mAgain">換新題再玩一次</button>':''}
+     <button class="btn-ghost" id="mHome">回地圖</button></div>
+    ${last&&!gaveUp?'<p style="text-align:center;color:var(--gd);margin-bottom:0">🏆 你擊敗了海盜王！無盡特訓已開啟。</p>':''}`;
+  $('#modal').hidden=false;
+  drawGraph(m);
+  const $$=id=>document.getElementById(id);
+  if($$('mClose'))$$('mClose').onclick=()=>$('#modal').hidden=true;
+  if($$('mNext'))$$('mNext').onclick=()=>start(lvIdx+1);
+  if($$('mAgain'))$$('mAgain').onclick=()=>start(lvIdx,endlessMode);
+  $$('mHome').onclick=toHome;
+  if(!endlessMode)$('#mstars').textContent=starTxt(save.stars[lvIdx]);
+}
+function drawGraph(m){
+  const c=$('#gr'),g=c.getContext('2d'),W=c.width,H=c.height,L=52,R=16,T=18,B=40;
+  const k=m.k,v1=m.v1/k,v2=m.v2/k,tm=m.t*1.5,ym=v1*(tm+m.h)*1.04;
+  const X=t=>L+t/tm*(W-L-R),Y=y=>H-B-y/ym*(H-T-B);
+  g.clearRect(0,0,W,H);g.font='13px sans-serif';g.textAlign='center';
+  g.strokeStyle='rgba(255,255,255,.12)';g.fillStyle='#aab4e6';
+  for(let i=0;i<=5;i++){
+    const tv=tm*i/5,yv=ym*i/5;
+    g.beginPath();g.moveTo(X(tv),T);g.lineTo(X(tv),H-B);g.stroke();g.fillText(fmt(tv),X(tv),H-B+16);
+    g.beginPath();g.moveTo(L,Y(yv));g.lineTo(W-R,Y(yv));g.stroke();g.textAlign='right';g.fillText(fmt(yv),L-6,Y(yv)+4);g.textAlign='center';
+  }
+  g.fillStyle='#cfd7ff';g.fillText(`時間（${m.tu}，從我方出發算起）`,(L+W-R)/2,H-6);
+  g.save();g.translate(14,(T+H-B)/2);g.rotate(-Math.PI/2);g.fillText(`離起點的距離（${m.du}）`,0,0);g.restore();
+  const W2=WORLDS[m.w];
+  const line=(f,col)=>{g.strokeStyle=col;g.lineWidth=3.5;g.beginPath();g.moveTo(X(0),Y(f(0)));g.lineTo(X(tm),Y(f(tm)));g.stroke()};
+  line(t=>v1*(t+m.h),W2.fhull);line(t=>v2*t,W2.hull);
+  g.fillStyle=W2.fhull;g.textAlign='left';g.fillText(`${W2.foe}`,X(tm*.5)+6,Y(v1*(tm*.5+m.h))-10);
+  g.fillStyle=W2.hull;g.fillText(`${W2.me}`,X(tm*.75)+4,Y(v2*tm*.75)+18);
+  const tx=X(m.t),ty=Y(v2*m.t);
+  g.setLineDash([6,5]);g.strokeStyle='#ffd166';g.lineWidth=1.8;g.beginPath();g.moveTo(tx,ty);g.lineTo(tx,H-B);g.moveTo(tx,ty);g.lineTo(L,ty);g.stroke();g.setLineDash([]);
+  g.fillStyle='#ffd166';g.beginPath();g.arc(tx,ty,7,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke();
+  g.textAlign=tx>W*.6?'right':'left';g.font='bold 14px sans-serif';
+  g.fillText(`追上！ ${fmt(m.t)}${m.tu}，${fmt(v2*m.t)}${m.du}`,tx+(tx>W*.6?-12:12),ty-12);
+  g.fillStyle='rgba(255,255,255,.7)';g.font='12px sans-serif';g.textAlign='left';g.fillText(`起點高度 ＝ 領先距離 ${fmt(v1*m.h)} ${m.du}`,L+6,Y(v1*m.h)-8);
+}
+function toHome(){S.mode='idle';M=null;bgmTheme('home');$('#village').hidden=true;$('#modal').hidden=true;$('#play').hidden=true;$('#home').hidden=false;buildHome();window.scrollTo({top:0})}
+$('#back').onclick=toHome;
+$('#endless').onclick=()=>start(0,true);
+$('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'🔇':'🔊'};
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&document.getElementById('mClose'))$('#modal').hidden=true});
+
+/* ===== 新手村 ===== */
+const COL={p:'#ff4d6d',c:'#38e8ff',g:'#ffd166',d:'#a8475f',r:'#5cff9d'};
+const VL=[
+{t:'① 求追上時間',max:165,u:'公里',rows:['海盜位置','我方位置','兩人差距'],
+ q:'海盜以 <b>30 公里／小時</b> 逃跑，<b>2 小時</b>後，我方以 <b>50 公里／小時</b> 出發追擊。我方出發後要幾小時追上？',
+ steps:[
+ {x:'海盜先出發 2 小時，已經跑到 30 × 2 ＝ <b>60 公里</b>的位置，而我方還在起點 0。兩人的<b>差距是 60 公里</b>。',sh:[{r:0,a:0,b:60,c:'p',l:'30×2＝60'},{id:'we0',r:1,txt:'我方還在起點 0',x:1,c:'c'},{id:'gap',r:2,a:0,b:60,c:'g',l:'差距 60'}]},
+ {x:'<b>1 小時後</b>：海盜再跑 30，到了 60＋30＝<b>90</b>；我方跑 50，到了 0＋50＝<b>50</b>。差距剩 90－50＝<b>40 公里</b>。（我方每小時比海盜多跑 50－30＝20）',sh:[{r:0,a:60,b:90,c:'p',l:'+30'},{id:'we0',r:1,a:0,b:50,c:'c',l:'+50'},{id:'gap',r:2,a:50,b:90,c:'g',l:'差距 40'}]},
+ {x:'<b>2 小時後</b>：海盜到 90＋30＝<b>120</b>；我方到 50＋50＝<b>100</b>。差距剩 120－100＝<b>20 公里</b>。',sh:[{r:0,a:90,b:120,c:'p',l:'+30'},{r:1,a:50,b:100,c:'g',l:'+50'},{id:'gap',r:2,a:100,b:120,c:'g',l:'差距 20'}]},
+ {x:'<b>3 小時後</b>：海盜到 120＋30＝<b>150</b>；我方到 100＋50＝<b>150</b>。兩人在同一個位置，差距 <b>0</b>，追上了！',sh:[{r:0,a:120,b:150,c:'p',l:'+30'},{r:1,a:100,b:150,c:'c',l:'+50'},{id:'gap',r:2,txt:'差距 0 ➜ 追上了！',x:100,c:'r'}]},
+ {x:'發現規律：差距 60 → 40 → 20 → 0，<b>每小時固定縮短 20</b>。所以 60 ÷ 20 ＝ <b>3（小時）</b>。 🎯',sh:[{id:'gap',r:2,txt:'60 → 40 → 20 → 0（每小時縮短 20）',x:30,c:'r'}]}],
+ f:'追上時間 ＝ （海盜速度 × 先出發時間）÷（我方速度 － 海盜速度）'},
+{t:'② 求追上地點',max:160,u:'公里',rows:['我方跑的','海盜跑的','先跑／追擊'],
+ q:'同上題（海盜 30、先跑 2 小時、我方 50）。我方在離出發點<b>幾公里</b>追上海盜？',
+ steps:[
+ {x:'先用上一課的方法算出追上時間是 3 小時。我方每小時跑 50 公里，跑 3 小時：50 × 3 ＝ <b>150 公里</b>。',sh:[{r:0,a:0,b:50,c:'c',l:'50'},{r:0,a:50,b:100,c:'g',l:'50'},{r:0,a:100,b:150,c:'c',l:'50'}]},
+ {x:'驗算：海盜一共跑了「先跑的 2 小時」＋「追擊的 3 小時」＝ 5 小時，30 × 5 ＝ 150 公里。兩條線段<b>一樣長</b>，所以真的在 <b>150 公里</b>處相遇！',sh:[{r:1,a:0,b:30,c:'d',l:'30'},{r:1,a:30,b:60,c:'d',l:'30'},{r:1,a:60,b:90,c:'p',l:'30'},{r:1,a:90,b:120,c:'p',l:'30'},{r:1,a:120,b:150,c:'p',l:'30'},{r:2,txt:'◀ 先跑 2 小時（60）',x:2,c:'p'},{r:2,txt:'追擊 3 小時（90） ▶',x:64,c:'g'}]}],
+ f:'追上地點 ＝ 我方速度 × 追上時間 （也等於 海盜速度 × 海盜總共跑的時間）'},
+{t:'③ 求我方速度',max:130,u:'公里',rows:['領先距離','追近過程','海盜 1小時','我方 1小時'],
+ q:'海盜以 <b>40 公里／小時</b> 逃跑，先跑 <b>3 小時</b>，我方出發後 <b>4 小時</b>剛好追上。我方速度是多少？',
+ steps:[
+ {x:'第一步：先求領先距離。40 × 3 ＝ <b>120 公里</b>。',sh:[{r:0,a:0,b:120,c:'p',l:'領先距離 40×3＝120'}]},
+ {x:'第二步：4 小時剛好把 120 公里追完，所以平均每小時拉近 120 ÷ 4 ＝ <b>30 公里</b>（速度差）。',sh:[{r:1,a:0,b:30,c:'g',l:'30'},{r:1,a:30,b:60,c:'c',l:'30'},{r:1,a:60,b:90,c:'g',l:'30'},{r:1,a:90,b:120,c:'c',l:'30'}]},
+ {x:'第三步：我方每小時比海盜多跑 30，海盜是 40，所以我方速度 ＝ 40 ＋ 30 ＝ <b>70 公里／小時</b>。 🎯',sh:[{r:2,a:0,b:40,c:'p',l:'40'},{r:3,a:0,b:40,c:'c',l:'40'},{r:3,a:40,b:70,c:'g',l:'多跑 30'}]}],
+ f:'我方速度 ＝ 海盜速度 ＋（領先距離 ÷ 追上時間）'},
+{t:'④ 求先出發時間',max:130,u:'公里',rows:['追近的距離','領先距離','海盜 1小時'],
+ q:'海盜 <b>40 公里／小時</b>，我方 <b>70 公里／小時</b>，我方出發後 <b>4 小時</b>剛好追上。海盜比我方早出發幾小時？',
+ steps:[
+ {x:'第一步：速度差 ＝ 70－40 ＝ 30。我方追了 4 小時，一共拉近 30 × 4 ＝ <b>120 公里</b>。',sh:[{r:0,a:0,b:30,c:'g',l:'30'},{r:0,a:30,b:60,c:'c',l:'30'},{r:0,a:60,b:90,c:'g',l:'30'},{r:0,a:90,b:120,c:'c',l:'30'}]},
+ {x:'第二步：拉近的 120 公里，正好就是海盜當初先跑的「領先距離」。',sh:[{r:1,a:0,b:120,c:'p',l:'領先距離 ＝ 120'}]},
+ {x:'第三步：海盜每小時跑 40，120 ÷ 40 ＝ <b>3 小時</b>。所以海盜比我方早出發 3 小時。 🎯',sh:[{r:2,a:0,b:40,c:'p',l:'1小時'},{r:2,a:40,b:80,c:'p',l:'2小時'},{r:2,a:80,b:120,c:'p',l:'3小時'}]}],
+ f:'先出發時間 ＝（速度差 × 追上時間）÷ 海盜速度'},
+{t:'⑤ 單位要換算',max:20,u:'海里',rows:['領先距離','追近過程'],
+ q:'海盜船 <b>24 節</b>（海里／小時），先出發 <b>45 分鐘</b>，我方 <b>36 節</b>。我方出發後<b>幾分鐘</b>追上？',
+ steps:[
+ {x:'小心！速度是「每<b>小時</b>」，時間卻是「<b>分鐘</b>」。先換算：45 分鐘 ÷ 60 ＝ <b>0.75 小時</b>。',sh:[{r:0,txt:'45分 ＝ 0.75 小時',x:1,c:'g'}]},
+ {x:'領先距離 ＝ 24 × 0.75 ＝ <b>18 海里</b>。速度差 ＝ 36－24 ＝ <b>12 節</b>。',sh:[{r:0,a:0,b:18,c:'p',l:'領先距離 18'}]},
+ {x:'每小時拉近 12 海里，所以追 18 海里：第 1 小時追 12，剩下 6 海里只要「半小時」。',sh:[{r:1,a:0,b:12,c:'g',l:'1 小時'},{r:1,a:12,b:18,c:'c',l:'0.5 小時'}]},
+ {x:'18 ÷ 12 ＝ 1.5 小時，換回分鐘：1.5 × 60 ＝ <b>90 分鐘</b>。 🎯 （最後記得把答案換成題目要的單位）',sh:[{r:1,txt:'1.5 小時 ＝ 90 分鐘',x:1.5,c:'r',up:1}]}],
+ f:'時間單位和速度單位要一致：分鐘 ÷ 60 ＝ 小時，算完再換回去'}
+];
+let vl=0,vs=0;
+function vsvg(L,cur){
+  const W=900,x0=130,pw=740,rh=62,H=L.rows.length*rh+34,X=u=>x0+u/L.max*pw;
+  let o=`<svg class="vsvg" viewBox="0 0 ${W} ${H}" font-family="PingFang TC,Noto Sans TC,Microsoft JhengHei,sans-serif"><line x1="${x0}" y1="6" x2="${x0}" y2="${H-14}" stroke="#fff" stroke-opacity=".35" stroke-dasharray="5 5"/><text x="${x0}" y="${H-2}" fill="#aab4e6" font-size="13" text-anchor="middle">起點 0（${L.u}）</text>`;
+  L.rows.forEach((n,i)=>{o+=`<text x="${x0-12}" y="${24+i*rh+20}" fill="#cfd7ff" font-size="15" font-weight="700" text-anchor="end">${n}</text>`;o+=`<line x1="${x0}" x2="${W-10}" y1="${24+i*rh+36}" y2="${24+i*rh+36}" stroke="#fff" stroke-opacity=".07"/>`});
+  const live=new Map();for(let i=0;i<=cur;i++)L.steps[i].sh.forEach((h,j)=>live.set(h.id||('s'+i+'_'+j),{h,i}));
+  live.forEach(({h,i})=>{
+    const y=24+h.r*rh,isNew=i===cur;
+    if(h.txt){o+=`<text x="${X(h.x)}" y="${y+(h.up?10:26)}" fill="${COL[h.c]}" font-size="17" font-weight="800">${h.txt}</text>`;return}
+    const x1=X(h.a)+1,w=X(h.b)-X(h.a)-2,fill=COL[h.c];
+    o+=`<rect x="${x1}" y="${y}" width="${w}" height="30" rx="7" fill="${fill}" fill-opacity="${h.c==='d'?.75:.92}" ${isNew?`stroke="#fff" stroke-width="2.5"`:''}/>`;
+    o+=`<text x="${x1+w/2}" y="${y+20}" fill="#04122b" font-size="${w<80?14:16}" font-weight="800" text-anchor="middle">${h.l}</text>`;
+    o+=`<text x="${X(h.b)}" y="${y+46}" fill="#aab4e6" font-size="12" text-anchor="middle">${fmt(h.b)}</text>`;
+    if(h.a===0&&!h.top)o+=`<text x="${X(0)+2}" y="${y+46}" fill="#aab4e6" font-size="12" text-anchor="middle"></text>`;
+  });
+  return o+'</svg>';
+}
+function renderVillage(){
+  const L=VL[vl];if(VA.lesson!==vl){VA.lesson=vl;vReset()}
+  $('#vtabs').innerHTML=VL.map((x,i)=>`<button class="tab ${i===vl?'on':''}" data-i="${i}">${x.t}</button>`).join('');
+  $('#vtabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{vl=+b.dataset.i;vs=0;renderVillage()});
+  $('#vq').innerHTML='📌 例題：'+L.q;
+  $('#vsvg').innerHTML=vsvg(L,vs);
+  $('#vtext').innerHTML=`<b>Step ${vs+1}／${L.steps.length}</b>　${L.steps[vs].x}`;
+  $('#vdots').innerHTML=L.steps.map((_,i)=>`<i class="${i<=vs?'on':''}"></i>`).join('');
+  $('#vprev').disabled=vs===0;
+  const last=vs===L.steps.length-1;
+  $('#vnext').textContent=last?(vl<VL.length-1?'下一課 ▶':'去闖關 🚀'):'下一步 ▶';
+  $('#vformula').innerHTML=last?`<div class="formula">📘 <b>公式卡</b>：${L.f}</div>`:'';
+}
+$('#vprev').onclick=()=>{if(vs>0){vs--;renderVillage()}};
+$('#vnext').onclick=()=>{
+  const L=VL[vl];
+  if(vs<L.steps.length-1){vs++;sfx.tick()}
+  else if(vl<VL.length-1){vl++;vs=0}
+  else{toHome();return}
+  renderVillage();
+};
+$('#goVillage').onclick=()=>{vl=0;vs=0;VA.lesson=-1;$('#home').hidden=true;$('#village').hidden=false;renderVillage();window.scrollTo({top:0})};
+
+/* 新手村：動態追擊 */
+const AN=[{v1:30,v2:50,h:2,u:'公里'},{v1:30,v2:50,h:2,u:'公里'},{v1:40,v2:70,h:3,u:'公里'},{v1:40,v2:70,h:3,u:'公里'},{v1:24,v2:36,h:.75,u:'海里',min:1}];
+const vc=$('#vcv'),vg=vc.getContext('2d');
+let VA={hold:0,held:0,hh:0,holdN:0,T:-AN[0].h,play:false,done:false,last:0,flash:0,parts:[]};
+function vReset(){const a=AN[vl];VA.T=-a.h;VA.play=false;VA.done=false;VA.parts=[];VA.hold=0;VA.held=0;VA.hh=0;a.t=a.v1*a.h/(a.v2-a.v1);const sc=$('#vscrub');sc.min=-a.h;sc.max=a.t;sc.value=-a.h;$('#vplay').textContent='▶ 播放追擊'}
+function vship(x,y,col,emo){
+  vg.save();vg.translate(x,y);vg.shadowColor=col;vg.shadowBlur=16;vg.fillStyle=col;
+  vg.beginPath();vg.moveTo(30,0);vg.lineTo(0,-12);vg.lineTo(-22,-9);vg.lineTo(-15,0);vg.lineTo(-22,9);vg.lineTo(0,12);vg.closePath();vg.fill();
+  vg.shadowBlur=0;vg.fillStyle='rgba(255,255,255,.88)';vg.beginPath();vg.ellipse(5,0,9,4.5,0,0,7);vg.fill();
+  vg.font='24px serif';vg.textAlign='center';vg.fillText(emo,2,-18);vg.restore();
+}
+function vdraw(){
+  const late=[];
+  const a=AN[vl],W=900,H=250,t=a.t,T=VA.T,d=a.v2-a.v1,D=a.v2*t;
+  const X=p=>70+p/D*(W-190),yp=78,yc=158;
+  let g=vg.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1a1650');g.addColorStop(1,'#0a0d2c');vg.fillStyle=g;vg.fillRect(0,0,W,H);
+  const pir=T>=-a.h?a.v1*(T+a.h):0,cha=T>0?a.v2*T:0,gap=pir-cha;
+  // 軌道
+  vg.lineWidth=2;vg.strokeStyle='rgba(255,255,255,.18)';vg.setLineDash([8,8]);[yp,yc].forEach(y=>{vg.beginPath();vg.moveTo(50,y+14);vg.lineTo(W-30,y+14);vg.stroke()});vg.setLineDash([]);
+  vg.lineWidth=5;vg.lineCap='round';
+  vg.strokeStyle='rgba(255,77,109,.75)';vg.beginPath();vg.moveTo(X(0),yp+14);vg.lineTo(X(pir),yp+14);vg.stroke();
+  vg.strokeStyle='rgba(56,232,255,.75)';vg.beginPath();vg.moveTo(X(0),yc+14);vg.lineTo(X(cha),yc+14);vg.stroke();
+  // 起點
+  vg.fillStyle='#fff';vg.fillRect(X(0)-1,yp-20,3,yc-yp+50);vg.font='700 14px sans-serif';vg.textAlign='center';vg.fillText('🚩 起點',X(0),yc+46);
+  // 每小時刻度（我方）
+  for(let n=1;n<=Math.ceil(t);n++){if(n>t+.001)break;const px=X(a.v2*n);if(T>=n-.001){vg.fillStyle='#ffd166';vg.beginPath();vg.arc(px,yc+14,5,0,7);vg.fill();vg.font='700 13px sans-serif';vg.fillText(`第${n}小時`,px,yc+38)}}
+  // 距離差線段
+  if(gap>0.001){
+    const x1=X(cha),x2=X(pir),ym=(yp+yc)/2+14;
+    vg.strokeStyle='#ffd166';vg.lineWidth=4;vg.beginPath();vg.moveTo(x1,ym);vg.lineTo(x2,ym);vg.stroke();
+    vg.beginPath();vg.moveTo(x1,ym-9);vg.lineTo(x1,ym+9);vg.moveTo(x2,ym-9);vg.lineTo(x2,ym+9);vg.stroke();
+    vg.fillStyle='#ffd166';vg.font='800 18px sans-serif';vg.textAlign='center';vg.fillText(`距離 ${fmt(gap)} ${a.u}`,(x1+x2)/2,ym-14);
+  }
+  if(VA.hold>0){
+    const pulse=.5+.5*Math.sin(performance.now()/180),x1=X(cha),x2=X(pir),ym=(yp+yc)/2+14,n=VA.holdN;
+    if(n===0){vg.fillStyle=`rgba(255,209,102,${.12+.12*pulse})`;vg.fillRect(X(0),yp-6,x2-X(0),yc-yp+40)}
+    vg.strokeStyle='#ffd166';vg.lineWidth=3+pulse*3;vg.beginPath();vg.moveTo(x1,ym);vg.lineTo(x2,ym);vg.stroke();
+    vg.fillStyle='rgba(0,0,0,.6)';vg.fillRect(W/2-380,6,760,46);vg.strokeStyle='#ffd166';vg.lineWidth=2;vg.strokeRect(W/2-380,6,760,46);
+    vg.fillStyle='#ffd166';vg.textAlign='center';vg.font='900 20px sans-serif';
+    const ask=n===1,ans=false;
+    vg.fillText(n===0?`⏰ ${a.min?fmt(a.h*60)+' 分鐘':a.h+' 小時'}到了！海盜已領先 ${fmt(gap)} ${a.u}，我方才要出發`:ask?`⏱ 追了 1 小時：距離 ${fmt(gap+d)} → ${fmt(gap)} ${a.u}，縮短了 ${fmt(d)}！`:ans?`💡 因為我方 1 小時跑 ${a.v2}，海盜只跑 ${a.v1}，多跑了 ${fmt(d)} ${a.u}`:`⏱ 追了 ${n} 小時：距離 ${fmt(gap+d)} → ${fmt(gap)} ${a.u}，又縮短了 ${fmt(d)}！`,W/2,36);
+    if(ask)late.push(()=>{vg.textAlign='center';vg.fillStyle='rgba(8,10,40,.95)';vg.fillRect(W/2-330,196,660,46);vg.strokeStyle='#5cff9d';vg.lineWidth=3;vg.strokeRect(W/2-330,196,660,46);vg.fillStyle='#5cff9d';vg.font='900 24px sans-serif';vg.fillText('❓ 為什麼縮短了 '+fmt(d)+' '+a.u+'？想一想…',W/2,228)});
+    if(ans)late.push(()=>{const bx=190,sc=(W-bx-120)/a.v2;vg.fillStyle='#0a0d2c';vg.fillRect(20,172,W-40,72);
+      vg.textAlign='right';vg.fillStyle='#cfd7ff';vg.font='700 14px sans-serif';vg.fillText('海盜 1 小時',bx-10,196);vg.fillText('我方 1 小時',bx-10,226);
+      vg.fillStyle='#ff4d6d';vg.fillRect(bx,182,a.v1*sc,20);vg.fillStyle='#38e8ff';vg.fillRect(bx,212,a.v1*sc,20);vg.fillStyle='#ffd166';vg.fillRect(bx+a.v1*sc,212,d*sc,20);
+      vg.fillStyle='#04122b';vg.textAlign='center';vg.font='800 14px sans-serif';vg.fillText(String(a.v1),bx+a.v1*sc/2,197);vg.fillText(String(a.v1),bx+a.v1*sc/2,227);vg.fillText('多跑 '+fmt(d),bx+(a.v1+d/2)*sc,227);
+      vg.strokeStyle='rgba(255,255,255,.6)';vg.setLineDash([4,4]);vg.lineWidth=1.5;vg.beginPath();vg.moveTo(bx+a.v1*sc,178);vg.lineTo(bx+a.v1*sc,236);vg.stroke();vg.setLineDash([]);
+      vg.textAlign='left';vg.fillStyle='#ffd166';vg.font='800 15px sans-serif';vg.fillText(`${a.v2} － ${a.v1} ＝ ${fmt(d)}`,bx+a.v2*sc+10,227)});
+  }
+  vship(X(pir),yp,'#ff4d6d','🦹');vship(X(cha),yc,'#38e8ff','🤠');
+  vg.font='700 13px sans-serif';vg.textAlign='center';vg.fillStyle='#ffd0d8';vg.fillText('海盜',X(pir),yp+36);vg.fillStyle='#d6fbff';vg.fillText('我方',X(cha),yc+66-12);
+  // 噴焰與粒子
+  if(VA.play){if(T<t)VA.parts.push({x:X(pir)-26,y:yp+(Math.random()-.5)*8,vx:-2-Math.random()*2,vy:0,l:1,c:'#ff4d6d',r:3,d:.06});if(T>0&&T<t)VA.parts.push({x:X(cha)-22,y:yc+(Math.random()-.5)*8,vx:-2-Math.random()*2,vy:0,l:1,c:'#38e8ff',r:3,d:.06})}
+  VA.parts=VA.parts.filter(p=>p.l>0);VA.parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.l-=p.d;vg.globalAlpha=Math.max(p.l,0);vg.fillStyle=p.c;vg.beginPath();vg.arc(p.x,p.y,p.r,0,7);vg.fill()});vg.globalAlpha=1;
+  // HUD
+  if(T<t-.0001&&!(VA.hold>0)){vg.fillStyle='rgba(0,0,0,.45)';vg.fillRect(10,8,420,34);}vg.textAlign='left';vg.fillStyle='#fff';vg.font='800 17px sans-serif';
+  const tm=T<0?`海盜先跑中… 已跑 ${fmt(T+a.h)} 小時`:`我方出發後 ${fmt(T)} 小時${a.min?`（${fmt(T*60)} 分鐘）`:''}`;
+  if(T<t-.0001&&!(VA.hold>0))vg.fillText('⏱ '+tm,18,31);
+  if(T>=t-.0001){const k=VA.flash=Math.min(VA.flash+.05,1);vg.textAlign='center';vg.fillStyle='#5cff9d';vg.font=`900 ${22+k*6}px sans-serif`;vg.fillText(`🎯 追上了！在 ${fmt(D)} ${a.u} 處，用了 ${fmt(t)} 小時${a.min?`（${fmt(t*60)} 分鐘）`:''}`,W/2,40+0);}
+  else VA.flash=0;
+  late.forEach(f=>f());
+}
+function vloop(now){
+  requestAnimationFrame(vloop);
+  const dt=Math.min((now-(VA.last||now))/1000,.1);VA.last=now;
+  if($('#village').hidden)return;
+  const a=AN[vl];
+  if(VA.play){
+    if(VA.hold>0){VA.hold-=dt;if(VA.hold<=0)sfx.go()}
+    else{const nt=VA.T+dt*(a.h+a.t)/8;
+      if(VA.T<-1e-9&&nt>=0&&!VA.held){VA.T=0;VA.held=1;VA.hold=3;VA.holdN=0;sfx.tick()}
+      else{const nh=VA.hh+1;
+        if(VA.T>=0&&VA.T<nh&&nt>=nh&&nh<a.t-1e-9){VA.T=nh;VA.hh=nh;VA.hold=nh===1?5:2.6;VA.holdN=nh;sfx.tick()}
+        else VA.T=nt}}
+    if(VA.T>=a.t){VA.T=a.t;VA.play=false;VA.done=true;$('#vplay').textContent='↻ 再看一次';if(!VA.boomed){VA.boomed=1;sfx.ok()}}
+    $('#vscrub').value=VA.T;
+  }
+  vdraw();
+}
+$('#vplay').onclick=()=>{const a=AN[vl];if(VA.done||VA.T>=a.t-.001){VA.T=-a.h;VA.done=false;VA.held=0;VA.hold=0;VA.hh=0}else if(VA.T<-a.h*0.001+0&&VA.T<0)VA.held=0;VA.boomed=0;VA.play=!VA.play;$('#vplay').textContent=VA.play?'⏸ 暫停':'▶ 繼續';if(VA.play)sfx.go()};
+$('#vscrub').oninput=e=>{VA.play=false;VA.hold=0;VA.T=parseFloat(e.target.value);VA.held=VA.T>=0?1:0;VA.hh=Math.max(0,Math.floor(VA.T+1e-9));VA.done=VA.T>=AN[vl].t;$('#vplay').textContent=VA.done?'↻ 再看一次':'▶ 繼續'};
+requestAnimationFrame(vloop);
+
+$('#vback').onclick=toHome;
+
+/* ===== BGM：冒險風格程式合成配樂（無需音檔）===== */
+const BGM={on:true,timer:null,next:0,step:0,gain:null,noise:null,bpm:124};
+try{if(localStorage.getItem('chaser-bgm')==='off')BGM.on=false}catch(e){}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+const E16=[0,2,4,6,8,10,12,14];
+const THEMES={
+ home:{bpm:124,ch:[[57,60,64],[53,57,60],[55,60,64],[55,59,62],[57,60,64],[53,57,60],[55,59,62],[57,60,64]],root:[45,41,48,43,45,41,43,45],
+  mel:[null,null,null,null,[76,0,0,76,0,74,72,0,74,0,0,72,0,69,0,0],[72,0,0,72,0,69,72,0,74,0,0,72,0,0,69,0],[74,0,0,74,0,79,76,0,74,0,0,72,0,74,0,0],[76,0,74,72,0,69,0,0,76,0,0,0,0,0,0,0]],
+  kick:[0,8],kv:.9,snare:[4,12],sv:.32,shp:1500,hat:E16,hv:.08,
+  bass:{steps:E16,oct:[6,14],wave:'sawtooth',lp:420,vol:.32,len:1.8},arp:{idx:[0,1,2,1],oct:12,wave:'triangle',vol:.13,len:1.4,lp:2600},pad:{wave:'triangle',vol:.07,lp:1200},lead:{wave:'square',vol:.10,lp:2400,len:2.6}},
+ desert:{bpm:100,ch:[[57,62,65],[57,62,65],[58,63,67],[55,60,64],[57,62,65],[57,62,65],[58,63,67],[55,60,64]],root:[38,38,39,36,38,38,39,36],
+  mel:[[0,0,0,0,74,0,75,0,78,0,0,0,75,0,74,0],[74,0,0,75,78,0,79,0,78,0,75,0,74,0,0,0],[75,0,0,0,79,0,78,0,75,0,74,0,0,0,0,0],[72,0,74,0,75,0,74,0,72,0,0,0,69,0,0,0],
+       [74,0,75,0,78,0,81,0,79,0,78,0,75,0,74,0],[81,0,0,82,81,0,79,0,78,0,0,0,75,0,74,0],[75,0,78,0,79,0,81,0,82,0,81,0,79,0,78,0],[74,0,0,0,0,0,0,0,74,0,75,0,74,0,0,0]],
+  kick:[0,6,10],kv:.85,snare:[4,12,14],sv:.2,shp:3000,hat:E16,hv:.04,
+  bass:{steps:[0,3,6,8,11,14],wave:'triangle',lp:600,vol:.34,len:2},arp:{idx:[0,2,1,2],oct:12,wave:'triangle',vol:.11,len:1.1,lp:3200},pad:{wave:'triangle',vol:.05,lp:1000},lead:{wave:'sawtooth',vol:.06,lp:1700,len:3}},
+ space:{bpm:112,ch:[[52,55,59],[48,52,55],[55,59,62],[50,54,57],[52,55,59],[48,52,55],[50,54,57],[52,55,59]],root:[40,36,43,38,40,36,38,40],
+  mel:[null,null,[0,0,0,0,0,0,0,0,79,0,0,0,76,0,0,0],[74,0,0,0,0,0,0,0,76,0,0,0,0,0,0,0],[83,0,0,0,0,0,79,0,0,0,76,0,0,0,0,0],[84,0,0,0,0,0,79,0,0,0,0,0,76,0,0,0],[81,0,0,0,78,0,0,0,74,0,0,0,0,0,0,0],[76,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
+  kick:[0,8],kv:.7,snare:[12],sv:.18,shp:2000,hat:[2,6,10,14],hv:.07,
+  bass:{steps:E16,wave:'square',lp:380,vol:.2,len:1.6},arp:{idx:[0,1,2,1,2,1,0,1],oct:24,wave:'sine',vol:.09,len:1.6,lp:4000},pad:{wave:'sawtooth',vol:.05,lp:700},lead:{wave:'sine',vol:.13,lp:3000,len:6}},
+ ocean:{bpm:92,ch:[[62,66,69],[57,61,64],[59,62,66],[55,59,62],[62,66,69],[57,61,64],[55,59,62],[57,61,64]],root:[38,33,35,31,38,33,31,33],
+  mel:[[0,0,0,0,0,0,0,0,81,0,0,0,78,0,0,0],[76,0,0,0,0,0,0,0,73,0,0,0,76,0,0,0],[78,0,0,0,0,0,83,0,0,0,81,0,0,0,0,0],[79,0,0,0,76,0,0,0,74,0,0,0,0,0,0,0],
+       [81,0,0,0,0,0,83,0,86,0,0,0,83,0,0,0],[85,0,0,0,81,0,0,0,76,0,0,0,73,0,0,0],[79,0,0,0,83,0,0,0,81,0,0,0,79,0,0,0],[76,0,0,0,73,0,0,0,0,0,0,0,0,0,0,0]],
+  kick:[0,8],kv:.45,snare:[],sv:0,shp:2000,hat:[],hv:0,
+  bass:{steps:[0,6,8,14],wave:'sine',lp:null,vol:.42,len:3},arp:{idx:[0,2,1,2,2,1,0,1],oct:12,wave:'sine',vol:.10,len:1.2,lp:null,glide:1,steps:E16},pad:{wave:'triangle',vol:.08,lp:1500},lead:{wave:'triangle',vol:.10,lp:3000,len:3.5}}
+};
+BGM.theme='home';
+function bgmCtx(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();
+  if(!BGM.gain){BGM.gain=AC.createGain();BGM.gain.gain.value=0;BGM.gain.connect(AC.destination);
+    const n=AC.sampleRate*0.5,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;BGM.noise=b}
+  return AC}
+function bOsc(f,type,t,dur,vol,lp,f2){
+  const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  if(lp){const l=AC.createBiquadFilter();l.type='lowpass';l.frequency.value=lp;o.connect(l);l.connect(g)}else o.connect(g);
+  g.connect(BGM.gain);o.start(t);o.stop(t+dur+0.05)}
+function bNoise(t,dur,vol,hp){
+  const s=AC.createBufferSource(),g=AC.createGain(),f=AC.createBiquadFilter();s.buffer=BGM.noise;f.type='highpass';f.frequency.value=hp;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);s.connect(f);f.connect(g);g.connect(BGM.gain);s.start(t);s.stop(t+dur+0.02)}
+function bgmStep(step,t){
+  const C=THEMES[BGM.theme],bar=Math.floor(step/16)%8,st=step%16,sd=60/C.bpm/4,ch=C.ch[bar];
+  if(C.kick.includes(st))bOsc(150,'sine',t,0.18,C.kv,null,45);
+  if(C.snare.includes(st))bNoise(t,0.14,C.sv,C.shp);
+  if(C.hat.includes(st))bNoise(t,0.04,C.hv,7000);
+  const B=C.bass;if(B.steps.includes(st))bOsc(mf(C.root[bar]+((B.oct&&B.oct.includes(st))?12:0)),B.wave,t,sd*B.len,B.vol,B.lp);
+  const A=C.arp;if(!A.steps||A.steps.includes(st)){const f=mf(ch[A.idx[st%A.idx.length]]+A.oct);bOsc(f,A.wave,t,sd*A.len,A.vol,A.lp,A.glide?f*1.12:undefined)}
+  if(st===0)ch.forEach(m=>bOsc(mf(m),C.pad.wave,t,sd*15.5,C.pad.vol,C.pad.lp));
+  const mel=C.mel[bar];if(mel&&mel[st])bOsc(mf(mel[st]),C.lead.wave,t,sd*C.lead.len,C.lead.vol,C.lead.lp);
+}
+function bgmTheme(name){
+  if(BGM.theme===name)return;
+  BGM.theme=name;BGM.bpm=THEMES[name].bpm;BGM.step=0;
+  if(BGM.timer&&AC){const g=BGM.gain.gain;g.cancelScheduledValues(AC.currentTime);g.setTargetAtTime(0,AC.currentTime,0.05);BGM.next=AC.currentTime+0.5;g.setTargetAtTime(0.26,AC.currentTime+0.45,0.3)}
+}
+function bgmSched(){
+  const sd=60/BGM.bpm/4;
+  if(!AC)return;if(BGM.next<AC.currentTime-0.1)BGM.next=AC.currentTime+0.05;while(BGM.next<AC.currentTime+0.2){bgmStep(BGM.step,BGM.next);BGM.next+=sd;BGM.step=(BGM.step+1)%128}
+}
+function bgmStart(){
+  if(!BGM.on||BGM.timer)return;
+  try{bgmCtx();BGM.bpm=THEMES[BGM.theme].bpm;BGM.next=AC.currentTime+0.08;BGM.timer=setInterval(bgmSched,40);
+    BGM.gain.gain.cancelScheduledValues(AC.currentTime);BGM.gain.gain.setTargetAtTime(0.26,AC.currentTime,0.4)}catch(e){}
+}
+function bgmStop(){
+  if(!BGM.timer)return;clearInterval(BGM.timer);BGM.timer=null;
+  try{BGM.gain.gain.setTargetAtTime(0,AC.currentTime,0.12)}catch(e){}
+}
+function bgmUI(){const b=$('#bgmBtn');b.textContent=BGM.on?'🎵':'🔇';b.title=BGM.on?'關閉背景音樂':'開啟背景音樂';b.style.opacity=BGM.on?1:.6}
+$('#bgmBtn').onclick=e=>{e.stopPropagation();BGM.on=!BGM.on;try{localStorage.setItem('chaser-bgm',BGM.on?'on':'off')}catch(x){}BGM.on?bgmStart():bgmStop();bgmUI()};
+/* 手機解鎖：iOS/Android 需在觸控手勢內喚醒音訊，並繞過 iPhone 靜音鍵 */
+function silentWav(){const n=4000,b=new Uint8Array(44+n),v=new DataView(b.buffer);
+  const w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)};
+  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
+  for(let i=0;i<n;i++)b[44+i]=128;return new Blob([b],{type:'audio/wav'})}
+function unlockAudio(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  try{bgmCtx();const sb=AC.createBuffer(1,1,22050),ss=AC.createBufferSource();ss.buffer=sb;ss.connect(AC.destination);ss.start(0)}catch(e){}
+  try{if(!unlockAudio.el){const a=new Audio(URL.createObjectURL(silentWav()));a.loop=true;a.volume=.01;a.setAttribute('playsinline','');unlockAudio.el=a}
+    unlockAudio.el.play().catch(()=>{})}catch(e){}
+  bgmStart();
+}
+['touchend','click','pointerup','keydown'].forEach(ev=>addEventListener(ev,unlockAudio,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden){bgmStop();try{unlockAudio.el&&unlockAudio.el.pause()}catch(e){}}else{if(AC&&AC.state!=='running')AC.resume();bgmStart();try{unlockAudio.el&&unlockAudio.el.play().catch(()=>{})}catch(e){}}});
+bgmUI();
+
+buildHome();
+window.__game={gen,LV,start,get M(){return M},launch,get S(){return S}};
+</script>
+</body>
+</html>
