@@ -517,6 +517,12 @@ body[data-scene="hub"] .bg-cinema-vignette {
   border-color: rgba(148, 163, 184, 0.45);
   color: #CBD5E1;
 }
+.btn-audio.needs-unlock {
+  border-color: var(--amber);
+  color: var(--amber);
+  box-shadow: 0 0 12px rgba(255, 184, 0, 0.35);
+  animation: glowPulse 1.4s ease-in-out infinite alternate;
+}
 .btn-icon { width: 34px; height: 32px; padding: 0; }
 .btn-back { background: rgba(20, 31, 54, 0.92); border-color: rgba(0, 240, 255, 0.46); }
 .btn-skip {
@@ -2249,6 +2255,282 @@ body[data-env="st9_galaxy"] .bg-cinema-vignette {
   .hud-btn { padding: 5px 8px; font-size: 0.78rem; }
 }
 
+/* ========== EX 108 課綱・指對一體特訓列與互動視覺元件 ========== */
+.ex-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.22), rgba(7, 13, 28, 0.76), rgba(0, 240, 255, 0.16));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(168, 85, 247, 0.5);
+  border-left: 3px solid var(--amber);
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+.ex-strip-badge {
+  font-family: var(--display);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ex-strip-btns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.ex-pill-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 4px;
+  background: rgba(11, 18, 35, 0.84);
+  border: 1px solid rgba(192, 132, 252, 0.42);
+  color: #F8FAFC;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ex-pill-btn b { font-family: var(--display); font-size: 0.72rem; color: var(--amber); flex-shrink: 0; }
+.ex-pill-btn span { overflow: hidden; text-overflow: ellipsis; }
+.ex-pill-btn:hover { border-color: var(--cyan); background: rgba(0, 240, 255, 0.16); transform: translateY(-1px); }
+.ex-pill-btn.cleared { border-color: rgba(16, 185, 129, 0.65); }
+.ex-pill-new { margin-left: auto; font-family: var(--display); font-size: 0.62rem; color: #050811; background: var(--cyan); padding: 1px 5px; border-radius: 2px; flex-shrink: 0; }
+.ex-pill-stars { margin-left: auto; color: var(--amber); font-size: 0.78rem; letter-spacing: 1px; flex-shrink: 0; }
+
+.ex-tri-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+.ex-term-card {
+  background: rgba(7, 13, 28, 0.84);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 6px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+.ex-term-card.lit { border-color: var(--cyan); box-shadow: 0 0 14px rgba(0, 240, 255, 0.22); }
+.ex-term-card.done { border-color: var(--emerald); background: rgba(6, 48, 38, 0.56); }
+.ex-term-kicker { font-family: var(--display); font-size: 0.68rem; color: #94A3B8; letter-spacing: 0.1em; }
+.ex-term-raw { font-family: var(--mono); font-size: 1.48rem; font-weight: 900; color: #FFFFFF; }
+.ex-term-arrow { font-family: var(--mono); font-size: 0.92rem; font-weight: 800; color: var(--amber); }
+.ex-term-pow { font-family: var(--mono); font-size: 1.28rem; font-weight: 900; color: var(--cyan); }
+.ex-term-pow strong { color: var(--amber); font-size: 1.45rem; }
+.ex-term-note { font-size: 0.78rem; color: #CBD5E1; line-height: 1.35; }
+.ex-term-val { margin-top: 2px; padding: 3px 12px; border-radius: 3px; background: rgba(16, 185, 129, 0.24); border: 1px solid var(--emerald); color: #6EE7B7; font-family: var(--mono); font-size: 1.12rem; font-weight: 900; }
+.ex-sum-bar {
+  margin-top: 10px;
+  padding: 8px 14px;
+  border-radius: 4px;
+  background: rgba(255, 184, 0, 0.14);
+  border: 1px solid rgba(255, 184, 0, 0.6);
+  color: #FEF3C7;
+  font-family: var(--mono);
+  font-size: 1.04rem;
+  font-weight: 800;
+  text-align: center;
+}
+.ex-sum-bar strong { color: var(--amber); }
+.ex-hero-expr {
+  font-family: var(--mono);
+  font-size: 2.35rem;
+  font-weight: 900;
+  color: var(--amber);
+  text-align: center;
+  padding: 28px 12px 12px;
+  text-shadow: 0 0 22px rgba(255, 184, 0, 0.45);
+}
+.ex-hero-sub { font-size: 0.96rem; color: #BAE6FD; text-align: center; padding-bottom: 16px; font-weight: 700; }
+.ex-mersenne-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 8px; }
+.ex-m-box {
+  background: rgba(6, 12, 28, 0.84);
+  border: 1px solid rgba(0, 240, 255, 0.42);
+  border-radius: 6px;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.ex-m-box.done { border-color: var(--amber); box-shadow: 0 0 20px rgba(255, 184, 0, 0.24); }
+.ex-m-big { font-family: var(--mono); font-size: 1.85rem; font-weight: 900; color: #FFFFFF; }
+
+/* ========== 超頻賺晶核 2.0 鷹架提示 ＋ 3 步演算階梯 ========== */
+.dojo-hint-bar {
+  width: 100%;
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.dojo-hint-chips {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dojo-hint-chip {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(192, 132, 252, 0.52);
+  border-left: 3px solid var(--amber);
+  border-radius: 4px;
+  padding: 7px 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #F5F3FF;
+}
+.dojo-hint-chip b { font-family: var(--display); color: var(--amber); margin-right: 8px; font-size: 0.78rem; }
+.dojo-retry-tag {
+  display: inline-block;
+  align-self: center;
+  padding: 4px 12px;
+  border-radius: 3px;
+  background: rgba(0, 240, 255, 0.18);
+  border: 1px solid var(--cyan);
+  color: #E0F2FE;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+.dojo-banner {
+  flex-direction: column;
+  align-items: stretch !important;
+  gap: 10px !important;
+}
+.dojo-banner-main { display: flex; flex-direction: column; gap: 8px; }
+.dojo-banner-head { font-size: 0.98rem; font-weight: 900; color: var(--amber); }
+.dojo-steps-ladder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.dojo-step-card {
+  background: rgba(5, 10, 22, 0.86);
+  border: 1px solid rgba(0, 240, 255, 0.34);
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+.dojo-step-card span { display: block; font-family: var(--display); font-size: 0.66rem; color: var(--cyan); margin-bottom: 3px; letter-spacing: 0.08em; }
+.dojo-step-card p { font-size: 0.82rem; color: #E2E8F0; line-height: 1.42; font-weight: 700; }
+.dojo-banner-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+
+/* ========== 完整手機版響應式自適應排版（iPhone / Android 390×844 與平板完美觸控！） ========== */
+@media (max-width: 860px) {
+  html, body { overflow-x: hidden; overflow-y: auto; height: auto; min-height: 100%; }
+  .screen {
+    height: auto;
+    min-height: 100dvh;
+    padding: calc(8px + env(safe-area-inset-top)) 10px calc(18px + env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+  .hud-bar {
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    gap: 7px;
+  }
+  .brand-emblem { width: 34px; height: 34px; }
+  .brand-title { font-size: 0.96rem; }
+  .hud-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .hud-btn { padding: 6px 9px; font-size: 0.76rem; min-height: 34px; }
+  .btn-audio { min-width: auto; max-width: none; }
+  .play-left { width: 100%; flex-wrap: wrap; gap: 6px; }
+  .mission-title { font-size: 0.94rem; white-space: normal; }
+  .beat-dots { width: 100%; justify-content: center; }
+
+  /* EX 108 課綱列在手機改直排觸控條 */
+  .ex-strip { flex-direction: column; align-items: stretch; gap: 6px; padding: 8px 10px; }
+  .ex-strip-btns { grid-template-columns: 1fr; gap: 6px; }
+  .ex-pill-btn { padding: 8px 10px; min-height: 38px; font-size: 0.82rem; }
+
+  /* 首頁 4 章星圖改單欄垂直捲動 */
+  .act-grid { grid-template-columns: 1fr; grid-template-rows: auto; gap: 10px; }
+  .act-banner { height: auto; min-height: 68px; padding: 10px 12px; }
+  .act-name-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .act-sub { font-size: 0.74rem; white-space: normal; }
+  .stage-btn-row { grid-template-columns: 1fr; gap: 7px; padding: 10px; }
+  .stage-tile { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; text-align: left; }
+  .tile-math { display: none; }
+
+  /* 遊戲遙測條改兩列，零擠壓、道具大按鈕好點 */
+  .telemetry-strip {
+    flex-wrap: wrap;
+    padding: 7px 10px;
+    gap: 6px 10px;
+    font-size: 0.72rem;
+  }
+  .tele-crisis { width: 100%; white-space: normal; font-size: 0.72rem; }
+  .tele-meter { flex: 1; }
+  .gadget-belt { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .gadget-btn { justify-content: center; min-height: 36px; padding: 6px 4px; font-size: 0.74rem; }
+
+  /* 遊戲主舞台自適應直向堆疊 */
+  .play-stage { flex: none; padding: 6px 0; gap: 10px; overflow: visible; }
+  .hud-corner { display: none; }
+  .sticker-strip { flex-wrap: wrap; gap: 6px; }
+  .sticker-pill { font-size: 0.76rem; padding: 5px 10px; }
+  .sim-shell, .reactor-board, .translate-board, .radar-split, .tank-split, .keypad-arena, .trap-cards-row, .ex-tri-grid, .ex-mersenne-grid, .bridge-wrap {
+    grid-template-columns: 1fr !important;
+    flex-direction: column !important;
+    gap: 10px;
+  }
+  .sim-header { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .sim-side-card { width: 100%; }
+  .trans-arrow { transform: rotate(90deg); font-size: 1.4rem; }
+  .ruler-ticks { grid-template-columns: repeat(2, 1fr) !important; gap: 8px; }
+  .domino-row { flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .eq-big { font-size: 1.55rem !important; word-break: break-word; }
+  .ex-hero-expr { font-size: 1.45rem; padding: 14px 6px 8px; }
+  .ex-m-big { font-size: 1.35rem; }
+  .action-dock { flex-wrap: wrap; gap: 8px; }
+  .tac-btn { width: 100%; min-height: 48px; font-size: 0.98rem; padding: 10px 14px; }
+  .choice-card-btn { flex: 1 1 30%; min-width: 96px; min-height: 54px; font-size: 1.15rem; padding: 10px 8px; }
+  .comms-bar { padding: 8px 10px; gap: 10px; }
+  .comms-portrait { width: 48px; height: 48px; }
+  .comms-text { font-size: 0.88rem; line-height: 1.42; }
+
+  /* 超頻道場手機版 */
+  .dojo-stage { padding: 10px 4px; gap: 12px; justify-content: flex-start; }
+  .dojo-q-card { font-size: 1.12rem; padding: 16px 14px; }
+  .dojo-options { grid-template-columns: 1fr; gap: 10px; }
+  .dojo-opt { min-height: 54px; font-size: 1.05rem; padding: 12px; }
+  .dojo-steps-ladder { grid-template-columns: 1fr; }
+  .dojo-banner-actions { width: 100%; flex-direction: column; }
+
+  /* 彈窗、開場影片、VN 過場手機版 */
+  .modal-panel { padding: 16px 14px; max-height: 90dvh; overflow-y: auto; }
+  .armory-grid { grid-template-columns: 1fr; }
+  .armory-lore-box { flex-direction: column; text-align: center; }
+  .teacher-inputs { flex-direction: column; width: 100%; }
+  .teacher-inputs input { width: 100%; }
+  .cinema-bar { padding: 10px 12px; }
+  .cinema-rec { font-size: 0.68rem; gap: 6px; }
+  .cinema-sub-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .cinema-subtitle { font-size: 0.96rem; line-height: 1.48; }
+  .ctr-main { font-size: 1.7rem; }
+  .story-console { flex-direction: column; align-items: center; gap: 10px; padding: 0 12px 14px; }
+  .story-portrait-frame { width: 112px; height: 112px; }
+  .story-dialogue-box { width: 100%; padding: 14px; min-height: 120px; }
+  .story-line-text { font-size: 0.98rem; }
+  .fx-pop { top: calc(10px + env(safe-area-inset-top)); bottom: auto; right: 10px; left: 10px; text-align: center; white-space: normal; font-size: 0.82rem; }
+}
+
 </style>
 </head>
 <body data-scene="hub" data-act="0">
@@ -2357,6 +2639,12 @@ body[data-env="st9_galaxy"] .bg-cinema-vignette {
         </button>
       </div>
     </header>
+
+    <!-- EX 108 課綱・指對一體特訓列（一鍵直達分數指數／指數律／梅森質數 3 大段考實戰關） -->
+    <div class="ex-strip" id="ex-strip">
+      <div class="ex-strip-badge">EX // 108 課綱指對一體</div>
+      <div class="ex-strip-btns" id="ex-strip-btns"></div>
+    </div>
 
     <main class="act-grid" id="world-grid">
       <!-- JS 動態生成 4 大章節 × 3 道任務節點 -->
@@ -2492,10 +2780,23 @@ body[data-env="st9_galaxy"] .bg-cinema-vignette {
       <span class="hud-corner c-bl" aria-hidden="true"></span>
       <span class="hud-corner c-br" aria-hidden="true"></span>
       <div class="dojo-q-card" id="dojo-q-text">載入加密題庫中...</div>
+      <div class="dojo-hint-bar" id="dojo-hint-bar">
+        <button id="btn-dojo-hint" class="hud-btn btn-story" type="button">
+          <svg class="hud-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.7"/><path d="M10 6.5v4M10 13.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>不會寫？林凜分步提示（0/2）</span>
+        </button>
+        <div class="dojo-hint-chips" id="dojo-hint-chips"></div>
+      </div>
       <div class="dojo-options" id="dojo-options"></div>
       <div class="dojo-banner hidden" id="dojo-banner">
-        <span id="dojo-banner-text"></span>
-        <button id="btn-dojo-next" class="tac-btn btn-amber" type="button">下一題 ▸</button>
+        <div class="dojo-banner-main">
+          <div class="dojo-banner-head" id="dojo-banner-text"></div>
+          <div class="dojo-steps-ladder" id="dojo-steps-ladder"></div>
+        </div>
+        <div class="dojo-banner-actions">
+          <button id="btn-dojo-retry" class="tac-btn btn-cyan hidden" type="button">趁熱再練同型題 ↻</button>
+          <button id="btn-dojo-next" class="tac-btn btn-amber" type="button">下一題 ▸</button>
+        </div>
       </div>
     </main>
   </section>
@@ -2905,6 +3206,13 @@ const STAGES = [
   { id: 10, world: 4, code: '4-1', title: '酸鹼 pH 危機', shortMath: 'pH 濃度倍數' },
   { id: 11, world: 4, code: '4-2', title: '強震能量雙鎖', shortMath: '芮氏規模 ＋ 連乘' },
   { id: 12, world: 4, code: '4-3', title: '複利 × 位數終極鎖', shortMath: '複利年限 ＋ 位數' }
+];
+
+/* ========== EX 108 課綱・指對一體特訓關卡目錄 ========== */
+const EX_STAGES = [
+  { id: 13, world: 3, code: 'EX-1', title: '分數指數 × 根號對數', shortMath: 'log(1/10)＋log 10√10', desc: '108 課綱核心：把分數、根號統一化為 10 的次方再求常用對數和' },
+  { id: 14, world: 2, code: 'EX-2', title: '指數律拆解 10^(Σlog)', shortMath: '10^(½log4＋⅓log8＋¼log16)', desc: '108 課綱經典：用指數律拆成三顆並聯核心 (10^log M)^c 瞬間化簡' },
+  { id: 15, world: 3, code: 'EX-3', title: '梅森質數天文位數', shortMath: '2⁷⁷²³²⁹¹⁷ − 1 位數', desc: '108 課綱素養：驗證減 1 不退位並用精確 log 2 算出千萬位質數' }
 ];
 
 /* ========== 跨重整防重複隨機挑題器（localStorage 記憶上次變體，重刷網頁也保證隨機不連出同題！） ========== */
@@ -3318,6 +3626,170 @@ function generateStageInstance(stageId, forceFirst = false) {
     };
   }
 
+  // --- EX-1：分數指數 × 根號常用對數（108 課綱三民經典原題＋多組隨機變體） ---
+  if (stageId === 13) {
+    const pool = [
+      {
+        expr: 'log(1/10) ＋ log 1 ＋ log(10√10)',
+        terms: [
+          { raw: 'log(1/10)', pow: '10⁻¹', val: '-1', note: '倒數即負一次方' },
+          { raw: 'log 1', pow: '10⁰', val: '0', note: '任何底數的 0 次方為 1' },
+          { raw: 'log(10√10)', pow: '10^(3/2)', val: '3/2', note: '10¹ × 10^(1/2) ＝ 10^(3/2)' }
+        ],
+        sumFormula: '-1 ＋ 0 ＋ 3/2 ＝ 1/2',
+        ans: '1/2', choices: ['1/2', '3/2', '-1/2']
+      },
+      {
+        expr: 'log(1/100) ＋ log √10 ＋ log 100',
+        terms: [
+          { raw: 'log(1/100)', pow: '10⁻²', val: '-2', note: '1/100 ＝ 10⁻²' },
+          { raw: 'log √10', pow: '10^(1/2)', val: '1/2', note: '開根號即 1/2 次方' },
+          { raw: 'log 100', pow: '10²', val: '2', note: '100 ＝ 10²' }
+        ],
+        sumFormula: '-2 ＋ 1/2 ＋ 2 ＝ 1/2',
+        ans: '1/2', choices: ['1/2', '5/2', '-1/2']
+      },
+      {
+        expr: 'log(1/10) ＋ log(100√10) ＋ log 1',
+        terms: [
+          { raw: 'log(1/10)', pow: '10⁻¹', val: '-1', note: '1/10 ＝ 10⁻¹' },
+          { raw: 'log(100√10)', pow: '10^(5/2)', val: '5/2', note: '10² × 10^(1/2) ＝ 10^(5/2)' },
+          { raw: 'log 1', pow: '10⁰', val: '0', note: 'log 1 恆為 0' }
+        ],
+        sumFormula: '-1 ＋ 5/2 ＋ 0 ＝ 3/2',
+        ans: '3/2', choices: ['3/2', '5/2', '1/2']
+      },
+      {
+        expr: 'log(1/√10) ＋ log(10√10) ＋ log 10',
+        terms: [
+          { raw: 'log(1/√10)', pow: '10^(-1/2)', val: '-1/2', note: '根號在分母即 -1/2 次方' },
+          { raw: 'log(10√10)', pow: '10^(3/2)', val: '3/2', note: '10¹ × 10^(1/2) ＝ 10^(3/2)' },
+          { raw: 'log 10', pow: '10¹', val: '1', note: 'log₁₀ 10 ＝ 1' }
+        ],
+        sumFormula: '-1/2 ＋ 3/2 ＋ 1 ＝ 2',
+        ans: '2', choices: ['2', '3', '1']
+      }
+    ];
+    const { item: v, idx } = pickVariant(13, pool, forceFirst);
+    return {
+      id: 13, world: 3, isEx: true, code: 'EX-1', envMode: 'st7_bridge', variantIdx: idx, variantTotal: pool.length,
+      title: '分數指數 × 根號對數', sector: 'EX-108 // 指對一體特訓室',
+      crisis: `RADICAL LOG // ${v.expr}`,
+      bgmTrack: 'act3', bg: 'assets/cine-act3.webp', beats: ['ex_radical', 'pick'],
+      exRadical: v,
+      stickers: ['108 課綱 省略底數即常用對數 log₁₀', `TARGET 求 ${v.expr}`],
+      choices: v.choices, answer: v.ans,
+      hintFormula: `公式掃描：把三項都改寫成底數 10 的次方 → ${v.sumFormula}（正解 <strong>${v.ans}</strong>）！`,
+      winPills: [`統一化為 10 的次方`, `${v.sumFormula}`],
+      feedbackWrong(picked) {
+        return { speaker: 'lin', msg: `注意根號轉分數次方！√10 ＝ 10^(1/2)，三項拆出次方相加為 ${v.sumFormula}，不是 ${picked}。` };
+      },
+      dialogue: {
+        ex_radical: { speaker: 'lin', text: '108 課綱核心觀念：常用對數與指數一體！點擊按鈕，把分數與根號全部改寫成 10 的次方！' },
+        pick: { speaker: 'kai', text: '全部化成 10 的次方後，log 根本就是直接把三個次方加起來！鎖定正解！' },
+        win: { speaker: 'lin_smile', text: `漂亮！把倒數變負次方、根號變分數次方，這類 108 課綱混合計算題三秒就能秒殺。` }
+      }
+    };
+  }
+
+  // --- EX-2：指數律拆解 10^(Σ c·log M)（108 課綱三民經典原題＋多組隨機變體） ---
+  if (stageId === 14) {
+    const pool = [
+      {
+        expr: '10^(½log 4 ＋ ⅓log 8 ＋ ¼log 16)',
+        terms: [
+          { c: '1/2', cSym: '½', m: 4, root: 2, note: '4^(1/2) ＝ √4 ＝ 2' },
+          { c: '1/3', cSym: '⅓', m: 8, root: 2, note: '8^(1/3) ＝ ∛8 ＝ 2' },
+          { c: '1/4', cSym: '¼', m: 16, root: 2, note: '16^(1/4) ＝ ⁴√16 ＝ 2' }
+        ],
+        ans: '8', choices: ['8', '6', '16']
+      },
+      {
+        expr: '10^(½log 9 ＋ ⅓log 27 ＋ ¼log 81)',
+        terms: [
+          { c: '1/2', cSym: '½', m: 9, root: 3, note: '9^(1/2) ＝ √9 ＝ 3' },
+          { c: '1/3', cSym: '⅓', m: 27, root: 3, note: '27^(1/3) ＝ ∛27 ＝ 3' },
+          { c: '1/4', cSym: '¼', m: 81, root: 3, note: '81^(1/4) ＝ ⁴√81 ＝ 3' }
+        ],
+        ans: '27', choices: ['27', '9', '81']
+      },
+      {
+        expr: '10^(½log 4 ＋ ⅓log 27 ＋ ½log 25)',
+        terms: [
+          { c: '1/2', cSym: '½', m: 4, root: 2, note: '4^(1/2) ＝ 2' },
+          { c: '1/3', cSym: '⅓', m: 27, root: 3, note: '27^(1/3) ＝ 3' },
+          { c: '1/2', cSym: '½', m: 25, root: 5, note: '25^(1/2) ＝ 5' }
+        ],
+        ans: '30', choices: ['30', '10', '15']
+      },
+      {
+        expr: '10^(½log 16 ＋ ⅓log 8 ＋ ½log 9)',
+        terms: [
+          { c: '1/2', cSym: '½', m: 16, root: 4, note: '16^(1/2) ＝ 4' },
+          { c: '1/3', cSym: '⅓', m: 8, root: 2, note: '8^(1/3) ＝ 2' },
+          { c: '1/2', cSym: '½', m: 9, root: 3, note: '9^(1/2) ＝ 3' }
+        ],
+        ans: '24', choices: ['24', '9', '12']
+      }
+    ];
+    const { item: v, idx } = pickVariant(14, pool, forceFirst);
+    const roots = v.terms.map(t => t.root);
+    const sumTrap = roots[0] + roots[1] + roots[2];
+    return {
+      id: 14, world: 2, isEx: true, code: 'EX-2', envMode: 'st4_prism', variantIdx: idx, variantTotal: pool.length,
+      title: '指數律拆解 10^(Σlog)', sector: 'EX-108 // 指數並聯核心室',
+      crisis: `EXP×LOG // ${v.expr}`,
+      bgmTrack: 'act2', bg: 'assets/bg-2-3-firewall.webp', beats: ['ex_exp_split', 'pick'],
+      exExpSplit: v,
+      stickers: ['EXP LAW 10^(A＋B＋C) ＝ 10^A × 10^B × 10^C', 'DEF 10^(log x) ＝ x'],
+      choices: v.choices, answer: v.ans,
+      hintFormula: `公式掃描：用指數律拆成三項相乘 → (10^log ${v.terms[0].m})^${v.terms[0].c} × (10^log ${v.terms[1].m})^${v.terms[1].c} × (10^log ${v.terms[2].m})^${v.terms[2].c} ＝ ${roots.join(' × ')} ＝ <strong>${v.ans}</strong>！`,
+      winPills: [`指數相加 → 拆成三項相乘`, `${roots.join(' × ')} ＝ ${v.ans}`],
+      feedbackWrong(picked) {
+        if (Number(picked) === sumTrap) return { speaker: 'kai_shock', msg: `小心陷阱！指數的「相加」拆出來是底數的「相乘」，所以是 ${roots.join(' × ')} ＝ <strong>${v.ans}</strong>，不是 ${roots.join(' ＋ ')} ＝ ${sumTrap}！` };
+        return { speaker: 'lin', msg: `三顆核心抵銷 10^log 後分別開根號得 ${roots.join('、')}，相乘為 <strong>${v.ans}</strong>。` };
+      },
+      dialogue: {
+        ex_exp_split: { speaker: 'lin', text: '三民 108 課綱神題！別被整串上標嚇到——先用高一「指數律」把加法拆成三顆並聯相乘核心，再用 10^(log x)＝x 蒸發！' },
+        pick: { speaker: 'kai', text: `三顆並聯核心算出來是 ${roots.join('、')}！切記拆開是「相乘」不是相加，鎖定最終乘積！` },
+        win: { speaker: 'lin_smile', text: '完美示範「指數律 × 常用對數定義」聯手出擊，不靠死背也能一步到位！' }
+      }
+    };
+  }
+
+  // --- EX-3：宇宙梅森質數天文位數（2ⁿ − 1，2017 三民 108 經典原題＋歷史真實紀錄隨機抽題） ---
+  if (stageId === 15) {
+    const pool = [
+      { year: '2017', exp: 77232917, expFmt: '77,232,917', exactLog: '23,249,424.08', charFmt: '23,249,424', ans: '23,249,425 位數', roughTrap: '23,247,109 位數', noPlusTrap: '23,249,424 位數' },
+      { year: '2018', exp: 82589933, expFmt: '82,589,933', exactLog: '24,862,047.62', charFmt: '24,862,047', ans: '24,862,048 位數', roughTrap: '24,859,570 位數', noPlusTrap: '24,862,047 位數' },
+      { year: '2016', exp: 74207281, expFmt: '74,207,281', exactLog: '22,338,617.48', charFmt: '22,338,617', ans: '22,338,618 位數', roughTrap: '22,336,392 位數', noPlusTrap: '22,338,617 位數' },
+      { year: '2008', exp: 43112609, expFmt: '43,112,609', exactLog: '12,978,188.50', charFmt: '12,978,188', ans: '12,978,189 位數', roughTrap: '12,976,896 位數', noPlusTrap: '12,978,188 位數' }
+    ];
+    const { item: v, idx } = pickVariant(15, pool, forceFirst);
+    return {
+      id: 15, world: 3, isEx: true, code: 'EX-3', envMode: 'st9_galaxy', variantIdx: idx, variantTotal: pool.length,
+      title: '梅森質數天文位數', sector: 'EX-108 // 量子銀河觀測穹頂',
+      crisis: `MERSENNE PRIME // 2^(${v.expFmt}) − 1 位數測定`,
+      bgmTrack: 'act3', bg: 'assets/bg-3-3-galaxy.webp', beats: ['ex_mersenne_trap', 'ex_mersenne_calc', 'pick'],
+      exMersenne: v,
+      stickers: [`HISTORY ${v.year} 年最大質數 2^(${v.expFmt}) − 1`, 'KEY 先驗證減 1 不退位，再取精確 log 2'],
+      choices: [v.ans, v.noPlusTrap, v.roughTrap], answer: v.ans,
+      hintFormula: `公式掃描：① 2ⁿ 尾數循環 2,4,8,6 絕不為 0，故減 1 不退位；② ${v.expFmt} × 0.3010299957 ≈ ${v.exactLog} → 首數 ${v.charFmt} ＋ 1 ＝ <strong>${v.ans}</strong>！`,
+      winPills: [`2ⁿ − 1 絕不退位`, `首數 ${v.charFmt}＋1 ＝ ${v.ans}`],
+      feedbackWrong(picked) {
+        if (picked === v.noPlusTrap) return { speaker: 'archon', msg: `忘了「首數 ＋ 1」！10^(${v.charFmt}) 本身就有 ${v.ans}，別漏掉最前面那個 1！` };
+        if (picked === v.roughTrap) return { speaker: 'lin', msg: `這是只代粗估 0.3010 產生的千年誤差！面對千萬級大指數，必須使用精確值 log 2 ≈ 0.3010299957！` };
+        return { speaker: 'lin', msg: `檢視星海計算儀結果：首數 ${v.charFmt} 加 1 才是精準位數！` };
+      },
+      dialogue: {
+        ex_mersenne_trap: { speaker: 'lin', text: `${v.year} 年歷史最大質數 2^(${v.expFmt}) − 1！先破解第一個素養盲點：後面有個「− 1」，會不會讓它退一位？` },
+        ex_mersenne_calc: { speaker: 'kai', text: '2ⁿ 末位只在 2,4,8,6 循環，絕對不可能是 1000…000！現在啟動高精度星海計算機乘上精確 log 2！' },
+        pick: { speaker: 'lin', text: `高精度對數值 ${v.exactLog} 已取得！記得「首數 ＋ 1」，鎖定這顆千萬位質數的精準位數！` },
+        win: { speaker: 'lin_smile', text: `精準鎖定 ${v.ans}！你剛剛用高一的指數循環與常用對數，徒手丈量了連超級電腦都印不完的天文質數！` }
+      }
+    };
+  }
+
   // --- 4-3：複利翻倍 × 位數終極雙鎖（財經＆尺度多變體！） ---
   const pool12 = [
     {
@@ -3459,7 +3931,7 @@ function randPick(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-function makeShuffledQ(q, correctStr, distractors, ok) {
+function makeShuffledQ(q, correctStr, distractors, ok, steps = null, genIdx = -1) {
   const uniq = [String(correctStr)];
   for (const d of distractors) {
     const s = String(d);
@@ -3472,7 +3944,8 @@ function makeShuffledQ(q, correctStr, distractors, ok) {
     if (!uniq.includes(s)) uniq.push(s);
   }
   const options = shuffle(uniq);
-  return { q, options, ans: options.indexOf(String(correctStr)), ok };
+  const autoSteps = steps || [ok];
+  return { q, options, ans: options.indexOf(String(correctStr)), ok, steps: autoSteps, genIdx };
 }
 
 function gcd(a, b) {
@@ -3480,7 +3953,7 @@ function gcd(a, b) {
 }
 
 const DOJO_GENERATORS = [
-  // 1. 基本定義與指數還原（多組隨機底數與次方）
+  // 0. 基本定義與指數還原（多組隨機底數與次方）
   () => {
     const pair = randPick([[2, 4], [2, 5], [2, 6], [3, 3], [3, 4], [4, 3], [5, 3], [6, 2], [7, 2], [10, 4], [10, 5]]);
     const [b, k] = pair;
@@ -3489,11 +3962,17 @@ const DOJO_GENERATORS = [
       `反應爐極速心算：\nlog${toSub(b)} ${val} ＝ ？`,
       k,
       [k + 1, k - 1, Math.round(val / b)],
-      `${b} 連乘 ${k} 次等於 ${val}（${b}${toSup(k)} ＝ ${val}），故 log${toSub(b)} ${val} ＝ ${k}。`
+      `${b} 連乘 ${k} 次等於 ${val}（${b}${toSup(k)} ＝ ${val}），故 log${toSub(b)} ${val} ＝ ${k}。`,
+      [
+        `確認題意：log${toSub(b)} ${val} 是在問「${b} 的幾次方等於 ${val}？」`,
+        `把 ${val} 拆成底數 ${b} 連乘：${val} ＝ ${b}${toSup(k)}`,
+        `對數直接讀出次方 → 答案 ＝ ${k}`
+      ],
+      0
     );
   },
 
-  // 2. 負次方／半衰期逆流掃描（分數與小數隨機）
+  // 1. 負次方／半衰期逆流掃描（分數與小數隨機）
   () => {
     const mode = Math.random() < 0.5 ? 'frac' : 'dec';
     if (mode === 'dec') {
@@ -3503,7 +3982,13 @@ const DOJO_GENERATORS = [
         `負次方逆流掃描：\n常用對數 log₁₀(${decStr}) ＝ ？`,
         `-${k}`,
         [String(k), `-${k + 1}`, `-${k * 10}`],
-        `${decStr} ＝ 1/${Math.pow(10, k)} ＝ 10${toSup(-k)}，故 log₁₀(${decStr}) ＝ -${k}。`
+        `${decStr} ＝ 1/${Math.pow(10, k)} ＝ 10${toSup(-k)}，故 log₁₀(${decStr}) ＝ -${k}。`,
+        [
+          `將小數改寫為分數：${decStr} ＝ 1 / ${Math.pow(10, k)}`,
+          `利用負指數（倒數）改寫：1 / 10${toSup(k)} ＝ 10${toSup(-k)}`,
+          `讀出 10 的次方 → log₁₀(10${toSup(-k)}) ＝ -${k}`
+        ],
+        1
       );
     }
     const [b, k] = randPick([[2, 2], [2, 3], [2, 4], [3, 2], [3, 3], [5, 2]]);
@@ -3512,11 +3997,17 @@ const DOJO_GENERATORS = [
       `輻射半衰期逆流：\nlog${toSub(b)}(1/${den}) ＝ ？`,
       `-${k}`,
       [String(k), `-${k + 1}`, `-${den}`],
-      `1/${den} 是 ${b}${toSup(k)} 的倒數 ＝ ${b}${toSup(-k)}，故 log${toSub(b)}(1/${den}) ＝ -${k}。`
+      `1/${den} 是 ${b}${toSup(k)} 的倒數 ＝ ${b}${toSup(-k)}，故 log${toSub(b)}(1/${den}) ＝ -${k}。`,
+      [
+        `先看分母：${den} ＝ ${b}${toSup(k)}`,
+        `分母倒數加上負號：1/${den} ＝ ${b}${toSup(-k)}`,
+        `對數直接輸出次方 → -${k}`
+      ],
+      1
     );
   },
 
-  // 3. 同底相乘合體（動態配對因子）
+  // 2. 同底相乘合體（動態配對因子）
   () => {
     const item = randPick([
       { b: 6, p: 4, q: 9, k: 2 },
@@ -3533,11 +4024,17 @@ const DOJO_GENERATORS = [
       `同底稜鏡合體：\nlog${toSub(item.b)} ${item.p} ＋ log${toSub(item.b)} ${item.q} ＝ ？`,
       item.k,
       [item.k + 1, item.p + item.q, item.b],
-      `同底相加＝真數相乘：${item.p}×${item.q} ＝ ${prod} ＝ ${item.b}${toSup(item.k)}，解碼結果為 ${item.k}。`
+      `同底相加＝真數相乘：${item.p}×${item.q} ＝ ${prod} ＝ ${item.b}${toSup(item.k)}，解碼結果為 ${item.k}。`,
+      [
+        `確認底數相同（皆為 ${item.b}），適用「同底相加 ＝ 真數相乘」`,
+        `合併真數：log${toSub(item.b)}(${item.p} × ${item.q}) ＝ log${toSub(item.b)} ${prod}`,
+        `因 ${item.b}${toSup(item.k)} ＝ ${prod} → 答案 ＝ ${item.k}`
+      ],
+      2
     );
   },
 
-  // 4. 同底相除濾波（動態倍數）
+  // 3. 同底相除濾波（動態倍數）
   () => {
     const [b, k, mult] = randPick([
       [2, 3, 5], [2, 4, 3], [3, 2, 7], [3, 3, 2], [5, 2, 3], [2, 3, 7], [10, 2, 4], [2, 5, 3]
@@ -3547,11 +4044,17 @@ const DOJO_GENERATORS = [
       `雜質相除濾波：\nlog${toSub(b)} ${big} − log${toSub(b)} ${mult} ＝ ？`,
       k,
       [k + 1, big - mult, Math.pow(b, k)],
-      `同底相減＝真數相除：${big} ÷ ${mult} ＝ ${Math.pow(b, k)} ＝ ${b}${toSup(k)}，解碼結果為 ${k}。`
+      `同底相減＝真數相除：${big} ÷ ${mult} ＝ ${Math.pow(b, k)} ＝ ${b}${toSup(k)}，解碼結果為 ${k}。`,
+      [
+        `底數皆為 ${b}，適用「同底相減 ＝ 真數相除」`,
+        `合併真數：log${toSub(b)}(${big} ÷ ${mult}) ＝ log${toSub(b)} ${Math.pow(b, k)}`,
+        `因 ${b}${toSup(k)} ＝ ${Math.pow(b, k)} → 答案 ＝ ${k}`
+      ],
+      3
     );
   },
 
-  // 5. 次方降維滑梯 ＋ 指數反運算
+  // 4. 次方降維滑梯 ＋ 指數反運算
   () => {
     if (Math.random() < 0.5) {
       const [b, m, n] = randPick([[2, 2, 4], [2, 3, 3], [3, 2, 5], [5, 2, 4], [3, 3, 4], [2, 4, 3]]);
@@ -3561,7 +4064,13 @@ const DOJO_GENERATORS = [
         `次方降維滑梯：\nlog${toSub(b)}(${inner}${toSup(n)}) ＝ ？`,
         ans,
         [m + n, n, ans + m],
-        `把次方 ${n} 拉到前方：${n} × log${toSub(b)} ${inner} ＝ ${n} × ${m} ＝ ${ans}。`
+        `把次方 ${n} 拉到前方：${n} × log${toSub(b)} ${inner} ＝ ${n} × ${m} ＝ ${ans}。`,
+        [
+          `將真數上的次方 ${n} 拉到最前方變成係數：${n} × log${toSub(b)} ${inner}`,
+          `先算內部對數：因 ${b}${toSup(m)} ＝ ${inner}，故 log${toSub(b)} ${inner} ＝ ${m}`,
+          `相乘收尾：${n} × ${m} ＝ ${ans}`
+        ],
+        4
       );
     }
     const b = randPick([2, 3, 5, 7, 10]);
@@ -3570,11 +4079,17 @@ const DOJO_GENERATORS = [
       `指數與對數反運算：\n${b}^(log${toSub(b)} ${val}) ＝ ？`,
       val,
       [b, b * val, val + b],
-      `指數與同底對數互為反運算，直接還原真數 ${val}。`
+      `指數與同底對數互為反運算，直接還原真數 ${val}。`,
+      [
+        `觀察底數：指數底數是 ${b}，上方對數的底數也是 ${b}`,
+        `根據對數定義：${b}^(log${toSub(b)} N) 恆等於 N`,
+        `直接抵銷還原真數 → 答案 ＝ ${val}`
+      ],
+      4
     );
   },
 
-  // 6. 同源換底光橋速算
+  // 5. 同源換底光橋速算
   () => {
     const [core, p, q] = randPick([
       [2, 2, 3], [2, 3, 4], [2, 3, 5], [2, 2, 5], [3, 2, 3], [3, 3, 4], [5, 2, 3]
@@ -3590,11 +4105,17 @@ const DOJO_GENERATORS = [
       `換底光橋速算：\nlog${toSub(origB)} ${origV} ＝ ？`,
       ansStr,
       [invStr, String(q - p), String(core)],
-      `同源換成底數 ${core}：log${toSub(core)} ${origV} ÷ log${toSub(core)} ${origB} ＝ ${q}/${p} ＝ ${ansStr}。`
+      `同源換成底數 ${core}：log${toSub(core)} ${origV} ÷ log${toSub(core)} ${origB} ＝ ${q}/${p} ＝ ${ansStr}。`,
+      [
+        `找出共同底數 ${core}：${origB} ＝ ${core}${toSup(p)}、${origV} ＝ ${core}${toSup(q)}`,
+        `套換底口訣「真在上、底在下」：log${toSub(core)} ${origV} ÷ log${toSub(core)} ${origB}`,
+        `算出分子 ${q}、分母 ${p} → 答案 ＝ ${ansStr}`
+      ],
+      5
     );
   },
 
-  // 7. 斜向骨牌雷射連乘對消
+  // 6. 斜向骨牌雷射連乘對消
   () => {
     const [b, mid, k] = randPick([
       [2, 7, 3], [2, 5, 4], [2, 11, 5], [3, 7, 2], [3, 5, 3], [5, 7, 2], [2, 13, 3]
@@ -3604,11 +4125,17 @@ const DOJO_GENERATORS = [
       `斜向骨牌雷射對消：\nlog${toSub(b)} ${mid} × log${toSub(mid)} ${target} ＝ ？`,
       k,
       [k + 1, mid, target / b],
-      `換底後 log ${mid} 斜向對消，僅剩 log${toSub(b)} ${target} ＝ ${k}。`
+      `換底後 log ${mid} 斜向對消，僅剩 log${toSub(b)} ${target} ＝ ${k}。`,
+      [
+        `將兩項換底成分數：(log ${mid} / log ${b}) × (log ${target} / log ${mid})`,
+        `斜對角的 log ${mid} 互相約分消去，只剩 log ${target} / log ${b} ＝ log${toSub(b)} ${target}`,
+        `因 ${b}${toSup(k)} ＝ ${target} → 答案 ＝ ${k}`
+      ],
+      6
     );
   },
 
-  // 8. 實境生活應用（分貝 / 酸鹼 pH / 芮氏強震 / 天文位數 — 四選一隨機生成）
+  // 7. 實境生活應用（分貝 / 酸鹼 pH / 芮氏強震 / 天文位數 — 四選一隨機生成）
   () => {
     const kind = randPick(['db', 'ph', 'eq', 'digits']);
     if (kind === 'db') {
@@ -3620,7 +4147,13 @@ const DOJO_GENERATORS = [
         `聲波分貝實戰：每 ＋10 dB 聲強 ×10。\n${high} dB 是 ${low} dB 強度的幾倍？`,
         `${mult} 倍`,
         [`${step * 10} 倍`, `${Math.pow(10, step - 1)} 倍`, `${step * 100} 倍`],
-        `相差 ${high - low} dB ＝ ${step} 階 → 強度放大 10${toSup(step)} ＝ ${mult} 倍！`
+        `相差 ${high - low} dB ＝ ${step} 階 → 強度放大 10${toSup(step)} ＝ ${mult} 倍！`,
+        [
+          `先算分貝差距：${high} − ${low} ＝ ${high - low} dB`,
+          `每 10 dB 代表強度 ×10，共相差 ${high - low} ÷ 10 ＝ ${step} 階`,
+          `強度倍數 ＝ 10${toSup(step)} ＝ ${mult} 倍`
+        ],
+        7
       );
     }
     if (kind === 'ph') {
@@ -3632,7 +4165,13 @@ const DOJO_GENERATORS = [
         `化學酸鹼應用：pH ＝ −log₁₀[H⁺]。\npH ＝ ${phA} 的酸度 [H⁺] 是 pH ＝ ${phB} 的幾倍？`,
         `${mult} 倍`,
         [`${diff} 倍`, `${diff * 10} 倍`, `${Math.pow(10, diff - 1)} 倍`],
-        `pH 相差 ${diff} 格 → 濃度差距 10${toSup(diff)} ＝ ${mult} 倍！`
+        `pH 相差 ${diff} 格 → 濃度差距 10${toSup(diff)} ＝ ${mult} 倍！`,
+        [
+          `對照濃度：pH ${phA} → 10${toSup(-phA)}，pH ${phB} → 10${toSup(-phB)}`,
+          `計算 pH 格數差：${phB} − ${phA} ＝ ${diff} 格（每格 ×10）`,
+          `酸度倍數 ＝ 10${toSup(diff)} ＝ ${mult} 倍`
+        ],
+        7
       );
     }
     if (kind === 'eq') {
@@ -3642,7 +4181,13 @@ const DOJO_GENERATORS = [
         `地科強震公式：log(E₂/E₁) ＝ 1.5(M₂−M₁)。\n規模 ${mHigh}.0 是規模 ${mLow}.0 釋放能量的幾倍？`,
         '1000 倍',
         ['3 倍', '100 倍', '30 倍'],
-        `1.5 × (${mHigh} − ${mLow}) ＝ 3 → 能量倍數 ＝ 10³ ＝ 1000 倍！`
+        `1.5 × (${mHigh} − ${mLow}) ＝ 3 → 能量倍數 ＝ 10³ ＝ 1000 倍！`,
+        [
+          `先算規模差：ΔM ＝ ${mHigh} − ${mLow} ＝ 2`,
+          `代入公式求次方：log(E₂/E₁) ＝ 1.5 × 2 ＝ 3`,
+          `還原能量倍數：E₂/E₁ ＝ 10³ ＝ 1000 倍`
+        ],
+        7
       );
     }
     const ch = randPick([3, 4, 5, 6, 7, 8]);
@@ -3651,16 +4196,139 @@ const DOJO_GENERATORS = [
       `星海位數望遠鏡：\n若 log₁₀ x ＝ ${ch}.${frac}，請問 x 的整數部分是幾位數？`,
       `${ch + 1} 位數`,
       [`${ch} 位數`, `${ch + 2} 位數`],
-      `x 落在 10${toSup(ch)} 與 10${toSup(ch + 1)} 之間，首數 ${ch} 必須「＋1」＝ ${ch + 1} 位數！`
+      `x 落在 10${toSup(ch)} 與 10${toSup(ch + 1)} 之間，首數 ${ch} 必須「＋1」＝ ${ch + 1} 位數！`,
+      [
+        `由 log₁₀ x ＝ ${ch}.${frac} 可知 10${toSup(ch)} < x < 10${toSup(ch + 1)}`,
+        `10${toSup(ch)} 是 1 後面跟著 ${ch} 個 0，本身已是 ${ch + 1} 位數`,
+        `公式「首數 ＋ 1」：${ch} ＋ 1 ＝ ${ch + 1} 位數`
+      ],
+      7
+    );
+  },
+
+  // 8. 108 課綱：分數指數 × 根號常用對數（三民經典同型隨機生成！）
+  () => {
+    const item = randPick([
+      {
+        q: '108 課綱指對混合：\nlog(1/10) ＋ log 1 ＋ log(10√10) ＝ ？',
+        ans: '1/2', dist: ['3/2', '-1/2'],
+        steps: [
+          '將三項全化成底數 10 的次方：1/10 ＝ 10⁻¹、1 ＝ 10⁰、10√10 ＝ 10^(3/2)',
+          '常用對數讀出各次方：-1 ＋ 0 ＋ 3/2',
+          '相加化簡 → 答案 ＝ 1/2'
+        ]
+      },
+      {
+        q: '108 課綱指對混合：\nlog(1/100) ＋ log √10 ＋ log 100 ＝ ？',
+        ans: '1/2', dist: ['5/2', '-1/2'],
+        steps: [
+          '化成底數 10 的次方：1/100 ＝ 10⁻²、√10 ＝ 10^(1/2)、100 ＝ 10²',
+          '讀出次方相加：-2 ＋ 1/2 ＋ 2',
+          '-2 與 ＋2 抵銷 → 答案 ＝ 1/2'
+        ]
+      },
+      {
+        q: '108 課綱指對混合：\nlog(1/10) ＋ log(100√10) ＋ log 1 ＝ ？',
+        ans: '3/2', dist: ['5/2', '1/2'],
+        steps: [
+          '化成底數 10：1/10 ＝ 10⁻¹、100√10 ＝ 10² × 10^(1/2) ＝ 10^(5/2)、1 ＝ 10⁰',
+          '讀出次方相加：-1 ＋ 5/2 ＋ 0',
+          '通分相加 → 答案 ＝ 3/2'
+        ]
+      },
+      {
+        q: '108 課綱指對混合：\nlog(1/√10) ＋ log(10√10) ＋ log 10 ＝ ？',
+        ans: '2', dist: ['3', '1'],
+        steps: [
+          '化成底數 10：1/√10 ＝ 10^(-1/2)、10√10 ＝ 10^(3/2)、10 ＝ 10¹',
+          '讀出次方相加：-1/2 ＋ 3/2 ＋ 1 ＝ 1 ＋ 1',
+          '相加收尾 → 答案 ＝ 2'
+        ]
+      }
+    ]);
+    return makeShuffledQ(item.q, item.ans, item.dist, item.steps.join(' → '), item.steps, 8);
+  },
+
+  // 9. 108 課綱：指數律拆解 10^(a·log M ＋ b·log N ＋ c·log K)（三民經典同型隨機生成！）
+  () => {
+    const item = randPick([
+      { expr: '10^(½log 4 ＋ ⅓log 8 ＋ ¼log 16)', split: '4^(1/2) × 8^(1/3) × 16^(1/4)', vals: '2 × 2 × 2', ans: '8', dist: ['6', '16'] },
+      { expr: '10^(½log 9 ＋ ⅓log 27 ＋ ¼log 81)', split: '9^(1/2) × 27^(1/3) × 81^(1/4)', vals: '3 × 3 × 3', ans: '27', dist: ['9', '81'] },
+      { expr: '10^(½log 4 ＋ ⅓log 27 ＋ ½log 25)', split: '4^(1/2) × 27^(1/3) × 25^(1/2)', vals: '2 × 3 × 5', ans: '30', dist: ['10', '15'] },
+      { expr: '10^(½log 16 ＋ ⅓log 8 ＋ ½log 9)', split: '16^(1/2) × 8^(1/3) × 9^(1/2)', vals: '4 × 2 × 3', ans: '24', dist: ['9', '12'] },
+      { expr: '10^(½log 25 ＋ ⅓log 8 ＋ ½log 4)', split: '25^(1/2) × 8^(1/3) × 4^(1/2)', vals: '5 × 2 × 2', ans: '20', dist: ['9', '14'] }
+    ]);
+    const steps = [
+      `用指數律把加法拆成三項相乘，並套用 10^(log x) ＝ x`,
+      `化簡為開根號連乘：${item.split} ＝ ${item.vals}`,
+      `計算乘積（切忌誤用相加！）→ 答案 ＝ ${item.ans}`
+    ];
+    return makeShuffledQ(`108 課綱指數律 × 常用對數：\n${item.expr} ＝ ？`, item.ans, item.dist, `${item.split} ＝ ${item.vals} ＝ ${item.ans}`, steps, 9);
+  },
+
+  // 10. 108 課綱：梅森質數 2ⁿ − 1 減 1 不退位與位數素養題
+  () => {
+    if (Math.random() < 0.5) {
+      const n = randPick([100, 500, 1000, 2000]);
+      const exact = n * Math.log10(2);
+      const ch = Math.floor(exact);
+      const ans = `${ch + 1} 位數`;
+      const steps = [
+        `2${toSup(n)} 末位必為 2,4,8,6 之一（不可能是 10ᵏ），因此減 1 絕不會退位`,
+        `計算 log(2${toSup(n)}) ＝ ${n} × 0.30103 ≈ ${exact.toFixed(2)}`,
+        `首數 ${ch} 加 1 → 共 ${ans}`
+      ];
+      return makeShuffledQ(
+        `梅森質數型態（已知 log 2 ≈ 0.30103）：\n請問 2${toSup(n)} − 1 展開後是幾位數？`,
+        ans,
+        [`${ch} 位數`, `${ch + 2} 位數`],
+        `2${toSup(n)} 減 1 不退位，${n}×0.30103 ≈ ${exact.toFixed(2)}，首數 ${ch}＋1 ＝ ${ans}。`,
+        steps,
+        10
+      );
+    }
+    const steps = [
+      '2¹＝2, 2²＝4, 2³＝8, 2⁴＝16… 任何正整數次方的 2ⁿ 尾數都只在 2,4,8,6 循環',
+      '只有像 1000（10ᵏ）這種尾數全為 0 的數字減 1 才會退一位變 999',
+      '因此 2ⁿ − 1 與 2ⁿ 的位數完全相同！'
+    ];
+    return makeShuffledQ(
+      '108 課綱素養：求梅森質數 2⁷⁷²³²⁹¹⁷ − 1 的位數時，\n為何可直接算 2⁷⁷²³²⁹¹⁷ 的位數而不用擔心「−1」會退位？',
+      '2ⁿ 尾數絕不為 0，不可能是 10ᵏ',
+      ['因為 77232917 是奇數所以不會退位', '因為對數會自動忽略所有常數減法'],
+      '只有 10ᵏ 減 1 才會退位，而 2ⁿ 尾數只在 2,4,8,6 循環，故減 1 絕不退位。',
+      steps,
+      10
     );
   }
 ];
 
+function generateDojoQuestionByIndex(genIdx, avoidQ = '') {
+  const g = DOJO_GENERATORS[genIdx];
+  if (!g) return randPick(DOJO_GENERATORS)();
+  for (let t = 0; t < 12; t++) {
+    const item = g();
+    if (item.q !== avoidQ) return item;
+  }
+  return g();
+}
+
 // 保留經典防呆觀念題，每輪隨機混入 1 題確保核心定義不漏失
 const CORE_CONCEPT_Q = [
-  () => makeShuffledQ('對任意合法底數 a（a > 0 且 a ≠ 1），\n請問 logₐ 1 的精準值為？', '0', ['1', 'a'], '任何合法底數的 0 次方皆為 1（a⁰ ＝ 1），故 logₐ 1 恆為 0。'),
-  () => makeShuffledQ('對任意合法底數 a（a > 0 且 a ≠ 1），\n請問 logₐ a 的精準值為？', '1', ['0', 'a'], '底數的 1 次方就是本身（a¹ ＝ a），故 logₐ a ＝ 1。'),
-  () => makeShuffledQ('防火牆公式鑑定：下列哪一條運算律【完全合法】？', 'log(A×B) ＝ log A ＋ log B', ['log(A＋B) ＝ log A ＋ log B', 'log(A×B) ＝ log A × log B'], '對數即次方，真數相乘等於對數相加；真數相加絕不能拆開！')
+  () => makeShuffledQ(
+    '對任意合法底數 a（a > 0 且 a ≠ 1），\n請問 logₐ 1 的精準值為？',
+    '0', ['1', 'a'],
+    '任何合法底數的 0 次方皆為 1（a⁰ ＝ 1），故 logₐ 1 恆為 0。',
+    ['對數問的是「a 的幾次方等於 1？」', '任何非零數的 0 次方都等於 1（a⁰ ＝ 1）', '因此 logₐ 1 恆等於 0'],
+    0
+  ),
+  () => makeShuffledQ(
+    '防火牆公式鑑定：下列哪一條運算律【完全合法】？',
+    'log(A×B) ＝ log A ＋ log B', ['log(A＋B) ＝ log A ＋ log B', 'log(A×B) ＝ log A × log B'],
+    '對數即次方，真數相乘等於對數相加；真數相加絕不能拆開！',
+    ['對數的本質是「次方」，同底相乘時次方相加', '故 log(A×B) ＝ log A ＋ log B 完全合法', '切記：log(A＋B) 無法拆成 log A ＋ log B！'],
+    2
+  )
 ];
 
 function generateDojoSession(count = 6) {
@@ -3668,15 +4336,19 @@ function generateDojoSession(count = 6) {
   const picked = [];
   const seenQ = new Set();
 
-  // 混入 1 題核心觀念＋其餘全部由 8 大動態產生器即席演算（選項次序全洗牌！）
-  if (Math.random() < 0.7) {
+  // 保證每輪至少抽中 1 題 108 課綱指對混合新題型（8/9/10）！
+  const exItem = randPick([DOJO_GENERATORS[8], DOJO_GENERATORS[9], DOJO_GENERATORS[10]])();
+  picked.push(exItem);
+  seenQ.add(exItem.q);
+
+  if (Math.random() < 0.55) {
     const cq = randPick(CORE_CONCEPT_Q)();
     picked.push(cq);
     seenQ.add(cq.q);
   }
 
   let guard = 0;
-  while (picked.length < count && guard < 40) {
+  while (picked.length < count && guard < 45) {
     guard++;
     const g = gens[guard % gens.length];
     const item = g();
@@ -3914,6 +4586,7 @@ class SoundEngine {
     this.schedulerTimer = null;
     this.unlocked = false;
     this.unlockedAt = 0;
+    this.silentPrimed = false;
     this.stateListeners = [];
 
     this.bindAutoUnlock();
@@ -3980,8 +4653,28 @@ class SoundEngine {
   }
 
   unlockAudioFromGesture() {
+    // iOS 17+ Safari：設定 audioSession 為 playback，避免手機側邊靜音開關把遊戲配樂全切掉
+    try {
+      if (typeof navigator !== 'undefined' && navigator.audioSession && navigator.audioSession.type !== 'playback') {
+        navigator.audioSession.type = 'playback';
+      }
+    } catch {}
+
     const ctx = this.ensureContext();
     if (!ctx) return false;
+
+    // iOS Safari 經典必備：在使用者觸控手勢內同步播放 1-sample 靜音 Buffer，強制解鎖硬體音訊通道！
+    if (!this.silentPrimed) {
+      try {
+        const silentBuf = ctx.createBuffer(1, 1, 22050);
+        const src = ctx.createBufferSource();
+        src.buffer = silentBuf;
+        src.connect(ctx.destination);
+        src.start(0);
+        this.silentPrimed = true;
+      } catch {}
+    }
+
     if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
       ctx.resume().then(() => this.onContextRunning()).catch(() => {});
     } else if (ctx.state === 'running') {
@@ -3991,23 +4684,28 @@ class SoundEngine {
   }
 
   bindAutoUnlock() {
+    // 永久保留超輕量手勢喚醒監聽（running 狀態為 O(1) 空操作），確保 iOS 切換 App / 鎖屏回來後點一下即可瞬間復活配樂！
     const unlock = () => {
-      this.unlockAudioFromGesture();
-      if (this.isRunning()) {
-        ['touchstart', 'pointerdown', 'click', 'keydown'].forEach(evt => {
-          window.removeEventListener(evt, unlock, true);
-        });
+      if (!this.ctx || this.ctx.state !== 'running') {
+        this.unlockAudioFromGesture();
       }
     };
-    ['touchstart', 'pointerdown', 'click', 'keydown'].forEach(evt => {
+    ['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'].forEach(evt => {
       window.addEventListener(evt, unlock, { capture: true, passive: true });
     });
 
     document.addEventListener('visibilitychange', () => {
       if (!this.ctx) return;
       if (document.hidden) {
+        this.stopBgmLoop();
         if (this.ctx.state === 'running') this.ctx.suspend().catch(() => {});
       } else if (!this.bgmMuted) {
+        this.ctx.resume().then(() => this.onContextRunning()).catch(() => {});
+      }
+    });
+
+    window.addEventListener('pageshow', () => {
+      if (this.ctx && !this.bgmMuted && this.ctx.state !== 'running') {
         this.ctx.resume().then(() => this.onContextRunning()).catch(() => {});
       }
     });
@@ -4748,6 +5446,86 @@ function renderCosmicTelescopeSVG(s, scanned) {
   `;
 }
 
+/* ========== EX-1：分數指數 × 根號常用對數轉化儀 ========== */
+function renderRadicalConvertSVG(v, step) {
+  // step: 0 = 原始式, 1 = 全部轉成 10^k, 2 = 讀出次方相加
+  return `
+    <div class="holo-panel sim-canvas-panel" style="max-width:960px;width:100%">
+      <div class="sim-header">
+        <span class="sim-tag ${step >= 2 ? 'tag-emerald' : 'tag-cyan'}">RADICAL → BASE 10 // 分數指數與根號常用對數轉化儀</span>
+        <span class="sim-readout">${step === 0 ? '點擊下方將三項化為底數 10 的次方' : step === 1 ? '全部統一為底數 10，準備讀出指數' : `次方直出：<strong>${v.terms.map(t => `(${t.val})`).join(' ＋ ')} ＝ ？</strong>`}</span>
+      </div>
+      <div class="ex-tri-grid">
+        ${v.terms.map((t, i) => `
+          <div class="ex-term-card ${step >= 1 ? 'lit' : ''} ${step >= 2 ? 'done' : ''}">
+            <div class="ex-term-kicker">TERM 0${i + 1}</div>
+            <div class="ex-term-raw">${t.raw}</div>
+            <div class="ex-term-arrow">${step >= 1 ? '↓' : '┆'}</div>
+            <div class="ex-term-pow">${step >= 1 ? `log(${t.pow})` : '10 的幾次方？'}</div>
+            <div class="ex-term-note">${step >= 1 ? t.note : '等待指數律轉化'}</div>
+            ${step >= 2 ? `<div class="ex-term-val">＝ ${t.val}</div>` : ''}
+          </div>
+        `).join('')}
+      </div>
+      ${step >= 2 ? `<div class="ex-sum-bar">EXPONENT SUM // ${v.terms.map(t => `(${t.val})`).join(' ＋ ')} ＝ <strong>？</strong></div>` : ''}
+    </div>
+  `;
+}
+
+/* ========== EX-2：指數律並聯核心拆解儀 10^(Σ c·log M) ========== */
+function renderExpSplitSVG(v, step) {
+  // step: 0 = 整串上標, 1 = 指數律拆成三顆並聯相乘, 2 = 10^log 雷射抵銷開根號
+  return `
+    <div class="holo-panel sim-canvas-panel" style="max-width:960px;width:100%">
+      <div class="sim-header">
+        <span class="sim-tag ${step >= 2 ? 'tag-emerald' : 'tag-amber'}">EXP × LOG SPLITTER // 指數律並聯核心拆解儀</span>
+        <span class="sim-readout">原式：<strong>${v.expr}</strong></span>
+      </div>
+      ${step === 0 ? `
+        <div class="ex-hero-expr">${v.expr}</div>
+        <div class="ex-hero-sub">口訣：指數的「相加」＝ 底數的「相乘」→ 10^(A＋B＋C) ＝ 10^A × 10^B × 10^C</div>
+      ` : `
+        <div class="ex-tri-grid ex-mult-grid">
+          ${v.terms.map((t, i) => `
+            <div class="ex-term-card ${step >= 1 ? 'lit' : ''} ${step >= 2 ? 'done' : ''}">
+              <div class="ex-term-kicker">CORE 0${i + 1} ${i > 0 ? '（× 相乘）' : ''}</div>
+              <div class="ex-term-raw">(10<sup>log ${t.m}</sup>)<sup>${t.cSym}</sup></div>
+              <div class="ex-term-arrow">${step >= 2 ? '⚡ 10^log 抵銷' : '↓'}</div>
+              <div class="ex-term-pow">${step >= 2 ? `${t.m}<sup>${t.c}</sup> ＝ <strong>${t.root}</strong>` : '等待 10^log 抵銷'}</div>
+              <div class="ex-term-note">${step >= 2 ? t.note : '套用 10^(log x) ＝ x'}</div>
+            </div>
+          `).join('')}
+        </div>
+        ${step >= 2 ? `<div class="ex-sum-bar">PARALLEL PRODUCT // ${v.terms.map(t => t.root).join(' × ')} ＝ <strong>？</strong>（切忌誤用相加！）</div>` : ''}
+      `}
+    </div>
+  `;
+}
+
+/* ========== EX-3：梅森質數星海高精度計算儀 ========== */
+function renderMersenneCalcSVG(v, computed) {
+  return `
+    <div class="holo-panel sim-canvas-panel cosmic-lens-panel" style="max-width:960px;width:100%">
+      <div class="sim-header">
+        <span class="sim-tag ${computed ? 'tag-emerald' : 'tag-cyan'}">MERSENNE PRECISION LAB // 梅森質數高精度位數儀</span>
+        <span class="sim-readout">${v.year} 年最大質數：<strong>2^(${v.expFmt}) − 1</strong></span>
+      </div>
+      <div class="ex-mersenne-grid">
+        <div class="ex-m-box">
+          <div class="ex-term-kicker">VERIFIED // 減 1 不退位</div>
+          <div class="ex-m-big">2<sup>${v.expFmt}</sup> − 1</div>
+          <div class="ex-term-note">2ⁿ 尾數循環 2→4→8→6，絕非 10ᵏ，故與 2ⁿ 同位數</div>
+        </div>
+        <div class="ex-m-box ${computed ? 'done' : ''}">
+          <div class="ex-term-kicker">PRECISION LOG₂ // 0.3010299957</div>
+          <div class="ex-m-big" style="color:${computed ? 'var(--amber)' : '#94A3B8'}">${computed ? v.exactLog : `${v.expFmt} × log 2`}</div>
+          <div class="ex-term-note">${computed ? `精準首數 ${v.charFmt}（若僅代 0.3010 會少算上千位！）` : '大指數必須使用高精度 log 2 避免截斷誤差'}</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 // === game.js ===
 /**
  * 《對數紀元：LOG-0 崩潰倒數》（LOG-ZERO: SCALE BREAKER）v2.0
@@ -4859,6 +5637,7 @@ const el = {
   btnHomeBgm: document.getElementById('btn-home-bgm'),
   btnHomeSfx: document.getElementById('btn-home-sfx'),
   btnReset: document.getElementById('btn-reset'),
+  exStripBtns: document.getElementById('ex-strip-btns'),
   worldGrid: document.getElementById('world-grid'),
 
   btnPlayHome: document.getElementById('btn-play-home'),
@@ -4906,9 +5685,14 @@ const el = {
   btnDojoBgm: document.getElementById('btn-dojo-bgm'),
   btnDojoSfx: document.getElementById('btn-dojo-sfx'),
   dojoQText: document.getElementById('dojo-q-text'),
+  dojoHintBar: document.getElementById('dojo-hint-bar'),
+  btnDojoHint: document.getElementById('btn-dojo-hint'),
+  dojoHintChips: document.getElementById('dojo-hint-chips'),
   dojoOptions: document.getElementById('dojo-options'),
   dojoBanner: document.getElementById('dojo-banner'),
   dojoBannerText: document.getElementById('dojo-banner-text'),
+  dojoStepsLadder: document.getElementById('dojo-steps-ladder'),
+  btnDojoRetry: document.getElementById('btn-dojo-retry'),
   btnDojoNext: document.getElementById('btn-dojo-next'),
 
   cinemaOverlay: document.getElementById('opening-cinema'),
@@ -5332,10 +6116,12 @@ function syncCoins(pop = false) {
 function syncAudioUI() {
   const track = sound.getCurrentTrack();
   const bgmOn = !sound.bgmMuted && sound.isRunning();
-  const label = sound.bgmMuted ? '♫ MUTE' : `♫ ${track.label}`;
+  const needsUnlock = !sound.bgmMuted && !sound.isRunning();
+  const label = sound.bgmMuted ? '♫ MUTE' : needsUnlock ? '♫ 點擊啟用配樂' : `♫ ${track.label}`;
   [el.btnHomeBgm, el.btnPlayBgm, el.btnDojoBgm].forEach(b => {
     b.textContent = label;
-    b.classList.toggle('muted', sound.bgmMuted || !bgmOn);
+    b.classList.toggle('muted', sound.bgmMuted);
+    b.classList.toggle('needs-unlock', needsUnlock);
   });
   if (el.btnCinemaAudio) {
     el.btnCinemaAudio.textContent = bgmOn ? '♫ 配樂播放中' : '♫ 點擊開啟配樂';
@@ -5925,6 +6711,22 @@ function renderHome() {
   const cleared = STAGES.filter(s => state.save.stars[s.id]).length;
   el.homeProgress.textContent = `CLEAR ${cleared} / ${STAGES.length}`;
 
+  // 渲染 EX 108 課綱指對一體特訓列
+  if (el.exStripBtns) {
+    el.exStripBtns.innerHTML = EX_STAGES.map(ex => {
+      const st = state.save.stars[ex.id] || 0;
+      const starBadge = st > 0 ? `<span class="ex-pill-stars">${'★'.repeat(st)}</span>` : '<span class="ex-pill-new">NEW</span>';
+      return `<button class="ex-pill-btn ${st > 0 ? 'cleared' : ''}" data-ex-id="${ex.id}" type="button" title="${ex.desc}"><b>${ex.code}</b><span>${ex.title}</span>${starBadge}</button>`;
+    }).join('');
+    el.exStripBtns.querySelectorAll('.ex-pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sound.click();
+        const inst = generateStageInstance(Number(btn.dataset.exId), false);
+        if (inst) startStage(inst);
+      });
+    });
+  }
+
   const nextStage = STAGES.find(s => !state.save.stars[s.id]);
   const nextId = nextStage ? nextStage.id : null;
 
@@ -6087,6 +6889,10 @@ function renderCurrentBeat() {
   else if (beat === 'chain_cancel') renderChainCancelBeat();
   else if (beat === 'toy_digits') renderToyDigitsBeat();
   else if (beat === 'ruler_band') renderRulerBandBeat();
+  else if (beat === 'ex_radical') renderExRadicalBeat();
+  else if (beat === 'ex_exp_split') renderExExpSplitBeat();
+  else if (beat === 'ex_mersenne_trap') renderExMersenneTrapBeat();
+  else if (beat === 'ex_mersenne_calc') renderExMersenneCalcBeat();
   else if (beat === 'pick') renderPickBeat();
 }
 
@@ -6541,12 +7347,149 @@ function renderRulerBandBeat() {
   }
 }
 
+/* ----- EX-1：分數指數 × 根號常用對數轉化節拍 ----- */
+function renderExRadicalBeat() {
+  const s = state.stage;
+  const v = s.exRadical;
+  const step = state.pumpStep; // 0 -> 1 -> 2
+  el.stageCenter.innerHTML = renderRadicalConvertSVG(v, step);
+
+  if (step === 0) {
+    el.actionDock.innerHTML = `<button id="btn-ex1-step" class="tac-btn btn-amber" type="button">步驟 1：將分數與根號全化成 10 的次方 ▸</button>`;
+    document.getElementById('btn-ex1-step').addEventListener('click', () => {
+      state.pumpStep = 1;
+      sound.powerPump(2, false);
+      triggerEnvFlash('sync');
+      fxPop('BASE 10 UNIFIED // 根號轉為分數次方');
+      renderExRadicalBeat();
+    });
+  } else if (step === 1) {
+    el.actionDock.innerHTML = `<button id="btn-ex1-step2" class="tac-btn btn-cyan" type="button">步驟 2：用常用對數直接讀出各次方 ▸</button>`;
+    document.getElementById('btn-ex1-step2').addEventListener('click', () => {
+      state.pumpStep = 2;
+      state.beatDone = true;
+      updateTelemetry();
+      sound.snapFill();
+      triggerEnvFlash('sync');
+      fxPop('EXPONENTS EXTRACTED // 準備相加鎖定');
+      renderExRadicalBeat();
+    });
+  } else {
+    el.actionDock.innerHTML = `<button id="btn-ex1-next" class="tac-btn btn-emerald" type="button">三項次方已抽出 ▸ 鎖定總和正解</button>`;
+    document.getElementById('btn-ex1-next').addEventListener('click', () => { sound.click(); nextBeat(); });
+  }
+}
+
+/* ----- EX-2：指數律並聯拆解 10^(Σ c·log M) 節拍 ----- */
+function renderExExpSplitBeat() {
+  const s = state.stage;
+  const v = s.exExpSplit;
+  const step = state.pumpStep; // 0 -> 1 -> 2
+  el.stageCenter.innerHTML = renderExpSplitSVG(v, step);
+
+  if (step === 0) {
+    el.actionDock.innerHTML = `<button id="btn-ex2-step" class="tac-btn btn-amber" type="button">步驟 1：用指數律把相加拆成 3 顆相乘核心 ▸</button>`;
+    document.getElementById('btn-ex2-step').addEventListener('click', () => {
+      state.pumpStep = 1;
+      sound.powerPump(2, false);
+      triggerEnvFlash('sync');
+      fxPop('SPLIT BY EXP LAW // 10^(A+B+C) ＝ 10^A·10^B·10^C');
+      renderExExpSplitBeat();
+    });
+  } else if (step === 1) {
+    el.actionDock.innerHTML = `<button id="btn-ex2-step2" class="tac-btn btn-crimson" type="button">步驟 2：雷射抵銷 10^(log x) 並開根號 ⚡</button>`;
+    document.getElementById('btn-ex2-step2').addEventListener('click', () => {
+      state.pumpStep = 2;
+      state.beatDone = true;
+      updateTelemetry();
+      sound.laserCancel();
+      triggerEnvFlash('sync');
+      fxPop(`CANCELED // ${v.terms.map(t => t.root).join(' × ')}`);
+      renderExExpSplitBeat();
+    });
+  } else {
+    el.actionDock.innerHTML = `<button id="btn-ex2-next" class="tac-btn btn-emerald" type="button">三顆核心就緒 ▸ 鎖定最終乘積</button>`;
+    document.getElementById('btn-ex2-next').addEventListener('click', () => { sound.click(); nextBeat(); });
+  }
+}
+
+/* ----- EX-3 Beat 1：梅森質數 2ⁿ − 1 減 1 不退位判定 ----- */
+function renderExMersenneTrapBeat() {
+  const v = state.stage.exMersenne;
+  const cards = [
+    { ok: true, title: '不會退位！與 2ⁿ 位數完全相同', desc: '因為 2ⁿ 的個位數只在 2 → 4 → 8 → 6 循環，絕不可能是 10ᵏ（尾數 0），減 1 絕不會少一位！' },
+    { ok: false, title: '會少一位！因為後面減了 1', desc: '直覺以為減 1 就會像 1000 − 1 ＝ 999 一樣退一位？先想想 2ⁿ 的尾數可能是 0 嗎！' }
+  ];
+  el.stageCenter.innerHTML = `
+    <div class="holo-panel sim-canvas-panel cosmic-lens-panel" style="max-width:880px;width:100%">
+      <div class="sim-header">
+        <span class="sim-tag tag-amber">MERSENNE CHECK // ${v.year} 年最大質數 2^(${v.expFmt}) − 1</span>
+        <span class="sim-readout">尾數循環檢查：2¹＝2, 2²＝4, 2³＝8, 2⁴＝16…</span>
+      </div>
+      <div class="trap-cards-row" style="margin-top:8px">
+        ${cards.map((c, i) => `
+          <button class="holo-panel trap-card" data-ok="${c.ok ? 1 : 0}" type="button">
+            <div class="trap-formula" style="font-size:1.15rem">${c.title}</div>
+            <div class="trap-desc">${c.desc}</div>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  el.actionDock.innerHTML = `<div style="font-family:var(--mono);font-size:0.98rem;font-weight:800;color:#E0F2FE">SELECT CORRECT LOGIC // 判斷 2^(${v.expFmt}) − 1 是否會因為減 1 而退位</div>`;
+
+  el.stageCenter.querySelectorAll('.trap-card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.ok === '1') {
+        sound.snapFill();
+        triggerEnvFlash('sync');
+        fxPop('VERIFIED // 2ⁿ 尾數絕不為 0，減 1 不退位！');
+        nextBeat();
+      } else {
+        btn.classList.add('wrong-soft');
+        consumeMistake('只有像 1000（10ᵏ）這種尾數全 0 的數字減 1 才會退位！2 的次方尾數只會是 2, 4, 8, 6，所以減 1 不會退位！', 'lin');
+      }
+    });
+  });
+}
+
+/* ----- EX-3 Beat 2：梅森質數星海高精度計算 ----- */
+function renderExMersenneCalcBeat() {
+  const v = state.stage.exMersenne;
+  const computed = state.beatDone;
+  el.stageCenter.innerHTML = renderMersenneCalcSVG(v, computed);
+
+  if (!computed) {
+    el.actionDock.innerHTML = `<button id="btn-ex3-calc" class="tac-btn btn-amber" type="button">啟動星海高精度模組：${v.expFmt} × 0.3010299957 ▸</button>`;
+    document.getElementById('btn-ex3-calc').addEventListener('click', () => {
+      state.beatDone = true;
+      updateTelemetry();
+      sound.powerPump(4, false);
+      triggerEnvFlash('sync');
+      fxPop(`PRECISION LOG // ${v.exactLog}`);
+      renderExMersenneCalcBeat();
+    });
+  } else {
+    el.actionDock.innerHTML = `<button id="btn-ex3-next" class="tac-btn btn-emerald" type="button">首數 ${v.charFmt} 已算出 ▸ 鎖定最終位數</button>`;
+    document.getElementById('btn-ex3-next').addEventListener('click', () => { sound.click(); nextBeat(); });
+  }
+}
+
 /* ----- 節拍：最終三選一 (pick) ----- */
 function renderPickBeat() {
   const s = state.stage;
   let summaryBig = '';
   let summarySub = '';
-  if (s.dbHigh) {
+  if (s.exRadical) {
+    summaryBig = s.exRadical.expr + ' ＝ ？';
+    summarySub = `指數轉化完成：${s.exRadical.terms.map(t => `(${t.val})`).join(' ＋ ')} ＝ ？`;
+  } else if (s.exExpSplit) {
+    summaryBig = s.exExpSplit.expr + ' ＝ ？';
+    summarySub = `三顆並聯核心開根號結果：${s.exExpSplit.terms.map(t => t.root).join(' × ')} ＝ ？（切記是相乘！）`;
+  } else if (s.exMersenne) {
+    summaryBig = `2^(${s.exMersenne.expFmt}) − 1 是幾位數？`;
+    summarySub = `高精度對數值 ${s.exMersenne.exactLog} → 首數 ${s.exMersenne.charFmt} 必須「＋1」！`;
+  } else if (s.dbHigh) {
     summaryBig = `${s.dbHigh} dB ÷ ${s.dbLow} dB 強度比 ＝ ？`;
     summarySub = `對數推導：(${s.dbHigh} − ${s.dbLow}) ÷ 10 ＝ ${s.dbDiffStep} → 強度相差 10${toSup(s.dbDiffStep)} 倍！`;
   } else if (s.digitBase) {
@@ -6745,10 +7688,12 @@ function openWinModal() {
   el.winNote.textContent = winDialogue.text;
   el.btnWinReplay.textContent = s.isFree ? '再玩一次' : '重刷變體題 ↻';
 
-  const isFinalBoss = !s.isFree && s.id === STAGES.length;
-  const hasNext = !s.isFree && s.id < STAGES.length;
-  el.btnWinNext.classList.toggle('hidden', !hasNext && !isFinalBoss);
-  el.btnWinNext.textContent = isFinalBoss ? '進入大結局：霓光黎明 ▸' : '下一任務 ▸';
+  const isEx = Boolean(s.isEx);
+  const isFinalBoss = !s.isFree && !isEx && s.id === STAGES.length;
+  const hasNextMain = !s.isFree && !isEx && s.id < STAGES.length;
+  const hasNextEx = isEx && s.id < 15;
+  el.btnWinNext.classList.toggle('hidden', !hasNextMain && !isFinalBoss && !hasNextEx);
+  el.btnWinNext.textContent = isFinalBoss ? '進入大結局：霓光黎明 ▸' : hasNextEx ? '下一道 EX 特訓 ▸' : '下一任務 ▸';
   el.modalWin.classList.remove('hidden');
 }
 
@@ -6813,19 +7758,42 @@ function renderArmory() {
   });
 }
 
-/* ========== 畫面 3：超頻賺晶核道場（全動態隨機出題 × 選項全洗牌，杜絕背答案！） ========== */
+/* ========== 畫面 3：超頻賺晶核 2.0（分步提示 ＋ 視覺演算階梯 ＋ 同型題趁熱重練閉環！） ========== */
 function startDojo() {
-  state.dojo = { list: generateDojoSession(6), idx: 0, score: 0, answered: false };
+  state.dojo = { list: generateDojoSession(6), idx: 0, score: 0, answered: false, hintLevel: 0, isRetry: false };
   setBackdrop('assets/bg-hub.webp', 'hub');
   showScreen('dojo');
   sound.playBgm('dojo');
   renderDojoQ();
 }
 
+function renderDojoHints() {
+  const d = state.dojo;
+  const item = d.list[d.idx];
+  const steps = item.steps || [item.ok];
+  const maxHint = Math.min(2, Math.max(1, steps.length - 1));
+  if (el.btnDojoHint) {
+    el.btnDojoHint.disabled = d.answered || d.hintLevel >= maxHint;
+    el.btnDojoHint.querySelector('span').textContent = d.hintLevel >= maxHint
+      ? `林凜提示已全開（${d.hintLevel}/${maxHint}）`
+      : `不會寫？林凜分步提示（${d.hintLevel}/${maxHint}）`;
+  }
+  if (el.dojoHintChips) {
+    if (d.hintLevel === 0) {
+      el.dojoHintChips.innerHTML = d.isRetry ? '<span class="dojo-retry-tag">同型題補考模式：獨立答對補賺 ＋1 💠！</span>' : '';
+    } else {
+      el.dojoHintChips.innerHTML = steps.slice(0, d.hintLevel)
+        .map((st, i) => `<div class="dojo-hint-chip"><b>STEP ${i + 1}</b> ${st}</div>`)
+        .join('');
+    }
+  }
+}
+
 function renderDojoQ() {
   const d = state.dojo;
   const item = d.list[d.idx];
   d.answered = false;
+  d.hintLevel = 0;
 
   el.dojoDots.innerHTML = d.list
     .map((_, i) => `<span class="beat-dot ${i < d.idx ? 'done' : i === d.idx ? 'active' : ''}"></span>`)
@@ -6833,6 +7801,9 @@ function renderDojoQ() {
 
   el.dojoQText.textContent = item.q;
   el.dojoBanner.classList.add('hidden');
+  if (el.btnDojoRetry) el.btnDojoRetry.classList.add('hidden');
+  renderDojoHints();
+
   el.dojoOptions.innerHTML = item.options
     .map((txt, i) => `<button class="dojo-opt" data-idx="${i}" type="button">${txt}</button>`)
     .join('');
@@ -6841,26 +7812,42 @@ function renderDojoQ() {
     btn.addEventListener('click', () => {
       if (d.answered) return;
       d.answered = true;
+      renderDojoHints();
       const chosen = Number(btn.dataset.idx);
+      const usedHint = d.hintLevel > 0;
       el.dojoOptions.querySelectorAll('.dojo-opt').forEach((b, i) => {
         b.disabled = true;
         if (i === item.ans) b.classList.add('is-ok');
         else if (i === chosen) b.classList.add('is-no');
       });
 
-      if (chosen === item.ans) {
+      const steps = item.steps || [item.ok];
+      if (el.dojoStepsLadder) {
+        el.dojoStepsLadder.innerHTML = steps
+          .map((st, i) => `<div class="dojo-step-card"><span>STEP ${i + 1}</span><p>${st}</p></div>`)
+          .join('');
+      }
+
+      if (chosen === item.ans && !usedHint) {
         d.score += 1;
         state.save.coins += 1;
         persistSave();
         syncCoins(true);
         triggerEnvFlash('sync');
         sound.coinEarn();
-        fxPop('＋1 CORE // 算力晶核充能');
-        el.dojoBannerText.textContent = `VERIFIED (+1 算力晶核) ｜ ${item.ok}`;
+        fxPop(d.isRetry ? 'MASTERED // 補考獨立答對 ＋1 💠' : '＋1 CORE // 算力晶核充能');
+        el.dojoBannerText.textContent = d.isRetry ? 'MASTERED (+1 算力晶核) // 同型題補考成功，觀念已徹底內化！' : 'VERIFIED (+1 算力晶核) // 獨立解碼成功！';
+        if (el.btnDojoRetry) el.btnDojoRetry.classList.add('hidden');
+      } else if (chosen === item.ans && usedHint) {
+        triggerEnvFlash('sync');
+        sound.snapFill();
+        el.dojoBannerText.textContent = 'LEARNED // 看過提示答對了！點「趁熱再練同型題」獨立算對一次可補賺 ＋1 💠！';
+        if (el.btnDojoRetry) el.btnDojoRetry.classList.remove('hidden');
       } else {
         triggerEnvFlash('alert');
         sound.alarmTrap();
-        el.dojoBannerText.textContent = `ANALYSIS ｜ ${item.ok}`;
+        el.dojoBannerText.textContent = 'ANALYSIS // 別慌！先看下方 3 步拆解，再按「趁熱再練同型題」換數字實戰一次！';
+        if (el.btnDojoRetry) el.btnDojoRetry.classList.remove('hidden');
       }
 
       el.btnDojoNext.textContent = d.idx + 1 >= d.list.length ? '結算返回 ▸' : '下一題 ▸';
@@ -7036,9 +8023,37 @@ function bindEvents() {
   el.storyOverlay.addEventListener('click', e => { if (e.target === el.btnStorySkip) return; advanceStory(); });
   el.btnStorySkip.addEventListener('click', e => { e.stopPropagation(); sound.click(); closeStory(); });
 
+  if (el.btnDojoHint) {
+    el.btnDojoHint.addEventListener('click', () => {
+      const d = state.dojo;
+      const item = d.list[d.idx];
+      if (!item || d.answered) return;
+      const maxHint = Math.min(2, Math.max(1, (item.steps || [item.ok]).length - 1));
+      if (d.hintLevel < maxHint) {
+        d.hintLevel += 1;
+        sound.click();
+        renderDojoHints();
+      }
+    });
+  }
+  if (el.btnDojoRetry) {
+    el.btnDojoRetry.addEventListener('click', () => {
+      const d = state.dojo;
+      const cur = d.list[d.idx];
+      if (!cur) return;
+      sound.snapFill();
+      const freshSame = generateDojoQuestionByIndex(cur.genIdx, cur.q);
+      d.list[d.idx] = freshSame;
+      d.isRetry = true;
+      renderDojoQ();
+      fxPop('SAME TYPE RETRY // 換數字再挑戰一次！');
+    });
+  }
+
   el.btnDojoNext.addEventListener('click', () => {
     sound.click();
     const d = state.dojo;
+    d.isRetry = false;
     if (d.idx + 1 < d.list.length) { d.idx += 1; renderDojoQ(); }
     else { sound.victory(); fxPop(`CORE SYNCED // ＋${d.score} 算力晶核`); showScreen('home'); }
   });
@@ -7055,13 +8070,17 @@ function bindEvents() {
     sound.click();
     el.modalWin.classList.add('hidden');
     if (!state.stage || state.stage.isFree) return;
-    if (state.stage.id === STAGES.length) {
+    if (state.stage.id === STAGES.length && !state.stage.isEx) {
       playStoryAct('ending', () => showScreen('home'));
       return;
     }
     const nextId = state.stage.id + 1;
     const next = generateStageInstance(nextId, false);
     if (!next) return;
+    if (next.isEx) {
+      startStage(next);
+      return;
+    }
     const nextWorld = WORLDS.find(w => w.id === next.world);
     if (nextWorld && next.world !== state.stage.world && !state.save.seenActs[nextWorld.actKey]) {
       playStoryAct(nextWorld.actKey, () => startStage(next));
