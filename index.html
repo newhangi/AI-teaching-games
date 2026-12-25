@@ -676,7 +676,7 @@
       <div class="hero-text">
         <div class="hero-kicker"><span class="pulse-dot"></span> AI 協作教學實驗室・持續開發更新中</div>
         <h1>🎮 AI 互動教學遊戲百寶箱</h1>
-        <p>這裡的所有互動遊戲，皆透過 <strong>AI 協作針對真實教學現場痛點量身打造</strong>——把學生最容易卡關的注音聲調、九九乘法、因數與倍數辨識、和差與雞兔同籠、速率追趕等單元，轉化為看得懂、玩得開心的闖關任務！</p>
+        <p>這裡的所有互動遊戲，皆透過 <strong>AI 協作針對真實教學現場痛點量身打造</strong>——把學生最容易卡關的注音聲調、九九乘法、因數與倍數辨識、和差、雞兔同籠、植樹問題與速率追趕等單元，轉化為看得懂、玩得開心的闖關任務！</p>
         <div class="hero-stats" id="hero-stats"></div>
       </div>
       <div class="search-box">
@@ -1255,6 +1255,72 @@ const THUMBS = {
       <line x1="13" y1="13" x2="26" y2="26" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round"/>
     </g>
     <text x="200" y="214" text-anchor="middle" font-size="13.5" font-weight="900" fill="#fde68a">🔎 六階推理案件 × 自由出題實驗室</text>
+  </svg>`,
+
+  beaverTree: `<svg viewBox="0 0 400 238" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bg-bt" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0ea5e9"/>
+        <stop offset="56%" stop-color="#7dd3fc"/>
+        <stop offset="100%" stop-color="#dcfce7"/>
+      </linearGradient>
+    </defs>
+    <rect width="400" height="238" fill="url(#bg-bt)"/>
+    <!-- Rolling Hills -->
+    <path d="M0 160 Q110 112 220 154 T400 144 L400 238 L0 238 Z" fill="#4ade80"/>
+    <!-- Sunny Planting Road -->
+    <rect x="0" y="156" width="400" height="32" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+    <line x1="58" y1="172" x2="342" y2="172" stroke="#d97706" stroke-width="3" stroke-dasharray="8 6"/>
+    <!-- 4 Planted Trees along the road -->
+    <g transform="translate(64, 134)">
+      <rect x="-5" y="6" width="10" height="24" fill="#92400e"/>
+      <circle cx="0" cy="-4" r="22" fill="#16a34a" stroke="#14532d" stroke-width="2.2"/>
+      <circle cx="-11" cy="4" r="13" fill="#22c55e"/>
+      <circle cx="11" cy="4" r="13" fill="#15803d"/>
+    </g>
+    <g transform="translate(154, 134)">
+      <rect x="-5" y="6" width="10" height="24" fill="#92400e"/>
+      <circle cx="0" cy="-4" r="22" fill="#16a34a" stroke="#14532d" stroke-width="2.2"/>
+      <circle cx="-11" cy="4" r="13" fill="#22c55e"/>
+      <circle cx="11" cy="4" r="13" fill="#15803d"/>
+    </g>
+    <g transform="translate(244, 134)">
+      <rect x="-5" y="6" width="10" height="24" fill="#92400e"/>
+      <circle cx="0" cy="-4" r="22" fill="#16a34a" stroke="#14532d" stroke-width="2.2"/>
+      <circle cx="-11" cy="4" r="13" fill="#22c55e"/>
+      <circle cx="11" cy="4" r="13" fill="#15803d"/>
+    </g>
+    <!-- Cute Beaver Gardener on Right -->
+    <g transform="translate(332, 128)">
+      <!-- Straw Hat -->
+      <ellipse cx="0" cy="-24" rx="30" ry="7" fill="#fde047" stroke="#b45309" stroke-width="2.2"/>
+      <path d="M-16 -24 C-14 -40 14 -40 16 -24 Z" fill="#facc15" stroke="#b45309" stroke-width="2.2"/>
+      <!-- Ears & Head -->
+      <circle cx="-22" cy="-14" r="8" fill="#92400e"/>
+      <circle cx="22" cy="-14" r="8" fill="#92400e"/>
+      <circle cx="0" cy="4" r="28" fill="#b45309" stroke="#451a03" stroke-width="2.5"/>
+      <ellipse cx="0" cy="12" rx="14" ry="9" fill="#fef3c7"/>
+      <ellipse cx="0" cy="8" rx="5" ry="3.2" fill="#451a03"/>
+      <!-- Cute Buck Teeth -->
+      <rect x="-4.5" y="16" width="4.2" height="6" rx="1" fill="#fff" stroke="#451a03" stroke-width="1.2"/>
+      <rect x="0.3" y="16" width="4.2" height="6" rx="1" fill="#fff" stroke="#451a03" stroke-width="1.2"/>
+      <circle cx="-10" cy="-2" r="3.6" fill="#1e293b"/>
+      <circle cx="10" cy="-2" r="3.6" fill="#1e293b"/>
+      <circle cx="-9" cy="-3.2" r="1.3" fill="#fff"/>
+      <circle cx="11" cy="-3.2" r="1.3" fill="#fff"/>
+      <ellipse cx="-16" cy="7" rx="4.5" ry="2.6" fill="#fb7185" opacity="0.75"/>
+      <ellipse cx="16" cy="7" rx="4.5" ry="2.6" fill="#fb7185" opacity="0.75"/>
+    </g>
+    <!-- Interval Brackets -->
+    <path d="M68 92 Q109 76 150 92" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 4"/>
+    <path d="M158 92 Q199 76 240 92" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 4"/>
+    <rect x="86" y="64" width="46" height="20" rx="10" fill="rgba(15,23,42,0.72)"/>
+    <text x="109" y="78" text-anchor="middle" font-size="11" font-weight="900" fill="#fde047">間隔 1</text>
+    <rect x="176" y="64" width="46" height="20" rx="10" fill="rgba(15,23,42,0.72)"/>
+    <text x="199" y="78" text-anchor="middle" font-size="11" font-weight="900" fill="#fde047">間隔 2</text>
+    <!-- Bottom Banner -->
+    <rect x="102" y="196" width="196" height="30" rx="15" fill="#064e3b" stroke="#6ee7b7" stroke-width="2"/>
+    <text x="200" y="216" text-anchor="middle" font-size="14" font-weight="900" fill="#a7f3d0">🌱 一滑種樹樂・植樹問題</text>
   </svg>`
 };
 
@@ -1426,6 +1492,21 @@ const GAMES = [
     btnC1: '#d97706', btnC2: '#4f46e5'
   },
   {
+    id: 'tree-planting',
+    file: 'tree-planting.html',
+    title: '海狸造林社：一滑種樹樂！',
+    desc: '跟著海狸園藝師走訪六大森林園區！用手指一滑種下樹苗，親眼看懂「兩頭都種、小屋擋住、圓形湖畔環道」三大經典植樹問題，免背公式輕鬆掌握間隔與棵數關係！',
+    subject: '數學',
+    sectionId: 'bear-math',
+    grade: '六年級',
+    unit: '怎樣解題・植樹問題',
+    ribbon: '一滑種樹',
+    features: ['六大園區', '間隔直覺學'],
+    thumb: 'beaverTree',
+    tagBg: 'rgba(16, 185, 129, 0.22)', tagFg: '#6ee7b7',
+    btnC1: '#10b981', btnC2: '#059669'
+  },
+  {
     id: 'chaser-speed',
     file: 'chaser-speed.html',
     title: '追擊者：速率追趕大冒險',
@@ -1461,7 +1542,7 @@ const SECTIONS = [
   { id: 'zhuyin', icon: '📘', bg: '#fdf2f8', title: '國語・注音符號樂園', sub: '一年級注音拼讀、聲調與閱讀理解綜合闖關' },
   { id: 'times99', icon: '🍓', bg: '#f0fdf4', title: '數學・九九乘法果園', sub: '二年級九九乘法練習，支援單人闖關與雙人對戰' },
   { id: 'phantom', icon: '🎩', bg: '#eef2ff', title: '數學・因數與倍數《怪盜分工錄》系列', sub: '五年級完整五部曲：依序從因數、GCF、倍數、LCM 一路挑戰到段考魔王戰！' },
-  { id: 'bear-math', icon: '🐻', bg: '#fff7ed', title: '數學・怎樣解題《黑熊解題》系列', sub: '六年級經典應用題：從甜點店和差問題、鞋店雞兔入門到黑熊偵探高手推理！' },
+  { id: 'bear-math', icon: '🐻', bg: '#fff7ed', title: '數學・怎樣解題《黑熊＆海狸解題》系列', sub: '六年級經典應用題：和差問題、雞兔同籠（入門／高手版）與海狸植樹問題，從一滑直覺到深度推理！' },
   { id: 'speed', icon: '⚓', bg: '#eff6ff', title: '數學・速率與追趕問題', sub: '六年級線段圖直覺教學＋海盜王追及大冒險' },
   { id: 'ai', icon: '🤖', bg: '#f0fdfa', title: '跨領域・AI 素養與密室逃脫', sub: '結合校園場景與邏輯思考的互動解謎冒險' }
 ];
