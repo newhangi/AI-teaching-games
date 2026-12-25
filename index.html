@@ -676,7 +676,7 @@
       <div class="hero-text">
         <div class="hero-kicker"><span class="pulse-dot"></span> AI 協作教學實驗室・持續開發更新中</div>
         <h1>🎮 AI 互動教學遊戲百寶箱</h1>
-        <p>這裡的所有互動遊戲，皆透過 <strong>AI 協作針對真實教學現場痛點量身打造</strong>——把學生最容易卡關的注音聲調、九九乘法、因數與倍數辨識、和差、雞兔同籠、植樹問題與速率追趕等單元，轉化為看得懂、玩得開心的闖關任務！</p>
+        <p>這裡的所有互動遊戲，皆透過 <strong>AI 協作針對真實教學現場痛點量身打造</strong>——從國小注音聲調、九九乘法、因數倍數、和差與雞兔植樹、速率追趕，一路涵蓋到高中對數模擬，把容易卡關的關鍵概念轉化為看得懂、玩得開心的闖關任務！</p>
         <div class="hero-stats" id="hero-stats"></div>
       </div>
       <div class="search-box">
@@ -1321,6 +1321,53 @@ const THUMBS = {
     <!-- Bottom Banner -->
     <rect x="102" y="196" width="196" height="30" rx="15" fill="#064e3b" stroke="#6ee7b7" stroke-width="2"/>
     <text x="200" y="216" text-anchor="middle" font-size="14" font-weight="900" fill="#a7f3d0">🌱 一滑種樹樂・植樹問題</text>
+  </svg>`,
+
+  logZero: `<svg viewBox="0 0 400 238" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bg-lz" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#050814"/>
+        <stop offset="52%" stop-color="#0c1b33"/>
+        <stop offset="100%" stop-color="#1e1b4b"/>
+      </linearGradient>
+      <radialGradient id="glow-lz" cx="50%" cy="48%" r="48%">
+        <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="400" height="238" fill="url(#bg-lz)"/>
+    <rect width="400" height="238" fill="url(#glow-lz)"/>
+    <!-- Sci-Fi Orbit Rings -->
+    <g transform="translate(200, 114)" fill="none">
+      <circle r="76" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="14 8 4 8" opacity="0.55"/>
+      <circle r="58" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="32 14" opacity="0.55"/>
+      <polygon points="0,-46 46,0 0,46 -46,0" fill="rgba(7,11,20,0.82)" stroke="#00f0ff" stroke-width="2.6"/>
+      <polygon points="0,-36 36,0 0,36 -36,0" stroke="#38bdf8" stroke-width="1" opacity="0.5"/>
+    </g>
+    <!-- Logarithmic Curve Overlay -->
+    <path d="M56 186 Q104 114 196 92 T348 64" fill="none" stroke="#38bdf8" stroke-width="3" opacity="0.72"/>
+    <path d="M56 186 Q142 174 220 120 T336 42" fill="none" stroke="#f472b6" stroke-width="2.4" stroke-dasharray="5 4" opacity="0.65"/>
+    <!-- Left Scale Ticks (10^0 ~ 10^4) -->
+    <g stroke="#00f0ff" stroke-width="1.4" fill="#7dd3fc" font-family="monospace" font-size="10" opacity="0.85">
+      <line x1="22" y1="54" x2="22" y2="188"/>
+      <line x1="16" y1="62" x2="28" y2="62"/><text x="32" y="66">10⁴</text>
+      <line x1="16" y1="102" x2="28" y2="102"/><text x="32" y="106">10²</text>
+      <line x1="16" y1="142" x2="28" y2="142"/><text x="32" y="146">10¹</text>
+      <line x1="16" y1="182" x2="28" y2="182"/><text x="32" y="186">10⁰</text>
+    </g>
+    <!-- Right Telemetry Ticks -->
+    <g stroke="#fbbf24" stroke-width="1.4" fill="#fde68a" font-family="monospace" font-size="10" opacity="0.85">
+      <line x1="378" y1="54" x2="378" y2="188"/>
+      <line x1="372" y1="68" x2="384" y2="68"/><text x="332" y="72">dB / pH</text>
+      <line x1="372" y1="118" x2="384" y2="118"/><text x="338" y="122">LOG.N</text>
+      <line x1="372" y1="170" x2="384" y2="170"/><text x="342" y="174">ZERO</text>
+    </g>
+    <!-- Center Emblem Text -->
+    <text x="200" y="110" text-anchor="middle" font-family="monospace" font-size="22" font-weight="900" fill="#00f0ff">LOG-0</text>
+    <text x="200" y="128" text-anchor="middle" font-size="11" font-weight="900" fill="#fde047">SCALE BREAKER</text>
+    <!-- Bottom HUD Tag -->
+    <rect x="92" y="196" width="216" height="30" rx="15" fill="rgba(7,11,20,0.86)" stroke="#00f0ff" stroke-width="1.8"/>
+    <text x="200" y="216" text-anchor="middle" font-size="13.5" font-weight="900" fill="#a5f3fc">🌌 對數紀元・12 大危機模擬</text>
   </svg>`
 };
 
@@ -1522,6 +1569,21 @@ const GAMES = [
     btnC1: '#1d4ed8', btnC2: '#0284c7'
   },
   {
+    id: 'log-zero',
+    file: 'log-zero-scale-breaker.html',
+    title: '對數紀元：LOG-0 崩潰倒數',
+    desc: '科幻動畫風高中對數大作！4 大章節 × 12 道真實危機模擬（木馬翻倍、半衰期、分貝音浪、換底光橋、酸鹼 pH 與強震能量），內建防背題隨機參數、70+ 題超頻道場與老師出題台！',
+    subject: '數學',
+    sectionId: 'highschool-log',
+    grade: '高中',
+    unit: '指數與對數',
+    ribbon: '4章12關・科幻大作',
+    features: ['超頻道場', '老師出題台'],
+    thumb: 'logZero',
+    tagBg: 'rgba(0, 240, 255, 0.16)', tagFg: '#67e8f9',
+    btnC1: '#06b6d4', btnC2: '#4f46e5'
+  },
+  {
     id: 'wenxin-ai-escape',
     file: 'wenxin-ai-escape.html',
     title: '文欣 AI 密逃',
@@ -1544,6 +1606,7 @@ const SECTIONS = [
   { id: 'phantom', icon: '🎩', bg: '#eef2ff', title: '數學・因數與倍數《怪盜分工錄》系列', sub: '五年級完整五部曲：依序從因數、GCF、倍數、LCM 一路挑戰到段考魔王戰！' },
   { id: 'bear-math', icon: '🐻', bg: '#fff7ed', title: '數學・怎樣解題《黑熊＆海狸解題》系列', sub: '六年級經典應用題：和差問題、雞兔同籠（入門／高手版）與海狸植樹問題，從一滑直覺到深度推理！' },
   { id: 'speed', icon: '⚓', bg: '#eff6ff', title: '數學・速率與追趕問題', sub: '六年級線段圖直覺教學＋海盜王追及大冒險' },
+  { id: 'highschool-log', icon: '🌌', bg: '#ecfeff', title: '高中數學・指數與對數《對數紀元》', sub: '高中科幻戰術模擬：透過真實危機任務制霸對數運算、換底公式與科學應用！' },
   { id: 'ai', icon: '🤖', bg: '#f0fdfa', title: '跨領域・AI 素養與密室逃脫', sub: '結合校園場景與邏輯思考的互動解謎冒險' }
 ];
 
@@ -1561,7 +1624,7 @@ const SUBJECTS = [
   { key: 'AI 與解謎', label: '🤖 AI 與解謎' }
 ];
 
-const GRADES = ['全部', '一年級', '二年級', '五年級', '六年級', '跨年級'];
+const GRADES = ['全部', '一年級', '二年級', '五年級', '六年級', '高中', '跨年級'];
 
 function renderStats() {
   const subjectsCount = new Set(GAMES.map(g => g.subject)).size;
