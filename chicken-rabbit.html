@@ -216,6 +216,36 @@ html, body {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
+/* 店面主打潮鞋展示玻璃小櫥窗（點擊可隨時打開鞋櫃換穿！） */
+.sf-equipped-showcase {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 2.5px solid var(--gold);
+  box-shadow: 0 3px 0 rgba(28, 25, 23, 0.35), 0 0 12px rgba(250, 204, 21, 0.35);
+  color: #FEF08A;
+  font-size: 0.76rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.sf-equipped-showcase:hover { transform: translateY(-1px) scale(1.04); }
+.sf-equipped-showcase.is-legend {
+  background: linear-gradient(90deg, #451A03 0%, #78350F 55%, #451A03 100%);
+  border-color: #FEF08A;
+  box-shadow: 0 3px 0 #78350F, 0 0 18px rgba(250, 204, 21, 0.85);
+}
+.sf-shoe-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+}
+.sf-shoe-perk { letter-spacing: 0.02em; }
+
 .sf-stage-gems {
   display: flex;
   align-items: center;
@@ -1408,7 +1438,20 @@ button:active { transform: scale(0.95) translateY(2px); }
   65% { transform: scale(0.92) rotate(3deg); }
 }
 
-.brick-emoji { font-size: 2.3rem; line-height: 1; }
+.brick-emoji {
+  font-size: 2.3rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.brick-shoe-img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 5px rgba(28, 25, 23, 0.45));
+}
 .brick-num {
   font-family: 'Bungee', var(--font);
   font-size: 2.6rem;
@@ -1570,6 +1613,40 @@ button:active { transform: scale(0.95) translateY(2px); }
   border-color: #D97706;
   box-shadow: 0 6px 0 #92400E, 0 0 18px rgba(250, 204, 21, 0.5);
 }
+
+/* 裝備傳說飛翼鞋時，每隻升級兔子卡片長出閃亮天使金翼徽章＋流光金框！ */
+.board-card.legend-equipped .tile.state-b {
+  border-color: #F59E0B;
+  box-shadow: 0 6px 0 #92400E, 0 0 22px rgba(250, 204, 21, 0.85), 0 0 0 2px rgba(254, 240, 138, 0.9);
+}
+.board-card.legend-equipped .tile.state-b::before {
+  content: '🪽';
+  position: absolute;
+  top: -10px;
+  left: -8px;
+  font-size: 1.15rem;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+  z-index: 6;
+  pointer-events: none;
+  animation: wingFlutter 0.9s ease-in-out infinite alternate;
+}
+@keyframes wingFlutter {
+  from { transform: rotate(-10deg) translateY(0); }
+  to { transform: rotate(8deg) translateY(-3px); }
+}
+
+/* 裝備稀有／史詩／超稀有潮鞋時，卡片自帶專屬主題柔光 */
+.board-card.shoe-aura .tile.state-a {
+  box-shadow: 0 6px 0 #0E7490, 0 0 16px var(--shoe-glow, rgba(34, 211, 238, 0.4));
+}
+
+.shoe-slot-perk {
+  font-size: 0.64rem;
+  font-weight: 900;
+  color: #0369A1;
+  line-height: 1.15;
+}
+.shoe-slot.equipped .shoe-slot-perk { color: #92400E; }
 
 .tile.state-b.over-shiver {
   background: linear-gradient(180deg, #FFF1F2 0%, #FECDD3 100%);
@@ -2267,7 +2344,10 @@ button:active { transform: scale(0.95) translateY(2px); }
   .storefront-bar { padding: 15px 12px 8px; }
   .board-bear-peek { width: 38px; height: 38px; border-radius: 11px; }
   .sf-plaque { padding: 3px 10px; }
-  .sf-shop-name { font-size: 0.88rem; }
+  .sf-shop-name { font-size: 0.84rem; }
+  .sf-equipped-showcase { padding: 3px 7px 3px 4px; gap: 4px; font-size: 0.68rem; }
+  .sf-shoe-img { width: 22px; height: 22px; }
+  .brick-shoe-img { width: 42px; height: 42px; }
   .sf-gem { width: 14px; height: 14px; }
   .shelf-deco-boxes { display: none; }
   .tile { width: 84px; height: 84px; border-radius: 18px; }
@@ -2416,7 +2496,7 @@ button:active { transform: scale(0.95) translateY(2px); }
         <button id="btn-splash-start" class="btn-play-mega big-pulse" type="button">▶ 馬上幫黑熊開店！</button>
         <div class="splash-sub-links">
           <button id="btn-splash-map" class="btn-sub-pill" type="button">🗺️ 分店地圖</button>
-          <a href="./黑熊偵探-雞兔同籠-高手推理版-單檔離線版.html" class="btn-sub-pill pro">🧠 高手推理版</a>
+          <a href="./chicken-rabbit-pro.html" class="btn-sub-pill pro">🧠 高手推理版</a>
         </div>
       </div>
     </div>
@@ -2492,7 +2572,7 @@ button:active { transform: scale(0.95) translateY(2px); }
       </section>
 
       <div class="pro-portal">
-        <a id="link-pro-edition" href="./黑熊偵探-雞兔同籠-高手推理版-單檔離線版.html" class="btn-pro-portal">
+        <a id="link-pro-edition" href="./chicken-rabbit-pro.html" class="btn-pro-portal">
           🧠 想挑戰文字推理與算式？前往《黑熊偵探・高手推理版》→
         </a>
       </div>
@@ -2539,6 +2619,10 @@ button:active { transform: scale(0.95) translateY(2px); }
                 <span id="sf-shop-name" class="sf-shop-name">陽光新手鞋店</span>
               </div>
             </div>
+            <button id="sf-equipped-showcase" class="sf-equipped-showcase" type="button" title="點此打開鞋櫃換穿潮鞋！">
+              <img id="sf-shoe-img" class="sf-shoe-img" alt="目前裝備潮鞋" draggable="false" />
+              <span id="sf-shoe-perk" class="sf-shoe-perk">經典款</span>
+            </button>
             <div id="sf-stage-gems" class="sf-stage-gems" aria-label="分店關卡進度"></div>
           </div>
         </div>
@@ -2631,7 +2715,7 @@ button:active { transform: scale(0.95) translateY(2px); }
         <div class="chest-sub-row">
           <button id="btn-chest-gacha" class="btn-soft-gacha" type="button">🎁 去抽鞋盒盲盒</button>
           <button id="btn-chest-home" class="btn-soft-light" type="button">回分店地圖</button>
-          <a id="btn-chest-pro" href="./黑熊偵探-雞兔同籠-高手推理版-單檔離線版.html" class="btn-soft-pro hidden">🧠 挑戰高手版</a>
+          <a id="btn-chest-pro" href="./chicken-rabbit-pro.html" class="btn-soft-pro hidden">🧠 挑戰高手版</a>
         </div>
       </div>
     </div>
@@ -2800,14 +2884,14 @@ const ENTITY_ICONS = {
  * - 裝備任意潮鞋後，會直接換到遊戲胡桃木鞋架、飛入球鞋動畫與指尖滑動光帶顏色上！
  */
 const SHOE_COLLECTION = [
-  { id: 'classic', name: '經典金黃潮鞋', rarity: 'N', rarityLabel: '經典款', weight: 0, img: ART_ASSETS.shoeGold, trail: '#FACC15' },
-  { id: 'mint', name: '薄荷海風潮鞋', rarity: 'R', rarityLabel: '稀有 R', weight: 28, img: ART_ASSETS.shoeMint, trail: '#2DD4BF' },
-  { id: 'berry', name: '草莓甜心潮鞋', rarity: 'R', rarityLabel: '稀有 R', weight: 28, img: ART_ASSETS.shoeBerry, trail: '#FB7185' },
-  { id: 'crystal', name: '冰晶鑽石潮鞋', rarity: 'SR', rarityLabel: '史詩 SR', weight: 17, img: ART_ASSETS.shoeCrystal, trail: '#38BDF8' },
-  { id: 'flame', name: '閃電烈焰潮鞋', rarity: 'SR', rarityLabel: '史詩 SR', weight: 15, img: ART_ASSETS.shoeFlame, trail: '#FB923C' },
-  { id: 'rainbow', name: '彩虹馬卡龍鞋', rarity: 'SSR', rarityLabel: '超稀有 SSR', weight: 6, img: ART_ASSETS.shoeRainbow, trail: 'rainbow' },
-  { id: 'galaxy', name: '星空銀河夜光鞋', rarity: 'SSR', rarityLabel: '超稀有 SSR', weight: 5, img: ART_ASSETS.shoeGalaxy, trail: '#A78BFA' },
-  { id: 'legend_wings', name: '👑 黃金飛翼傳說鞋', rarity: 'UR', rarityLabel: '傳說 UR', weight: 1, img: ART_ASSETS.shoeLegendWings, trail: 'rainbow', isLegend: true, directCost: 5000 }
+  { id: 'classic', name: '經典金黃潮鞋', rarity: 'N', rarityLabel: '經典款', weight: 0, img: ART_ASSETS.shoeGold, trail: '#FACC15', coinBonus: 0, extraShots: 0, perkShort: '經典原味', perkDesc: '黑熊鞋店招牌基本款！' },
+  { id: 'mint', name: '薄荷海風潮鞋', rarity: 'R', rarityLabel: '稀有 R', weight: 28, img: ART_ASSETS.shoeMint, trail: '#2DD4BF', coinBonus: 0.1, extraShots: 0, perkShort: '🪙＋10%', perkDesc: '過關金幣 ＋10% ・ 清爽薄荷光帶！' },
+  { id: 'berry', name: '草莓甜心潮鞋', rarity: 'R', rarityLabel: '稀有 R', weight: 28, img: ART_ASSETS.shoeBerry, trail: '#FB7185', coinBonus: 0.1, extraShots: 0, perkShort: '🪙＋10%', perkDesc: '過關金幣 ＋10% ・ 草莓甜心光帶！' },
+  { id: 'crystal', name: '冰晶鑽石潮鞋', rarity: 'SR', rarityLabel: '史詩 SR', weight: 17, img: ART_ASSETS.shoeCrystal, trail: '#38BDF8', coinBonus: 0.2, extraShots: 0, perkShort: '🪙＋20%', perkDesc: '過關金幣 ＋20% ・ 冰晶閃耀光帶！' },
+  { id: 'flame', name: '閃電烈焰潮鞋', rarity: 'SR', rarityLabel: '史詩 SR', weight: 15, img: ART_ASSETS.shoeFlame, trail: '#FB923C', coinBonus: 0.2, extraShots: 0, perkShort: '🪙＋20%', perkDesc: '過關金幣 ＋20% ・ 烈焰火花光帶！' },
+  { id: 'rainbow', name: '彩虹馬卡龍鞋', rarity: 'SSR', rarityLabel: '超稀有 SSR', weight: 6, img: ART_ASSETS.shoeRainbow, trail: 'rainbow', coinBonus: 0.3, extraShots: 0, perkShort: '🪙＋30% 🌈', perkDesc: '過關金幣 ＋30% ・ 七彩彩虹星塵光帶！' },
+  { id: 'galaxy', name: '星空銀河夜光鞋', rarity: 'SSR', rarityLabel: '超稀有 SSR', weight: 5, img: ART_ASSETS.shoeGalaxy, trail: '#A78BFA', coinBonus: 0.3, extraShots: 0, perkShort: '🪙＋30% ✨', perkDesc: '過關金幣 ＋30% ・ 銀河星光特效！' },
+  { id: 'legend_wings', name: '👑 黃金飛翼傳說鞋', rarity: 'UR', rarityLabel: '傳說 UR', weight: 1, img: ART_ASSETS.shoeLegendWings, trail: 'rainbow', coinBonus: 0.5, extraShots: 1, perkShort: '🪙＋50% ⚡＋1', perkDesc: '過關金幣 ＋50% ・ 限次關卡多送 ＋1 次出手 ・ 彩虹光帶＋天使金翼！', isLegend: true, directCost: 5000 }
 ];
 
 
@@ -4156,6 +4240,9 @@ const el = {
   boardCard: document.getElementById('board-card'),
   boardBearPeek: document.getElementById('board-bear-peek'),
   sfShopName: document.getElementById('sf-shop-name'),
+  sfEquippedShowcase: document.getElementById('sf-equipped-showcase'),
+  sfShoeImg: document.getElementById('sf-shoe-img'),
+  sfShoePerk: document.getElementById('sf-shoe-perk'),
   sfStageGems: document.getElementById('sf-stage-gems'),
   themeCastStrip: document.getElementById('theme-cast-strip'),
   shelfZone: document.getElementById('shelf-zone'),
@@ -4271,9 +4358,21 @@ function getEquippedShoeMarkup() {
 }
 
 function syncLegendCrownUI() {
-  const isLegend = state.save.equippedShoe === 'legend_wings';
+  const eq = getEquippedShoe();
+  const isLegend = eq.id === 'legend_wings';
   if (el.boardBearPeek) el.boardBearPeek.classList.toggle('legend-crown', isLegend);
   if (el.homeBear) el.homeBear.classList.toggle('legend-crown', isLegend);
+  if (el.boardCard) {
+    el.boardCard.classList.toggle('legend-equipped', isLegend);
+    el.boardCard.classList.toggle('shoe-aura', eq.id !== 'classic');
+    const glowColor = eq.trail === 'rainbow' ? 'rgba(250, 204, 21, 0.7)' : eq.trail;
+    el.boardCard.style.setProperty('--shoe-glow', glowColor);
+  }
+  if (el.sfEquippedShowcase) {
+    el.sfEquippedShowcase.classList.toggle('is-legend', isLegend);
+    if (el.sfShoeImg) el.sfShoeImg.src = eq.img;
+    if (el.sfShoePerk) el.sfShoePerk.textContent = eq.perkShort || '經典款';
+  }
 }
 
 function persistSave() {
@@ -4838,10 +4937,14 @@ function renderHome() {
 
 /* ========== 載入關卡 ========== */
 function startStage(stageConfig) {
+  const eqShoe = getEquippedShoe();
   state.stage = stageConfig;
   state.isClearing = false;
   state.upgradeShots = 0;
-  state.shotsLeft = stageConfig.maxShots; // null = 無限
+  // 傳說飛翼鞋被動技能：限次大鞋磚關卡額外多送 +1 次出手次數！
+  state.shotsLeft = stageConfig.maxShots !== null
+    ? stageConfig.maxShots + (eqShoe.extraShots || 0)
+    : null;
   state.cursorIdx = -1;
   state.xrayIndices.clear();
   state.isPointerDown = false;
@@ -5132,7 +5235,12 @@ function renderShelf({ brickHit = false } = {}) {
   el.shelfBrick.classList.toggle('hidden', !useBrick);
 
   if (useBrick) {
-    el.brickEmoji.textContent = S.theme.itemEmoji;
+    if (S.theme.itemEmoji === '👟') {
+      const eq = getEquippedShoe();
+      el.brickEmoji.innerHTML = `<img src="${eq.img}" class="brick-shoe-img" alt="${eq.name}" draggable="false" />`;
+    } else {
+      el.brickEmoji.textContent = S.theme.itemEmoji;
+    }
     el.brickNum.textContent = remaining;
     el.brickBlock.classList.remove('shattered', 'cracked', 'hit-shake');
     if (remaining === 0 && bareCount === 0) el.brickBlock.classList.add('shattered');
@@ -5295,7 +5403,9 @@ function processTileDuringSwipe(idx, clientX, clientY) {
     refreshTileNode(idx, { pop: true });
     sound.swipePop(state.swipeStreak++);
     haptic(10);
-    spawnTileSparks(tileEl, '#22D3EE');
+    const eq = getEquippedShoe();
+    const sparkColor = eq.trail === 'rainbow' ? '#FACC15' : (eq.id === 'classic' ? '#22D3EE' : eq.trail);
+    spawnTileSparks(tileEl, sparkColor);
     spawnFlyingParticle(el.shelfZone, tileEl, state.stage.theme.itemEmoji);
     renderShelf({ brickHit: true });
     checkStageClear();
@@ -5565,7 +5675,10 @@ function checkStageClear({ isOneShot = false } = {}) {
   updateComboUI();
 
   const oneShotBonus = !S.realtimeUpgrade && isOneShot;
-  const reward = (100 + Math.min(state.combo, 5) * 20) * (oneShotBonus ? 2 : 1);
+  const baseReward = (100 + Math.min(state.combo, 5) * 20) * (oneShotBonus ? 2 : 1);
+  const eqShoe = getEquippedShoe();
+  const bonusPct = eqShoe.coinBonus || 0;
+  const reward = Math.round(baseReward * (1 + bonusPct));
   state.save.coins += reward;
   if (!S.isEndless) state.save.clearedStages[S.stageNum] = true;
   persistSave();
@@ -5574,7 +5687,7 @@ function checkStageClear({ isOneShot = false } = {}) {
   sound.coinShower();
   haptic([18, 25, 38]);
   setBoardBearMood('victory', true);
-  spawnConfettiBurst(el.shelfZone, oneShotBonus || S.isLegend35 ? 42 : 28);
+  spawnConfettiBurst(el.shelfZone, oneShotBonus || S.isLegend35 || eqShoe.isLegend ? 46 : 28);
   el.boardCard.classList.add('clear-burst');
   el.animalBoard.querySelectorAll('.tile').forEach(node => {
     node.classList.remove('xray-glow', 'selected-charge');
@@ -5584,10 +5697,11 @@ function checkStageClear({ isOneShot = false } = {}) {
   for (let i = 0; i < 7; i++) spawnFlyingParticle(el.shelfZone, el.hudCoins, '🪙', i * 48);
   setTimeout(syncBoosterUI, 320);
 
-  if (S.isLegend35) spawnCallout(`👑 傳說清場！＋${reward} 🪙`, true);
-  else if (oneShotBonus) spawnCallout(`⚡ ONE-SHOT！＋${reward} 🪙`, true);
-  else if (state.combo >= 3) spawnCallout(`🔥 SWEET! ×${state.combo} ＋${reward} 🪙`, true);
-  else spawnCallout(`✨ NICE! ＋${reward} 🪙`, false);
+  const bonusTag = bonusPct > 0 ? ` (👟+${Math.round(bonusPct * 100)}%)` : '';
+  if (S.isLegend35) spawnCallout(`👑 傳說清場！＋${reward} 🪙${bonusTag}`, true);
+  else if (oneShotBonus) spawnCallout(`⚡ ONE-SHOT！＋${reward} 🪙${bonusTag}`, true);
+  else if (state.combo >= 3) spawnCallout(`🔥 SWEET! ×${state.combo} ＋${reward} 🪙${bonusTag}`, true);
+  else spawnCallout(`✨ NICE! ＋${reward} 🪙${bonusTag}`, bonusPct >= 0.3);
 
   setTimeout(() => {
     if (S.isEndless) {
@@ -5661,6 +5775,7 @@ function renderGachaCabinet() {
       <span class="rarity-tag r-${shoe.rarity}">${shoe.rarityLabel}</span>
       <img src="${shoe.img}" alt="${isOwned ? shoe.name : '未解鎖神秘鞋'}" draggable="false" />
       <span class="shoe-slot-name">${isOwned ? shoe.name : '？？？'}</span>
+      <span class="shoe-slot-perk">${shoe.perkShort || ''}</span>
       <span class="shoe-slot-badge">${isEquipped ? '✅ 裝備中' : isOwned ? '換穿上場' : shoe.isLegend ? '5,000🪙' : '盲盒獲得'}</span>
     `;
     if (isOwned) {
@@ -5729,7 +5844,7 @@ function playShoeReveal(shoe, { isNew, refund = 0 }) {
   el.gachaRevealImg.src = shoe.img;
   el.gachaRevealName.textContent = shoe.name;
   el.gachaRevealNote.textContent = isNew
-    ? (shoe.isLegend ? '🌈 傳說解鎖！已自動裝備＋開啟彩虹星塵光帶！' : '✨ 新潮鞋入手！已自動幫你換穿上場！')
+    ? `✨ 新潮鞋入手已換穿！${shoe.perkDesc || ''}`
     : `🎁 已有收藏！幸運退還 🪙 ＋${refund} 金幣！`;
 
   if (shoe.rarity === 'UR' || shoe.rarity === 'SSR') {
@@ -5945,8 +6060,9 @@ function bindEvents() {
   window.addEventListener('keydown', handleKeyDown);
   window.addEventListener('resize', resizeTrailCanvas);
 
-  // 盲盒扭蛋機按鈕
+  // 盲盒扭蛋機按鈕 ＋ 遊戲內主打鞋櫥窗快捷開櫃
   if (el.btnOpenGacha) el.btnOpenGacha.addEventListener('click', () => { sound.unlockAudioFromGesture(); sound.click(); openGachaModal(); });
+  if (el.sfEquippedShowcase) el.sfEquippedShowcase.addEventListener('click', () => { sound.unlockAudioFromGesture(); sound.click(); openGachaModal(); });
   if (el.btnCloseGacha) el.btnCloseGacha.addEventListener('click', () => { sound.click(); closeGachaModal(); });
   if (el.btnGachaPull) el.btnGachaPull.addEventListener('click', handleGachaPull);
   if (el.btnGachaLegend) el.btnGachaLegend.addEventListener('click', handleLegendDirectBuy);
