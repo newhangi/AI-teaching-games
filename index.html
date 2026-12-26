@@ -1415,6 +1415,60 @@ const THUMBS = {
     <line x1="202" y1="96" x2="194" y2="178" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
     <rect x="74" y="198" width="252" height="28" rx="14" fill="rgba(15,23,42,0.88)" stroke="#facc15" stroke-width="1.8"/>
     <text x="200" y="217" text-anchor="middle" font-size="13" font-weight="900" fill="#fef08a">🍯 一刀平分斬・物理切切樂</text>
+  </svg>`,
+
+  bearFactoryG4: `<svg viewBox="0 0 400 238" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bg-g4" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#4c1d95"/>
+        <stop offset="55%" stop-color="#2e1065"/>
+        <stop offset="100%" stop-color="#170926"/>
+      </linearGradient>
+      <linearGradient id="cake-g4" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="32%" stop-color="#fbbf24"/>
+        <stop offset="100%" stop-color="#d97706"/>
+      </linearGradient>
+      <linearGradient id="rail-g4" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#fb7185"/>
+        <stop offset="35%" stop-color="#facc15"/>
+        <stop offset="70%" stop-color="#34d399"/>
+        <stop offset="100%" stop-color="#38bdf8"/>
+      </linearGradient>
+    </defs>
+    <rect width="400" height="238" fill="url(#bg-g4)"/>
+    <g>
+      <rect x="0" y="0" width="400" height="22" fill="#fffdf7"/>
+      <rect x="0" y="0" width="40" height="22" fill="#e11d48"/>
+      <rect x="80" y="0" width="40" height="22" fill="#e11d48"/>
+      <rect x="160" y="0" width="40" height="22" fill="#e11d48"/>
+      <rect x="240" y="0" width="40" height="22" fill="#e11d48"/>
+      <rect x="320" y="0" width="40" height="22" fill="#e11d48"/>
+    </g>
+    <!-- 雙層等值分數牆對齊 -->
+    <rect x="44" y="38" width="312" height="36" rx="10" fill="rgba(15,23,42,0.78)" stroke="#facc15" stroke-width="2.2"/>
+    <rect x="48" y="42" width="150" height="28" rx="6" fill="url(#cake-g4)" stroke="#451a03" stroke-width="2"/>
+    <text x="123" y="61" text-anchor="middle" font-size="13" font-weight="900" fill="#451a03">1/2 盒</text>
+    <rect x="44" y="84" width="312" height="36" rx="10" fill="rgba(15,23,42,0.78)" stroke="#c084fc" stroke-width="2.2"/>
+    <rect x="48" y="88" width="48" height="28" rx="5" fill="#38bdf8" stroke="#0369a1" stroke-width="1.8"/>
+    <rect x="99" y="88" width="48" height="28" rx="5" fill="#38bdf8" stroke="#0369a1" stroke-width="1.8"/>
+    <rect x="150" y="88" width="48" height="28" rx="5" fill="#38bdf8" stroke="#0369a1" stroke-width="1.8"/>
+    <text x="123" y="107" text-anchor="middle" font-size="12.5" font-weight="900" fill="#ffffff">＝ 3/6 盒</text>
+    <line x1="200" y1="34" x2="200" y2="128" stroke="#fef08a" stroke-width="3" stroke-dasharray="6 4"/>
+    <!-- 彩虹數線與蒸氣小火車 -->
+    <rect x="36" y="156" width="328" height="14" rx="7" fill="url(#rail-g4)" stroke="#1c1917" stroke-width="2"/>
+    <text x="44" y="185" font-size="11" font-weight="900" fill="#fef08a">0m</text>
+    <text x="198" y="185" text-anchor="middle" font-size="11" font-weight="900" fill="#7dd3fc">0.5m＝1/2</text>
+    <text x="356" y="185" text-anchor="end" font-size="11" font-weight="900" fill="#fef08a">1m</text>
+    <g transform="translate(158, 126)">
+      <rect x="0" y="10" width="54" height="22" rx="6" fill="#f59e0b" stroke="#451a03" stroke-width="2.2"/>
+      <rect x="4" y="0" width="22" height="16" rx="4" fill="#e11d48" stroke="#451a03" stroke-width="2"/>
+      <rect x="40" y="2" width="8" height="10" rx="2" fill="#facc15" stroke="#451a03" stroke-width="1.8"/>
+      <circle cx="14" cy="33" r="5.5" fill="#e11d48" stroke="#facc15" stroke-width="2"/>
+      <circle cx="38" cy="33" r="5.5" fill="#e11d48" stroke="#facc15" stroke-width="2"/>
+    </g>
+    <rect x="52" y="198" width="296" height="28" rx="14" fill="rgba(15,23,42,0.9)" stroke="#ec4899" stroke-width="1.8"/>
+    <text x="200" y="217" text-anchor="middle" font-size="13" font-weight="900" fill="#fef08a">🎀 假帶打包 × 妙手神拆 × 彩虹數線</text>
   </svg>`
 };
 
@@ -1479,6 +1533,21 @@ const GAMES = [
     thumb: 'bearHoneyCake',
     tagBg: 'rgba(245, 158, 11, 0.24)', tagFg: '#fde68a',
     btnC1: '#f59e0b', btnC2: '#ea580c'
+  },
+  {
+    id: 'bear-honey-factory-g4',
+    file: 'bear-honey-factory-g4.html',
+    title: '黑熊蜂蜜蛋糕旗艦廠：妙手神拆大進化！',
+    desc: '專為國小四年級分數（N-4-5、N-4-6、N-4-8）打造的皮克斯 3D 旗艦物理續作！整合滿盒蝴蝶結假帶互換、借 1 剪帶退位、蒸氣複製整數倍、妙手神拆等值分數牆、格紋彈開倍數異分母與 3D 彩虹數線小火車！',
+    subject: '數學',
+    sectionId: 'bear-fractions',
+    grade: '四年級',
+    unit: '分數・假帶互換・等值・異分母與數線',
+    ribbon: '6大工坊18關・小四旗艦',
+    features: ['妙手神拆', '3D數線小火車'],
+    thumb: 'bearFactoryG4',
+    tagBg: 'rgba(168, 85, 247, 0.24)', tagFg: '#e9d5ff',
+    btnC1: '#a855f7', btnC2: '#ec4899'
   },
   {
     id: 'phantom1',
@@ -1665,7 +1734,7 @@ const GAMES = [
 const SECTIONS = [
   { id: 'zhuyin', icon: '📘', bg: '#fdf2f8', title: '國語・注音符號樂園', sub: '一年級注音拼讀、聲調與閱讀理解綜合闖關' },
   { id: 'times99', icon: '🍓', bg: '#f0fdf4', title: '數學・九九乘法果園', sub: '二年級九九乘法練習，支援單人闖關與雙人對戰' },
-  { id: 'bear-fractions', icon: '🍯', bg: '#fffbeb', title: '數學・分數物理切切樂《黑熊蜂蜜蛋糕屋》', sub: '國小三年級 108 課綱 N-3-9：平分、單位分數、和等於 1、物理天平比大小、同分母加減與離散量禮盒！' },
+  { id: 'bear-fractions', icon: '🍯', bg: '#fffbeb', title: '數學・分數物理系列《黑熊蜂蜜蛋糕》', sub: '國小三～四年級 108 課綱螺旋：從小三平分加減（N-3-9）一路進階到小四假帶互換、等值神拆、倍數異分母與彩虹數線小火車（N-4-5/6/8）！' },
   { id: 'phantom', icon: '🎩', bg: '#eef2ff', title: '數學・因數與倍數《怪盜分工錄》系列', sub: '五年級完整五部曲：依序從因數、GCF、倍數、LCM 一路挑戰到段考魔王戰！' },
   { id: 'bear-math', icon: '🐻', bg: '#fff7ed', title: '數學・怎樣解題《黑熊＆海狸解題》系列', sub: '六年級經典應用題：和差問題、雞兔同籠（入門／高手版）與海狸植樹問題，從一滑直覺到深度推理！' },
   { id: 'speed', icon: '⚓', bg: '#eff6ff', title: '數學・速率與追趕問題', sub: '六年級線段圖直覺教學＋海盜王追及大冒險' },
@@ -1687,7 +1756,7 @@ const SUBJECTS = [
   { key: 'AI 與解謎', label: '🤖 AI 與解謎' }
 ];
 
-const GRADES = ['全部', '一年級', '二年級', '三年級', '五年級', '六年級', '高中', '跨年級'];
+const GRADES = ['全部', '一年級', '二年級', '三年級', '四年級', '五年級', '六年級', '高中', '跨年級'];
 
 function renderStats() {
   const subjectsCount = new Set(GAMES.map(g => g.subject)).size;
