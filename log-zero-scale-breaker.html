@@ -2750,7 +2750,12 @@ body[data-env="st9_galaxy"] .bg-cinema-vignette {
     </header>
 
     <main class="act-grid" id="world-grid">
-      <!-- JS 動態生成 5 大章節 × 3 道任務節點（15 關完整主線劇情） -->
+      <!-- 若 JavaScript 被 iOS 檔案 App (QuickLook) 預覽器停用，會自動顯示此提示；正常瀏覽器載入後 0.01 秒即由 5 大章節取代 -->
+      <div id="js-fallback-card" style="grid-column:1/-1;align-self:center;justify-self:center;max-width:520px;padding:20px 22px;border-radius:8px;background:rgba(7,12,26,0.92);border:1.5px solid #FFB800;color:#F8FAFC;line-height:1.65;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,0.65)">
+        <div style="font-family:monospace;font-size:0.8rem;color:#FFB800;font-weight:800;margin-bottom:6px">SYSTEM NOTICE // JAVASCRIPT BLOCKED</div>
+        <div style="font-size:1.08rem;font-weight:900;margin-bottom:8px">目前預覽器停用了互動腳本</div>
+        <div style="font-size:0.88rem;color:#CBD5E1">iPhone「檔案 App / LINE / 雲端」直接預覽 .html 時，系統會封鎖 JavaScript。<br>請透過 <b>GitHub Pages 網址</b> 並使用 <b>Safari / Chrome</b> 開啟即可完整遊玩！</div>
+      </div>
     </main>
   </section>
 
@@ -8414,14 +8419,20 @@ function bindEvents() {
   });
 }
 
-bindEvents();
-renderHome();
-syncCoins(false);
-syncAudioUI();
+try {
+  bindEvents();
+  renderHome();
+  syncCoins(false);
+  syncAudioUI();
 
-// 首次進入遊戲自動播放 5 幕電影級開場劇情影片，引起學習動機並交代世界觀！
-if (!state.save.seenOpening) {
-  playOpeningCinema();
+  // 首次進入遊戲自動播放 5 幕電影級開場劇情影片，引起學習動機並交代世界觀！
+  if (!state.save.seenOpening) {
+    playOpeningCinema();
+  }
+} catch (err) {
+  if (el.worldGrid) {
+    el.worldGrid.innerHTML = `<div style="grid-column:1/-1;align-self:center;justify-self:center;max-width:520px;padding:18px;border-radius:8px;background:rgba(40,10,18,0.94);border:1.5px solid #FF2A5F;color:#FFE4E6;font-family:monospace;font-size:0.86rem;line-height:1.55"><strong>INIT ERROR</strong><br>${String(err && err.message ? err.message : err)}</div>`;
+  }
 }
 })();
 </script>
