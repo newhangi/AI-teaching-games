@@ -551,6 +551,70 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .kbd-hint-bar { text-align: center; font-size: 0.78rem; color: #FDE68A; opacity: 0.85; font-weight: 700; }
 
+/* ========== ✨ 過關戰利品・原來如此結算卡（底部懸浮，上方保留過關定格畫面！） ========== */
+.modal-overlay.clear-sheet-overlay {
+  background: linear-gradient(180deg, rgba(10, 10, 18, 0.06) 0%, rgba(10, 10, 18, 0.25) 48%, rgba(10, 10, 18, 0.78) 100%);
+  backdrop-filter: none;
+  align-items: flex-end;
+  padding: 14px 14px max(16px, env(safe-area-inset-bottom));
+}
+.clear-sheet-card {
+  width: 100%; max-width: 680px;
+  background: linear-gradient(180deg, #FFFDF7 0%, #FEF3C7 100%);
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  padding: 16px 18px;
+  box-shadow: 0 -6px 32px rgba(0, 0, 0, 0.45), 0 10px 0 var(--ink);
+  display: flex; flex-direction: column; gap: 12px;
+  animation: sheetRise 0.34s cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+@keyframes sheetRise {
+  from { transform: translateY(42px) scale(0.95); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+.cs-top-row { display: flex; align-items: center; gap: 12px; }
+.cs-bear {
+  width: 62px; height: 62px; border-radius: 18px; overflow: hidden; flex-shrink: 0;
+  border: 3px solid var(--gold); box-shadow: 0 4px 0 var(--ink); background: #2B1910;
+}
+.cs-head-text { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cs-kicker-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cs-badge {
+  background: #10B981; color: #FFFFFF; border: 2px solid var(--ink); border-radius: 999px;
+  padding: 2px 10px; font-size: 0.8rem; font-weight: 900;
+}
+.cs-reward {
+  background: #0F172A; color: var(--gold); border: 2px solid var(--gold); border-radius: 999px;
+  padding: 2px 10px; font-size: 0.84rem; font-weight: 900;
+}
+.cs-combo {
+  background: linear-gradient(90deg, #F43F5E, #F59E0B); color: #FFFFFF; border: 2px solid var(--ink);
+  border-radius: 999px; padding: 2px 10px; font-size: 0.8rem; font-weight: 900;
+}
+.cs-task-title { font-size: 1.05rem; font-weight: 900; color: #78350F; line-height: 1.25; }
+
+.cs-answer-box {
+  background: #0F172A;
+  border: 3px solid #34D399;
+  border-radius: 18px;
+  padding: 12px 14px;
+  text-align: center;
+  display: flex; flex-direction: column; gap: 6px;
+  box-shadow: inset 0 0 18px rgba(52, 211, 153, 0.16);
+}
+.cs-answer-label { font-size: 0.78rem; font-weight: 900; color: #6EE7B7; letter-spacing: 0.04em; }
+.cs-equation {
+  font-size: 1.44rem; font-weight: 900; color: #FEF08A; line-height: 1.32;
+  text-wrap: balance; word-break: keep-all;
+}
+.cs-insight {
+  font-size: 0.92rem; font-weight: 800; color: #E2E8F0; line-height: 1.4;
+}
+
+.cs-actions { display: flex; gap: 10px; align-items: stretch; }
+.cs-next-btn { flex: 1; padding: 12px 18px; font-size: 1.12rem; }
+.cs-replay-btn { padding: 10px 14px; font-size: 0.9rem; white-space: nowrap; }
+
 /* ========== Modals ========== */
 .modal-overlay {
   position: fixed; inset: 0; z-index: 90; background: rgba(10, 10, 18, 0.76);
@@ -726,6 +790,17 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .gacha-actions { grid-template-columns: 1fr; }
   .gacha-cabinet-grid { grid-template-columns: repeat(2, 1fr); }
   .fx-callout { font-size: 1.12rem; padding: 8px 16px; }
+
+  .clear-sheet-overlay { padding: 10px 8px max(14px, env(safe-area-inset-bottom)); }
+  .clear-sheet-card { padding: 12px 12px; gap: 10px; border-radius: 22px; }
+  .cs-bear { width: 50px; height: 50px; border-radius: 14px; }
+  .cs-task-title { font-size: 0.92rem; }
+  .cs-answer-box { padding: 10px 10px; }
+  .cs-equation { font-size: 1.18rem; }
+  .cs-insight { font-size: 0.82rem; }
+  .cs-actions { flex-direction: column; gap: 8px; }
+  .cs-next-btn { width: 100%; padding: 11px 16px; font-size: 1.04rem; }
+  .cs-replay-btn { width: 100%; text-align: center; }
 }
 
 </style>
@@ -1007,6 +1082,34 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       </main>
     </div>
   </section>
+
+  <!-- ========== ✨ 過關戰利品・原來如此結算卡（保留上方過關畫面，由玩家手動點「下一關」！） ========== -->
+  <div id="modal-stage-clear" class="modal-overlay clear-sheet-overlay hidden" role="dialog" aria-modal="true" aria-label="過關成果總結">
+    <div class="clear-sheet-card">
+      <div class="cs-top-row">
+        <div id="cs-bear" class="cs-bear"></div>
+        <div class="cs-head-text">
+          <div class="cs-kicker-row">
+            <span class="cs-badge">✨ 任務完成！</span>
+            <span id="cs-reward" class="cs-reward">🪙 ＋120</span>
+            <span id="cs-combo" class="cs-combo hidden">🔥 ×2</span>
+          </div>
+          <h2 id="cs-task-title" class="cs-task-title">剛才完成了：假分數打包成帶分數</h2>
+        </div>
+      </div>
+
+      <div class="cs-answer-box">
+        <div class="cs-answer-label">📌 你剛才完成的答案</div>
+        <div id="cs-equation" class="cs-equation">7/4 盒 ＝ 1又3/4 盒</div>
+        <p id="cs-insight" class="cs-insight">💡 滿 4 塊自動綁成 1 整盒，再加 3 塊零頭就是 1又3/4 盒！</p>
+      </div>
+
+      <div class="cs-actions">
+        <button id="btn-clear-next" class="btn-play-mega cs-next-btn" type="button">▶ 挑戰下一關 →</button>
+        <button id="btn-clear-replay" class="btn-soft-light cs-replay-btn" type="button">🎲 再玩一題同型</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ========== 工坊大寶箱慶祝彈窗 ========== -->
   <div id="modal-chest" class="modal-overlay hidden" role="dialog" aria-modal="true">
@@ -6115,6 +6218,16 @@ const el = {
   badgeSlice: document.getElementById('badge-slice'),
   badgeFix: document.getElementById('badge-fix'),
 
+  modalStageClear: document.getElementById('modal-stage-clear'),
+  csBear: document.getElementById('cs-bear'),
+  csReward: document.getElementById('cs-reward'),
+  csCombo: document.getElementById('cs-combo'),
+  csTaskTitle: document.getElementById('cs-task-title'),
+  csEquation: document.getElementById('cs-equation'),
+  csInsight: document.getElementById('cs-insight'),
+  btnClearNext: document.getElementById('btn-clear-next'),
+  btnClearReplay: document.getElementById('btn-clear-replay'),
+
   modalChest: document.getElementById('modal-chest'),
   chestBear: document.getElementById('chest-bear'),
   chestTitle: document.getElementById('chest-title'),
@@ -6657,6 +6770,7 @@ function startStage(stageConfig) {
   state.stage = stageConfig;
   state.isClearing = false;
 
+  el.modalStageClear.classList.add('hidden');
   el.modalChest.classList.add('hidden');
   el.boardCard.classList.remove('clear-burst');
   el.bgLayer.className = `bg-layer ${stageConfig.shop.bgClass}`;
@@ -6701,39 +6815,154 @@ function updateComboUI() {
   }
 }
 
-/* ========== 過關結算與多巴胺「原來如此」小四分數金句 ========== */
-function buildMathAhaToast(S) {
+/* ========== 過關結算：「原來如此」完整答案總結卡（由玩家自主決定何時下一關！） ========== */
+function buildStageSummary(S) {
   const m = S.mode;
   const k = S.subKind;
+
   if (m === 'pack_convert') {
-    if (k === 'improper_to_mixed') return `💡 假分數 ${S.num}/${S.den} 盒 ＝ 帶分數 ${S.whole}又${S.rem}/${S.den} 盒！`;
-    if (k === 'mixed_to_improper') return `💡 ${S.whole}又${S.rem}/${S.den} 盒 ＝ ${S.whole}×${S.den}＋${S.rem} ＝ ${S.num}/${S.den} 盒！`;
-    return `💡 假分數 ⇄ 帶分數只要看「滿幾整盒＋剩幾塊」就秒懂！`;
+    if (k === 'improper_to_mixed') {
+      return {
+        title: `假分數打包成帶分數（分母 ${S.den}）`,
+        equation: `${S.num}/${S.den} 盒 ＝ ${S.whole}又${S.rem}/${S.den} 盒`,
+        insight: `💡 每滿 ${S.den} 塊（${S.den}/${S.den} 盒）就打包成 1 整盒，共裝滿 ${S.whole} 整盒、剩 ${S.rem}/${S.den} 盒！`
+      };
+    }
+    if (k === 'mixed_to_improper') {
+      return {
+        title: `帶分數剪帶拆箱成假分數（分母 ${S.den}）`,
+        equation: `${S.whole}又${S.rem}/${S.den} 盒 ＝ ${S.num}/${S.den} 盒`,
+        insight: `💡 ${S.whole} 整盒拆成 ${S.whole} × ${S.den} ＝ ${S.whole * S.den} 塊，再加上原本 ${S.rem} 塊，共 ${S.num} 塊 1/${S.den} 盒！`
+      };
+    }
+    const lastR = S.rounds[S.rounds.length - 1];
+    return {
+      title: `分數心臟病 3 回合全過關！`,
+      equation: `${lastR.num}/${lastR.den} 盒 ＝ ${fmtMixed(lastR.num, lastR.den, '盒')}`,
+      insight: `💡 假分數 ⇄ 帶分數只要看「裝滿幾整盒＋剩下幾塊」，不用死背公式就能秒換！`
+    };
   }
+
   if (m === 'mixed_arith') {
-    if (k === 'mixed_add_carry') return `💡 ${fmtMixed(S.startNum, S.den, '盒')} ＋ ${S.addNum}/${S.den} 盒 ＝ ${fmtMixed(S.targetNum, S.den, '盒')}（滿盒自動進位！）`;
-    if (k === 'mixed_sub_borrow') return `💡 不夠減就借 1 拆成 ${S.den}/${S.den} 盒！剩下 ${fmtMixed(S.targetNum, S.den, '盒')}！`;
-    return `💡 ${S.w1} 盒 － ${fmtMixed(S.subNum, S.den, '盒')} ＝ ${fmtMixed(S.targetNum, S.den, '盒')}！`;
+    if (k === 'mixed_add_carry') {
+      return {
+        title: `帶分數同分母進位加法`,
+        equation: `${fmtMixed(S.startNum, S.den, '盒')} ＋ ${S.addNum}/${S.den} 盒 ＝ ${fmtMixed(S.targetNum, S.den, '盒')}`,
+        insight: `💡 零頭湊滿 ${S.den}/${S.den} 盒會自動進位打包成 1 整盒，分母始終維持 ${S.den} 不變！`
+      };
+    }
+    if (k === 'mixed_sub_borrow') {
+      return {
+        title: `帶分數退位減法（借 1 拆盒！）`,
+        equation: `${fmtMixed(S.startNum, S.den, '盒')} － ${S.subNum}/${S.den} 盒 ＝ ${fmtMixed(S.targetNum, S.den, '盒')}`,
+        insight: `💡 零頭 ${S.r1}/${S.den} 盒不夠減時，剪開 1 整盒借出 ${S.den}/${S.den} 盒，就變成 ${S.w1 - 1}又${S.r1 + S.den}/${S.den} 盒再減！`
+      };
+    }
+    return {
+      title: `整數減帶分數（先減整盒、再借 1 拆盒！）`,
+      equation: `${S.w1} 整盒 － ${fmtMixed(S.subNum, S.den, '盒')} ＝ ${fmtMixed(S.targetNum, S.den, '盒')}`,
+      insight: `💡 先整盒送出 ${S.subWhole} 整盒，再把下一盒剪開變成 ${S.den}/${S.den} 盒減掉 ${S.subRem}/${S.den} 盒！`
+    };
   }
+
   if (m === 'frac_mult') {
-    return `💡 ${fmtMixed(S.unitNum, S.den, '盒')} × ${S.mult} ＝ ${S.targetNum}/${S.den} 盒${S.targetNum >= S.den ? `（＝ ${fmtMixed(S.targetNum, S.den, '盒')}）` : ''}！`;
+    const unitLbl = fmtMixed(S.unitNum, S.den, '盒');
+    const ansEq = S.targetNum >= S.den
+      ? `${unitLbl} × ${S.mult} ＝ ${S.targetNum}/${S.den} 盒 ＝ ${fmtMixed(S.targetNum, S.den, '盒')}`
+      : `${unitLbl} × ${S.mult} ＝ ${S.targetNum}/${S.den} 盒`;
+    return {
+      title: `分數的整數倍（複製 ${S.mult} 份）`,
+      equation: ansEq,
+      insight: `💡 複製 ${S.mult} 份時，每塊大小（分母 ${S.den}）完全不變，只有塊數變 ${S.mult} 倍，滿盒自動打包！`
+    };
   }
+
   if (m === 'equiv_wall') {
-    if (k === 'expand') return `💡 等值分數：${S.baseNum}/${S.baseDen} 盒 ＝ ${S.targetNum}/${S.targetDen} 盒（分子分母同乘 ${S.factor}，總量不變！）`;
-    if (k === 'reduce') return `💡 等值分數：${S.startNum}/${S.startDen} 盒 ＝ ${S.targetNum}/${S.targetDen} 盒（分子分母同除 ${S.factor}，總量不變！）`;
-    return `💡 ${S.rows.map(r => `${r.num}/${r.den}`).join(' ＝ ')} 盒，長度一毫米都沒變！`;
+    if (k === 'expand') {
+      return {
+        title: `等值分數：妙手神拆（擴分 ×${S.factor}）`,
+        equation: `${S.baseNum}/${S.baseDen} 盒 ＝ ${S.targetNum}/${S.targetDen} 盒`,
+        insight: `💡 每塊再平分成 ${S.factor} 小塊（分子分母同乘 ${S.factor}），切得更細但蛋糕總長度一毫米都沒變！`
+      };
+    }
+    if (k === 'reduce') {
+      return {
+        title: `等值分數：蜂蜜熱壓（約分 ÷${S.factor}）`,
+        equation: `${S.startNum}/${S.startDen} 盒 ＝ ${S.targetNum}/${S.targetDen} 盒`,
+        insight: `💡 每 ${S.factor} 小塊融成 1 大塊（分子分母同除 ${S.factor}），塊數變少但蛋糕總量完全相等！`
+      };
+    }
+    return {
+      title: `三層分數牆・等值家族全對齊！`,
+      equation: `${S.rows.map(r => `${r.num}/${r.den} 盒`).join(' ＝ ')}`,
+      insight: `💡 不同切法只要對齊同一條金色直線，就代表一樣多，這就是「等值分數家族」！`
+    };
   }
+
   if (m === 'unlike_mult') {
-    if (k === 'unlike_scale') return `💡 異分母比大小：先神拆成同分母，誰重一眼秒殺！`;
-    if (k === 'unlike_add') return `💡 ${S.startNum}/${S.dBig} ＋ ${S.addBaseNum}/${S.dSmall}(＝${S.addConvNum}/${S.dBig}) ＝ ${fmtMixed(S.targetNum, S.dBig, '盒')}！`;
-    return `💡 ${S.startBaseNum}/${S.dSmall}(＝${S.startConvNum}/${S.dBig}) － ${S.subNum}/${S.dBig} ＝ ${S.targetNum}/${S.dBig} 盒！`;
+    if (k === 'unlike_scale') {
+      const r = S.rounds[S.rounds.length - 1];
+      const heavy = r[r.heavier];
+      const light = r[r.heavier === 'left' ? 'right' : 'left'];
+      return {
+        title: `倍數異分母比大小（神拆成同分母 ${r.dBig}）`,
+        equation: `${heavy.num}/${heavy.den} 盒 ＞ ${light.num}/${light.den} 盒`,
+        insight: `💡 先把大格紋神拆成一樣的 ${r.dBig} 格（同分母），誰的塊數多誰就比較重！`
+      };
+    }
+    if (k === 'unlike_add') {
+      return {
+        title: `倍數異分母合體加法`,
+        equation: `${S.startNum}/${S.dBig} 盒 ＋ ${S.addBaseNum}/${S.dSmall} 盒（＝${S.addConvNum}/${S.dBig} 盒） ＝ ${fmtMixed(S.targetNum, S.dBig, '盒')}`,
+        insight: `💡 不同格紋不能直接相加！先把 ${S.addBaseNum}/${S.dSmall} 盒神拆成 ${S.addConvNum}/${S.dBig} 盒對齊格紋再合體！`
+      };
+    }
+    return {
+      title: `倍數異分母神拆減法`,
+      equation: `${S.startBaseNum}/${S.dSmall} 盒（＝${S.startConvNum}/${S.dBig} 盒） － ${S.subNum}/${S.dBig} 盒 ＝ ${S.targetNum}/${S.dBig} 盒`,
+      insight: `💡 先把餐盒的 ${S.startBaseNum}/${S.dSmall} 盒神拆成 ${S.startConvNum}/${S.dBig} 盒細塊，就能輕鬆減掉 ${S.subNum}/${S.dBig} 盒！`
+    };
   }
+
   if (m === 'rail_decimal') {
-    if (k === 'rail_fraction') return `💡 數線長度：1 公尺平分 ${S.den} 格，第 ${S.num} 格就是 ${S.targetLabel}！`;
-    if (k === 'frac_decimal_swap') return `💡 把分母換成 10 或 100，分數秒變小數！`;
-    return `💡 整數、分數與小數都在同一條數線上，只是名字不同！`;
+    if (k === 'rail_fraction') {
+      return {
+        title: `彩虹數線光橋定位（分母 ${S.den}）`,
+        equation: `0 公尺 ──▶ ${S.targetLabel}（＝ ${S.num}/${S.den} 公尺）`,
+        insight: `💡 把每 1 公尺平分 ${S.den} 格，從 0 往右數 ${S.num} 格就是小火車要停的精準車站！`
+      };
+    }
+    if (k === 'frac_decimal_swap') {
+      const r0 = S.rounds[0];
+      const r1 = S.rounds[1];
+      return {
+        title: `分數 ⇄ 小數變身完成！`,
+        equation: `${r0.num}/${r0.den} 盒 ＝ ${r0.dec} 盒　｜　${r1.num}/100 盒 ＝ ${r1.dec} 盒`,
+        insight: `💡 把分母換成 10（一位小數）或 100（二位小數），就能一眼看出對應的小數！`
+      };
+    }
+    const r0 = S.rounds[0];
+    const r1 = S.rounds[1];
+    return {
+      title: `整數・分數・小數一體終極大外送！`,
+      equation: `${fmtMixed(r0.fracNum, r0.fracDen, '公尺')} ＝ ${r0.dec} 公尺　｜　${fmtMixed(r1.fracNum, r1.fracDen, '公尺')} ＝ ${r1.dec} 公尺`,
+      insight: `💡 整數、分數與小數都在同一條數線上，同一個位置只是換了不同名字！`
+    };
   }
-  return '✨ 旗艦出廠！';
+
+  return { title: '任務完成！', equation: '✨ 旗艦完美出廠！', insight: '💡 太棒了，繼續下一關挑戰！' };
+}
+
+function advanceAfterStageClear() {
+  const S = state.stage;
+  if (!S) return;
+  el.modalStageClear.classList.add('hidden');
+  if (S.isEndless) {
+    startStage(generateEndlessStage(S.stageNum + 1));
+    return;
+  }
+  if (S.stageInShop === S.shopTotalStages) openShopChest(S);
+  else startStage(getStageConfig(S.stageNum + 1));
 }
 
 function handleStageClear() {
@@ -6758,27 +6987,33 @@ function handleStageClear() {
   el.boardCard.classList.add('clear-burst');
   spawnConfettiBurst(el.physicsCanvas, state.combo >= 3 || eq.isLegend ? 44 : 28);
 
-  const bonusTag = eq.coinBonus > 0 ? ` (🔪+${Math.round(eq.coinBonus * 100)}%)` : '';
-  if (state.combo >= 3) spawnCallout(`🔥 ×${state.combo} ＋${reward}🪙${bonusTag}`, true);
-  else spawnCallout(`✨ ＋${reward}🪙${bonusTag}`, false);
+  const bonusTag = eq.coinBonus > 0 ? ` (+${Math.round(eq.coinBonus * 100)}%)` : '';
+  const summary = buildStageSummary(S);
 
-  const aha = buildMathAhaToast(S);
+  // 讓孩子先欣賞 0.42 秒過關特效動畫，再彈出「原來如此結算卡」，停留直到玩家親手點下一關！
   setTimeout(() => {
-    const sub = document.createElement('div');
-    sub.className = 'fx-aha-pill';
-    sub.textContent = aha;
-    el.fxLayer.appendChild(sub);
-    setTimeout(() => sub.remove(), 1450);
-  }, 160);
-
-  setTimeout(() => {
-    if (S.isEndless) {
-      startStage(generateEndlessStage(S.stageNum + 1));
-      return;
+    if (!state.stage || state.stage !== S) return;
+    el.csBear.innerHTML = BEAR_AVATARS.victory.svg;
+    el.csReward.textContent = `🪙 ＋${reward}${bonusTag}`;
+    if (state.combo >= 2) {
+      el.csCombo.textContent = `🔥 連勝 ×${state.combo}`;
+      el.csCombo.classList.remove('hidden');
+    } else {
+      el.csCombo.classList.add('hidden');
     }
-    if (S.stageInShop === S.shopTotalStages) openShopChest(S);
-    else startStage(getStageConfig(S.stageNum + 1));
-  }, 1600);
+    el.csTaskTitle.textContent = summary.title;
+    el.csEquation.textContent = summary.equation.replace(/ (盒|公尺|整盒)/g, '\u00A0$1');
+    el.csInsight.textContent = summary.insight;
+
+    if (S.isEndless) {
+      el.btnClearNext.textContent = `🔥 挑戰無限第 ${S.stageNum + 1} 波 →`;
+    } else if (S.stageInShop === S.shopTotalStages) {
+      el.btnClearNext.textContent = `🎁 領取工坊大寶箱！`;
+    } else {
+      el.btnClearNext.textContent = `▶ 挑戰下一關（第 ${S.stageNum + 1} 關）→`;
+    }
+    el.modalStageClear.classList.remove('hidden');
+  }, 420);
 }
 
 function openShopChest(S) {
@@ -7056,6 +7291,14 @@ function spawnConfettiBurst(originEl, count = 26) {
 /* ========== 鍵盤快捷鍵與事件綁定 ========== */
 function handleKeyDown(e) {
   if (!el.screenGame.classList.contains('active')) return;
+  if (!el.modalStageClear.classList.contains('hidden')) {
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      sound.click();
+      advanceAfterStageClear();
+    }
+    return;
+  }
   if (!el.modalGacha.classList.contains('hidden') || !el.modalChest.classList.contains('hidden')) return;
   const S = state.stage;
   if (!S || state.isClearing) return;
@@ -7116,7 +7359,27 @@ function bindEvents() {
   el.btnBuySlice.addEventListener('click', () => buyBooster('slice', COST_SLICE, '⚡ 一鍵神拆'));
   el.btnBuyFix.addEventListener('click', () => buyBooster('fix', COST_FIX, '🚂 黃金快車'));
 
-  el.btnBackHome.addEventListener('click', () => { sound.click(); showScreen('home'); });
+  el.btnBackHome.addEventListener('click', () => {
+    sound.click();
+    el.modalStageClear.classList.add('hidden');
+    showScreen('home');
+  });
+  el.btnClearNext.addEventListener('click', () => {
+    sound.unlockAudioFromGesture();
+    sound.click();
+    advanceAfterStageClear();
+  });
+  el.btnClearReplay.addEventListener('click', () => {
+    if (!state.stage) return;
+    sound.unlockAudioFromGesture();
+    sound.click();
+    el.modalStageClear.classList.add('hidden');
+    const nextCfg = state.stage.isEndless
+      ? generateEndlessStage(state.stage.stageNum)
+      : getStageConfig(state.stage.stageNum, { rotateType: false });
+    startStage(nextCfg);
+    spawnCallout('🎲 趁熱再練一題同型！');
+  });
   el.btnRerollStage.addEventListener('click', () => {
     if (!state.stage || state.isClearing) return;
     sound.click();
@@ -7154,7 +7417,8 @@ function bindEvents() {
   el.btnGachaLegend.addEventListener('click', handleLegendDirectBuy);
   el.btnChestGacha.addEventListener('click', () => {
     sound.click();
-    el.modalChest.classList.add('hidden');
+    el.modalStageClear.classList.add('hidden');
+  el.modalChest.classList.add('hidden');
     showScreen('home');
     openGachaModal();
   });
