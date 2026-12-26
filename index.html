@@ -1368,6 +1368,53 @@ const THUMBS = {
     <!-- Bottom HUD Tag -->
     <rect x="92" y="196" width="216" height="30" rx="15" fill="rgba(7,11,20,0.86)" stroke="#00f0ff" stroke-width="1.8"/>
     <text x="200" y="216" text-anchor="middle" font-size="13.5" font-weight="900" fill="#a5f3fc">🌌 對數紀元・12 大危機模擬</text>
+  </svg>`,
+
+  bearHoneyCake: `<svg viewBox="0 0 400 238" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bg-bhc" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#5e3a1f"/>
+        <stop offset="55%" stop-color="#3b2112"/>
+        <stop offset="100%" stop-color="#1e110a"/>
+      </linearGradient>
+      <linearGradient id="cake-bhc" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="28%" stop-color="#fcd34d"/>
+        <stop offset="88%" stop-color="#f59e0b"/>
+        <stop offset="100%" stop-color="#b45309"/>
+      </linearGradient>
+    </defs>
+    <rect width="400" height="238" fill="url(#bg-bhc)"/>
+    <g>
+      <rect x="0" y="0" width="400" height="24" fill="#fffdf7"/>
+      <rect x="0" y="0" width="40" height="24" fill="#dc2626"/>
+      <rect x="80" y="0" width="40" height="24" fill="#dc2626"/>
+      <rect x="160" y="0" width="40" height="24" fill="#dc2626"/>
+      <rect x="240" y="0" width="40" height="24" fill="#dc2626"/>
+      <rect x="320" y="0" width="40" height="24" fill="#dc2626"/>
+    </g>
+    <rect x="46" y="42" width="308" height="46" rx="12" fill="rgba(15,23,42,0.72)" stroke="#facc15" stroke-width="2.5"/>
+    <rect x="52" y="48" width="96" height="34" rx="7" fill="url(#cake-bhc)" stroke="#451a03" stroke-width="2"/>
+    <rect x="152" y="48" width="96" height="34" rx="7" fill="url(#cake-bhc)" stroke="#451a03" stroke-width="2"/>
+    <rect x="252" y="48" width="96" height="34" rx="7" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="100" y="70" text-anchor="middle" font-size="14" font-weight="900" fill="#451a03">1/3</text>
+    <text x="200" y="70" text-anchor="middle" font-size="14" font-weight="900" fill="#451a03">1/3</text>
+    <text x="300" y="70" text-anchor="middle" font-size="13" font-weight="900" fill="#6ee7b7">?</text>
+    <rect x="34" y="168" width="332" height="22" rx="9" fill="#c2813d" stroke="#451a03" stroke-width="2.6"/>
+    <g transform="translate(64, 114)">
+      <rect x="0" y="0" width="128" height="54" rx="10" fill="url(#cake-bhc)" stroke="#3b1d0a" stroke-width="2.6"/>
+      <rect x="2" y="2" width="124" height="14" rx="6" fill="#b45309"/>
+      <text x="64" y="40" text-anchor="middle" font-size="17" font-weight="900" fill="#451a03">1/2</text>
+    </g>
+    <g transform="translate(208, 110) rotate(4)">
+      <rect x="0" y="0" width="128" height="54" rx="10" fill="url(#cake-bhc)" stroke="#3b1d0a" stroke-width="2.6"/>
+      <rect x="2" y="2" width="124" height="14" rx="6" fill="#b45309"/>
+      <text x="64" y="40" text-anchor="middle" font-size="17" font-weight="900" fill="#451a03">1/2</text>
+    </g>
+    <line x1="202" y1="96" x2="194" y2="178" stroke="#facc15" stroke-width="7" stroke-linecap="round" opacity="0.85"/>
+    <line x1="202" y1="96" x2="194" y2="178" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+    <rect x="74" y="198" width="252" height="28" rx="14" fill="rgba(15,23,42,0.88)" stroke="#facc15" stroke-width="1.8"/>
+    <text x="200" y="217" text-anchor="middle" font-size="13" font-weight="900" fill="#fef08a">🍯 一刀平分斬・物理切切樂</text>
   </svg>`
 };
 
@@ -1417,6 +1464,21 @@ const GAMES = [
     thumb: 'orchardVs',
     tagBg: 'rgba(249, 115, 22, 0.22)', tagFg: '#fdba74',
     btnC1: '#f97316', btnC2: '#e11d48'
+  },
+  {
+    id: 'bear-honey-cake-fractions',
+    file: 'bear-honey-cake-fractions.html',
+    title: '黑熊蜂蜜蛋糕屋：一刀平分樂！',
+    desc: '專為國小三年級分數（N-3-9）打造的皮克斯 3D 物理切切樂！結合 Matter.js 剛體物理與 ZzFX 音效，透過平分蛋糕、滿 1 大爆破、黃金天平、貪吃松鼠減法與離散量點心禮盒，零考卷無痛愛上分數！',
+    subject: '數學',
+    sectionId: 'bear-fractions',
+    grade: '三年級',
+    unit: '分數・平分與同分母加減',
+    ribbon: '6大店18關・物理切切樂',
+    features: ['Matter.js 物理', '8款神刀盲盒'],
+    thumb: 'bearHoneyCake',
+    tagBg: 'rgba(245, 158, 11, 0.24)', tagFg: '#fde68a',
+    btnC1: '#f59e0b', btnC2: '#ea580c'
   },
   {
     id: 'phantom1',
@@ -1603,6 +1665,7 @@ const GAMES = [
 const SECTIONS = [
   { id: 'zhuyin', icon: '📘', bg: '#fdf2f8', title: '國語・注音符號樂園', sub: '一年級注音拼讀、聲調與閱讀理解綜合闖關' },
   { id: 'times99', icon: '🍓', bg: '#f0fdf4', title: '數學・九九乘法果園', sub: '二年級九九乘法練習，支援單人闖關與雙人對戰' },
+  { id: 'bear-fractions', icon: '🍯', bg: '#fffbeb', title: '數學・分數物理切切樂《黑熊蜂蜜蛋糕屋》', sub: '國小三年級 108 課綱 N-3-9：平分、單位分數、和等於 1、物理天平比大小、同分母加減與離散量禮盒！' },
   { id: 'phantom', icon: '🎩', bg: '#eef2ff', title: '數學・因數與倍數《怪盜分工錄》系列', sub: '五年級完整五部曲：依序從因數、GCF、倍數、LCM 一路挑戰到段考魔王戰！' },
   { id: 'bear-math', icon: '🐻', bg: '#fff7ed', title: '數學・怎樣解題《黑熊＆海狸解題》系列', sub: '六年級經典應用題：和差問題、雞兔同籠（入門／高手版）與海狸植樹問題，從一滑直覺到深度推理！' },
   { id: 'speed', icon: '⚓', bg: '#eff6ff', title: '數學・速率與追趕問題', sub: '六年級線段圖直覺教學＋海盜王追及大冒險' },
@@ -1624,7 +1687,7 @@ const SUBJECTS = [
   { key: 'AI 與解謎', label: '🤖 AI 與解謎' }
 ];
 
-const GRADES = ['全部', '一年級', '二年級', '五年級', '六年級', '高中', '跨年級'];
+const GRADES = ['全部', '一年級', '二年級', '三年級', '五年級', '六年級', '高中', '跨年級'];
 
 function renderStats() {
   const subjectsCount = new Set(GAMES.map(g => g.subject)).size;
